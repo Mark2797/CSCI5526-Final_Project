@@ -8,11 +8,12 @@ Follow the workflow from the project root. Keep the scripts and notebooks togeth
 |---|---|---|---|
 | 1 | `prepare_breast.py` | Download BrEaST images, masks, and clinical metadata; create `data/BrEaST/manifest.csv`. | `python prepare_breast.py` |
 | 2 | `verify_breast.ipynb` | Load the manifest, visualize scans/masks, and validate labels and image integrity. | Open in Jupyter / VS Code → **Run All** |
-| 3 | `prepare_models.py` | Download/cache six pretrained checkpoints under `models/`. | `python prepare_models.py` |
-| 4 | `model_factory.py` | Shared loader used by other scripts; handles model architectures, weights, and model-specific dependencies. **No standalone run needed.** | Import `get_foundation_model` |
-| 5 | `verify_models.ipynb` | Use the factory to instantiate each model and audit pretrained-weight compatibility. | Open in Jupyter / VS Code → **Run All** |
-| 6 | `image_preprocessing.py` | Shared model-specific image, mask, and prompt preprocessing. **No standalone run needed.** | Import `preprocess_image` |
-| 7 | `test_models.ipynb` | Confirm end-to-end performance with a stratified held-out test split; train linear classification heads on frozen encoders and evaluate prompted segmentation. | Open in Jupyter / VS Code → **Run All** |
+| 3 | `prepare_models.py` | Download/cache available pretrained checkpoints under `models/`. EchoCare requires manual download. | `python prepare_models.py` |
+| 4 | **EchoCare checkpoint (manual)** | Obtain `echocare_encoder.pth` from the [official EchoCare repository](https://github.com/CAIR-HKISI/EchoCare) via its pretrained-weights link. Save it to `models/echocare/echocare_encoder.pth`. | Download and place the file before verification. |
+| 5 | `model_factory.py` | Shared loader used by other scripts; handles model architectures, weights, and model-specific dependencies. **No standalone run needed.** | Import `get_foundation_model` |
+| 6 | `verify_models.ipynb` | Use the factory to instantiate each model and audit pretrained-weight compatibility. | Open in Jupyter / VS Code → **Run All** |
+| 7 | `image_preprocessing.py` | Shared model-specific image, mask, and prompt preprocessing. **No standalone run needed.** | Import `preprocess_image` |
+| 8 | `test_models.ipynb` | Confirm end-to-end performance with a stratified held-out test split; train linear classification heads on frozen encoders and evaluate prompted segmentation. | Open in Jupyter / VS Code → **Run All** |
 
 ## Initial setup
 
@@ -69,8 +70,6 @@ python -c "import sys, torch; print(sys.executable); print('CUDA available:', to
 ```
 
 A CUDA-enabled PyTorch installation does not itself install OpenUS's optional compiled acceleration extensions. Ensure your selected PyTorch/CUDA versions are compatible with any native extensions built for the project.
-
-**EchoCare:** Download `echocare_encoder.pth` manually from the [official EchoCare repository](https://github.com/CAIR-HKISI/EchoCare) and place it in `models/echocare/` before model verification.
 
 The model factory may install missing model-specific dependencies and clone upstream code into `third_party/` when a model is first loaded. Some native dependencies require platform-specific build tools.
 
