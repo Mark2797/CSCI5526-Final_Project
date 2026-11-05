@@ -1,6 +1,6 @@
 # CSCI 5526 — Dataset & Foundation Model Setup
 
-Run these files in order from the project root. Keep all five files together; the downloaders automatically reuse valid cached files.
+Follow the workflow from the project root. Keep the scripts and notebooks together; the downloaders automatically reuse valid cached files.
 
 ## Recommended workflow
 
@@ -11,6 +11,8 @@ Run these files in order from the project root. Keep all five files together; th
 | 3 | `prepare_models.py` | Download/cache six pretrained checkpoints under `models/`. | `python prepare_models.py` |
 | 4 | `model_factory.py` | Shared loader used by other scripts; handles model architectures, weights, and model-specific dependencies. **No standalone run needed.** | Import `get_foundation_model` |
 | 5 | `verify_models.ipynb` | Use the factory to instantiate each model and audit pretrained-weight compatibility. | Open in Jupyter / VS Code → **Run All** |
+| 6 | `image_preprocessing.py` | Shared model-specific image, mask, and prompt preprocessing. **No standalone run needed.** | Import `preprocess_image` |
+| 7 | `test_models.ipynb` | Confirm end-to-end performance with a stratified held-out test split; train linear classification heads on frozen encoders and evaluate prompted segmentation. | Open in Jupyter / VS Code → **Run All** |
 
 ## Initial setup
 
@@ -85,4 +87,33 @@ model = get_foundation_model("usfm", device="auto")
 
 Available model names: `usfm`, `echocare`, `openus`, `radimagenet`, `samus`, `ultrasam`.
 
-**Notes:** Model verification checks architecture/weight compatibility, **not** preprocessing or inference. Models retain their native interfaces, and should be adapted separately for classification or segmentation. The factory can use unrestricted checkpoint deserialization for UltraSam; use only checkpoints from sources you trust. Do not commit `data/`, `models/`, or `third_party/` to Git.
+**Notes:** `verify_models.ipynb` checks architecture/weight compatibility; `test_models.ipynb` checks actual inference and saves its evaluation outputs under `results/baselines/`. Classification uses frozen encoders with trained linear heads; segmentation uses ground-truth-derived prompts, so these results are not automatic lesion detection. Models retain their native interfaces, and should be adapted separately for classification or segmentation. The factory can use unrestricted checkpoint deserialization for UltraSam; use only checkpoints from sources you trust. Do not commit `data/`, `models/`, or `third_party/` to Git.
+
+## Model evaluation methodology
+
+Run `test_models.ipynb` after dataset and checkpoint verification to confirm **end-to-end inference and baseline performance**. It uses `model_factory.py` to load pretrained weights and `image_preprocessing.py` for model-specific resizing and normalization.
+
+### Dataset split
+
+- **252 labeled lesion cases** (154 benign, 98 malignant); exclude the four normal cases from binary classification and lesion segmentation.
+- One reproducible **60% train / 20% validation / 20% held-out test** split, stratified by diagnosis at the **case-ID level** (`seed=5526`). All six models use the same saved split: `results/baselines/stratified_split.json`.
+- Classification test cases are not used to fit the head, feature scaler, or choose hyperparameters.
+
+### Adaptation for each model
+
+| Model | Task | Input preprocessing | Adaptation / evaluation |
+|---|---|---|---|
+| USFM | Classification | 224×224; ImageNet normalization | Frozen BEiT encoder → pooled features → linear head |
+| EchoCare | Classification | 256×256; RGB [0, 1] | Frozen Swin encoder → pool final feature map → linear head |
+| OpenUS | Classification | 224×224; ImageNet normalization | Frozen V-Mamba teacher → CLS token features → linear head |
+| RadImageNet | Classification | 224×224; ImageNet normalization | Frozen ResNet-50 trunk → pooled features → linear head |
+| SAMUS | Segmentation | 256×256; RGB [0, 1] | No training; pretrained decoder with an oracle positive-point prompt |
+| UltraSam | Segmentation | Aspect-preserving resize/pad to 1024; model-specific normalization | No training; pretrained decoder with an oracle bounding-box prompt |
+
+**Classification (linear probing):** Extract features without gradient updates. Fit a `StandardScaler` and class-balanced logistic-regression head on training cases; select regularization `C ∈ {0.01, 0.1, 1, 10}` using **validation AUROC**. Refit the scaler and head on train + validation, then evaluate the untouched test set at a **0.5 probability threshold**. Report **accuracy, balanced accuracy, precision, recall/sensitivity, specificity, F1, AUROC, and AUPRC**.
+
+**Segmentation (zero-shot prompted):** Use the **held-out test images** without fine-tuning. Derive a tight lesion box from each ground-truth tumor mask; give SAMUS a point inside the lesion and UltraSam the bounding box. Restore predicted masks to original image dimensions and report **mean Dice, IoU, mask precision, and mask recall** across cases. These are *oracle-prompt* results, **not automatic lesion detection**; point and box prompts are not directly equivalent.
+
+**Outputs:** `results/baselines/` stores the split, per-case test predictions/segmentation metrics, summary CSV/JSON, and `checkpoints/<model>_baseline.pt`. By default, checkpoints include the frozen pretrained weights; classification checkpoints also include the fitted linear head and feature-scaling parameters. Files can be large.
+
+**Interpretation:** OpenUS and UltraSam have **potential prior BrEaST exposure** in their published training-data collections, so a local held-out split alone does not establish independence from foundation-model pretraining. A successful weight-loading check in `verify_models.ipynb` is not a substitute for the inference checks in `test_models.ipynb`.

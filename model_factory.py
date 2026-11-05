@@ -627,6 +627,82 @@ def patch_openus_optional_triton(source: Path) -> bool:
     return True
 
 
+def patch_openus_device_dispatch(source: Path) -> bool:
+    """Fix upstream OpenUS dispatch for non-CUDA tensors without disabling CUDA.
+
+    Upstream csm_triton.py always enters ``torch.cuda.device(tensor.device)``,
+    even when it selected its pure-PyTorch fallback for CPU/MPS. In addition,
+    csms6s.py chooses CUDA based on *extension availability* rather than the
+    actual tensor device. Both behaviors prevent MPS inference.
+
+    Apply narrowly targeted, idempotent edits to the local third-party checkout.
+    CUDA tensors still use the authors' compiled or Triton kernels where available;
+    non-CUDA tensors use the original PyTorch scan/merge implementations.
+
+    Returns:
+        ``True`` when at least one source file was modified.
+
+    Raises:
+        RuntimeError: The upstream source differs from the supported layout.
+            No changes are written unless both source files can be validated.
+    """
+    triton_path = source / "vmamba_models" / "csm_triton.py"
+    scan_path = source / "vmamba_models" / "csms6s.py"
+    triton = triton_path.read_text(encoding="utf-8")
+    scan = scan_path.read_text(encoding="utf-8")
+
+    # The native CUDA context is only needed when the input resides on CUDA.
+    # On CPU/MPS, CrossScanF and CrossMergeF already implement the same operation.
+    replacements = (
+        (
+            "    with torch.cuda.device(x.device):\n"
+            "        return CSF.apply(x, in_channel_first, out_channel_first, one_by_one, scans)",
+            "    if x.is_cuda:\n"
+            "        with torch.cuda.device(x.device):\n"
+            "            return CSF.apply(x, in_channel_first, out_channel_first, one_by_one, scans)\n"
+            "    return CrossScanF.apply(x, in_channel_first, out_channel_first, one_by_one, scans)",
+        ),
+        (
+            "    with torch.cuda.device(y.device):\n"
+            "        return CMF.apply(y, in_channel_first, out_channel_first, one_by_one, scans)",
+            "    if y.is_cuda:\n"
+            "        with torch.cuda.device(y.device):\n"
+            "            return CMF.apply(y, in_channel_first, out_channel_first, one_by_one, scans)\n"
+            "    return CrossMergeF.apply(y, in_channel_first, out_channel_first, one_by_one, scans)",
+        ),
+    )
+    triton_fixed = triton
+    for before, after in replacements:
+        if before in triton_fixed:
+            triton_fixed = triton_fixed.replace(before, after, 1)
+        elif after not in triton_fixed:
+            raise RuntimeError(f"Unsupported OpenUS cross-scan source: {triton_path}")
+
+    old_dispatch = (
+        '    fn = selective_scan_torch if backend == "torch" or (not WITH_CUDA) '
+        'else SelectiveScanCuda.apply'
+    )
+    new_dispatch = (
+        '    fn = selective_scan_torch if (backend == "torch" or not WITH_CUDA '
+        'or not u.is_cuda) else SelectiveScanCuda.apply'
+    )
+    if old_dispatch in scan:
+        scan_fixed = scan.replace(old_dispatch, new_dispatch, 1)
+    elif new_dispatch in scan:
+        scan_fixed = scan
+    else:
+        raise RuntimeError(f"Unsupported OpenUS selective-scan source: {scan_path}")
+
+    # Check both edits before writing either file; repeat calls are safe.
+    compile(triton_fixed, str(triton_path), "exec")
+    compile(scan_fixed, str(scan_path), "exec")
+    if triton_fixed != triton:
+        triton_path.write_text(triton_fixed, encoding="utf-8")
+    if scan_fixed != scan:
+        scan_path.write_text(scan_fixed, encoding="utf-8")
+    return triton_fixed != triton or scan_fixed != scan
+
+
 def openus_backend_status() -> str:
     """Describe installed OpenUS selective-scan backends without changing dispatch.
 
@@ -657,10 +733,14 @@ def build_openus(path: Path, *, source_dir: Path, trust_checkpoint: bool):
     The teacher includes masked embeddings, reconstruction decoders and output
     normalization layers absent from the downstream classification wrapper.
     The conditional Triton compatibility patch does not disable CUDA kernels.
+    CPU/MPS use the slow pure-PyTorch selective scan; large datasets can take
+    much longer on Apple Silicon than on an NVIDIA GPU with compiled kernels.
     """
     source = ensure_source("openus", source_dir)
     if patch_openus_optional_triton(source):
         print("[patched] guarded optional Triton code (CUDA remains enabled)")
+    if patch_openus_device_dispatch(source):
+        print("[patched] OpenUS non-CUDA scan dispatch (NVIDIA CUDA remains enabled)")
 
     weights = tensor_weights(
         read_checkpoint("openus", path, trust_checkpoint=trust_checkpoint),
@@ -685,6 +765,128 @@ def build_openus(path: Path, *, source_dir: Path, trust_checkpoint: bool):
     report = audit_weights(model, backbone)
     return model, report, f"Official OpenUS V-Mamba-S teacher ({backend})"
 
+
+
+def fix_ultrasam_attention(model: torch.nn.Module) -> int:
+    """Adapt UltraSam's downsampled attention to modern PyTorch, in-place.
+
+    Upstream ``SAMAttention`` initializes ``nn.MultiheadAttention`` with an
+    internal dimension of 128, then replaces its Q/K/V projection weights with
+    128-by-256 matrices to accept 256-dimensional SAM tokens. Recent PyTorch
+    checks that the *unprojected* query is 128-dimensional and raises instead.
+
+    The adapter explicitly projects Q/K/V with the **original checkpoint
+    parameters**, uses PyTorch's scaled-dot-product attention, and projects
+    the result back to 256 channels. The native SAMAttention uses a ZERO
+    internal residual (the outer decoder adds its own), which must be matched
+    exactly. This patch does not introduce, rename, or modify parameters; the
+    rest of UltraSam's code and state_dict are unchanged.
+    SDPA dispatches to supported backends on CUDA, MPS, and CPU.
+
+    Only affected UltraSam attention modules are patched, and repeated calls
+    are safe. No global PyTorch or MMCV behavior is modified.
+
+    Returns:
+        Number of individual attention layers patched.
+    """
+    import types
+    import torch.nn.functional as F
+
+    def _forward(self, query, key=None, value=None, identity=None,
+                 query_pos=None, key_pos=None, attn_mask=None,
+                 key_padding_mask=None, **kwargs):
+        if key is None:
+            key = query
+        if value is None:
+            value = key
+        # Upstream SAMAttention.forward explicitly passes zeros_like(query) as
+        # identity to MMCV MultiheadAttention. Its decoder layers add the skip
+        # connection themselves; adding query here would double that residual
+        # and change predictions despite 100% checkpoint weight coverage.
+        # Do not use the default MMCV identity=query in this compatibility path.
+        identity = torch.zeros_like(query)
+        if key_pos is None and query_pos is not None and query_pos.shape == key.shape:
+            key_pos = query_pos
+        if query_pos is not None:
+            query = query + query_pos
+        if key_pos is not None:
+            key = key + key_pos
+
+        # The official UltraSam decoder passes B,N,256 tokens (batch_first).
+        if not self.batch_first or query.ndim != 3:
+            raise ValueError("UltraSam SDPA adapter expects batch-first [B,N,C] tokens")
+        batch, nq, input_dim = query.shape
+        nk = key.shape[1]
+        mha = self.attn
+        inner_dim = mha.embed_dim                # 128 for downsampled attention
+        heads = mha.num_heads
+        if inner_dim % heads or input_dim != mha.q_proj_weight.shape[1]:
+            raise ValueError("Unexpected UltraSam Q/K/V embedding dimensions")
+        if key.shape[-1] != mha.k_proj_weight.shape[1] or value.shape[-1] != mha.v_proj_weight.shape[1]:
+            raise ValueError("Unexpected UltraSam key/value embedding dimensions")
+
+        # Apply the pretrained 256 -> 128 Q/K/V matrices and their biases.
+        bias = mha.in_proj_bias
+        q = F.linear(query, mha.q_proj_weight, bias[:inner_dim] if bias is not None else None)
+        k = F.linear(key, mha.k_proj_weight, bias[inner_dim:2 * inner_dim] if bias is not None else None)
+        v = F.linear(value, mha.v_proj_weight, bias[2 * inner_dim:] if bias is not None else None)
+        head_dim = inner_dim // heads
+        q = q.reshape(batch, nq, heads, head_dim).transpose(1, 2)
+        k = k.reshape(batch, nk, heads, head_dim).transpose(1, 2)
+        v = v.reshape(batch, nk, heads, head_dim).transpose(1, 2)
+
+        # Convert PyTorch MHA's True=masked semantics to SDPA's additive mask.
+        # UltraSam's standard inference supplies no masks, but support them to
+        # avoid changing behavior if a prompt protocol is extended later.
+        mask = None
+        if attn_mask is not None or key_padding_mask is not None:
+            mask = q.new_zeros((batch, heads, nq, nk))
+            if attn_mask is not None:
+                a = attn_mask.to(q.device)
+                if a.ndim == 2:
+                    a = a[None, None]
+                elif a.ndim == 3 and a.shape[0] == batch * heads:
+                    a = a.reshape(batch, heads, nq, nk)
+                elif a.ndim != 4:
+                    raise ValueError("Unsupported UltraSam attention-mask dimensions")
+                if a.dtype == torch.bool:
+                    mask = mask.masked_fill(a, float("-inf"))
+                else:
+                    mask = mask + a
+            if key_padding_mask is not None:
+                p = key_padding_mask.to(q.device)
+                if p.shape != (batch, nk):
+                    raise ValueError("Unexpected UltraSam padding-mask shape")
+                if p.dtype == torch.bool:
+                    mask = mask.masked_fill(p[:, None, None, :], float("-inf"))
+                else:
+                    mask = mask + p[:, None, None, :]
+
+        attention = F.scaled_dot_product_attention(
+            q, k, v, attn_mask=mask,
+            dropout_p=(mha.dropout if self.training else 0.0),
+        )
+        attention = attention.transpose(1, 2).reshape(batch, nq, inner_dim)
+        output = mha.out_proj(attention)         # 128 -> 256, original weights
+        return identity + self.dropout_layer(self.proj_drop(output))
+
+    patched = 0
+    for module in model.modules():
+        if type(module).__name__ != "SAMAttention" or not hasattr(module, "attn"):
+            continue
+        mha = module.attn
+        if not hasattr(mha, "q_proj_weight") or mha.q_proj_weight is None:
+            continue
+        # Self-attention uses 256 -> 256 and still works unmodified; cross-
+        # attention uses 256 -> 128 and needs compatibility handling.
+        if mha.q_proj_weight.shape[1] == mha.embed_dim:
+            continue
+        if getattr(module, "_ultrasam_attention_compatible", False):
+            continue
+        module.forward = types.MethodType(_forward, module)
+        module._ultrasam_attention_compatible = True
+        patched += 1
+    return patched
 
 
 def build_ultrasam(path: Path, *, source_dir: Path, trust_checkpoint: bool):
@@ -726,7 +928,11 @@ def build_ultrasam(path: Path, *, source_dir: Path, trust_checkpoint: bool):
                              ("state_dict", "model"))
     if weights and all(key.startswith("module.") for key in weights):
         weights = {key.removeprefix("module."): value for key, value in weights.items()}
-    return model, audit_weights(model, weights), "Official UltraSam MMDetection config"
+    report = audit_weights(model, weights)
+    adjusted = fix_ultrasam_attention(model)
+    if adjusted:
+        print(f"[ultrasam] adapted {adjusted} downsampled attention layers for modern PyTorch")
+    return model, report, "Official UltraSam MMDetection config (SDPA-compatible attention)"
 
 
 # Dispatch table: each builder returns (model, audit, implementation label).
