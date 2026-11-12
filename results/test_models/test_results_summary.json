@@ -17,7 +17,7 @@
     "IoU": null,
     "Mask precision": null,
     "Mask recall": null,
-    "Saved model": "/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/results/baselines/checkpoints/usfm_baseline.pt",
+    "Saved model": "/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/results/test_models/checkpoints/usfm_baseline.pt",
     "Error": null
   },
   {
@@ -38,7 +38,7 @@
     "IoU": null,
     "Mask precision": null,
     "Mask recall": null,
-    "Saved model": "/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/results/baselines/checkpoints/echocare_baseline.pt",
+    "Saved model": "/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/results/test_models/checkpoints/echocare_baseline.pt",
     "Error": null
   },
   {
@@ -59,7 +59,7 @@
     "IoU": null,
     "Mask precision": null,
     "Mask recall": null,
-    "Saved model": "/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/results/baselines/checkpoints/openus_baseline.pt",
+    "Saved model": "/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/results/test_models/checkpoints/openus_baseline.pt",
     "Error": null
   },
   {
@@ -80,7 +80,7 @@
     "IoU": null,
     "Mask precision": null,
     "Mask recall": null,
-    "Saved model": "/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/results/baselines/checkpoints/radimagenet_baseline.pt",
+    "Saved model": "/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/results/test_models/checkpoints/radimagenet_baseline.pt",
     "Error": null
   },
   {
@@ -101,7 +101,7 @@
     "IoU": 0.6282194669751098,
     "Mask precision": 0.6754557342419262,
     "Mask recall": 0.8925000118666038,
-    "Saved model": "/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/results/baselines/checkpoints/samus_baseline.pt",
+    "Saved model": "/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/results/test_models/checkpoints/samus_baseline.pt",
     "Error": null
   },
   {
@@ -122,7 +122,7 @@
     "IoU": 0.8633209027245969,
     "Mask precision": 0.9231477312739054,
     "Mask recall": 0.9331975184910762,
-    "Saved model": "/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/results/baselines/checkpoints/ultrasam_baseline.pt",
+    "Saved model": "/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/results/test_models/checkpoints/ultrasam_baseline.pt",
     "Error": null
   }
 ]

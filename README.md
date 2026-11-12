@@ -86,7 +86,15 @@ model = get_foundation_model("usfm", device="auto")
 
 Available model names: `usfm`, `echocare`, `openus`, `radimagenet`, `samus`, `ultrasam`.
 
-**Notes:** `verify_models.ipynb` checks architecture/weight compatibility; `test_models.ipynb` checks actual inference and saves its evaluation outputs under `results/baselines/`. Classification uses frozen encoders with trained linear heads; segmentation uses ground-truth-derived prompts, so these results are not automatic lesion detection. Models retain their native interfaces, and should be adapted separately for classification or segmentation. The factory can use unrestricted checkpoint deserialization for UltraSam; use only checkpoints from sources you trust. Do not commit `data/`, `models/`, or `third_party/` to Git.
+**Notes:** `verify_models.ipynb` checks architecture/weight compatibility; `test_models.ipynb` checks actual inference and saves its evaluation outputs under `results/test_models/`. Classification uses frozen encoders with trained linear heads; segmentation uses ground-truth-derived prompts, so these results are not automatic lesion detection. Models retain their native interfaces, and should be adapted separately for classification or segmentation. The factory can use unrestricted checkpoint deserialization for UltraSam; use only checkpoints from sources you trust. Do not commit `data/`, `models/`, or `third_party/` to Git.
+
+## Generated results directories
+
+- `results/test_models/` — foundation-model execution checks, linear-probe predictions, prompted segmentation metrics, checkpoints, and the original shared stratified split.
+- `baseline/results/` — supervised ResNet-50 and U-Net training outputs, including a verified copy of the shared split.
+- `baseline_foundation_comparison/results/` — comparison tables and plots that reuse saved predictions from both workflows.
+
+If upgrading from the old layout, **rename `results/baselines/` to `results/test_models/`** rather than deleting it. The comparison notebooks require these saved predictions and split assignments.
 
 ## Model evaluation methodology
 
@@ -95,7 +103,7 @@ Run `test_models.ipynb` after dataset and checkpoint verification to confirm **e
 ### Dataset split
 
 - **252 labeled lesion cases** (154 benign, 98 malignant); exclude the four normal cases from binary classification and lesion segmentation.
-- One reproducible **60% train / 20% validation / 20% held-out test** split, stratified by diagnosis at the **case-ID level** (`seed=5526`). All six models use the same saved split: `results/baselines/stratified_split.json`.
+- One reproducible **60% train / 20% validation / 20% held-out test** split, stratified by diagnosis at the **case-ID level** (`seed=5526`). All six models use the same saved split: `results/test_models/stratified_split.json`.
 - Classification test cases are not used to fit the head, feature scaler, or choose hyperparameters.
 
 ### Adaptation for each model
@@ -113,6 +121,6 @@ Run `test_models.ipynb` after dataset and checkpoint verification to confirm **e
 
 **Segmentation (zero-shot prompted):** Use the **held-out test images** without fine-tuning. Derive a tight lesion box from each ground-truth tumor mask; give SAMUS a point inside the lesion and UltraSam the bounding box. Restore predicted masks to original image dimensions and report **mean Dice, IoU, mask precision, and mask recall** across cases. These are *oracle-prompt* results, **not automatic lesion detection**; point and box prompts are not directly equivalent.
 
-**Outputs:** `results/baselines/` stores the split, per-case test predictions/segmentation metrics, summary CSV/JSON, and `checkpoints/<model>_baseline.pt`. By default, checkpoints include the frozen pretrained weights; classification checkpoints also include the fitted linear head and feature-scaling parameters. Files can be large.
+**Outputs:** `results/test_models/` stores the split, per-case test predictions/segmentation metrics, summary CSV/JSON, and `checkpoints/<model>_baseline.pt`. By default, checkpoints include the frozen pretrained weights; classification checkpoints also include the fitted linear head and feature-scaling parameters. Files can be large.
 
 **Interpretation:** OpenUS and UltraSam have **potential prior BrEaST exposure** in their published training-data collections, so a local held-out split alone does not establish independence from foundation-model pretraining. A successful weight-loading check in `verify_models.ipynb` is not a substitute for the inference checks in `test_models.ipynb`.

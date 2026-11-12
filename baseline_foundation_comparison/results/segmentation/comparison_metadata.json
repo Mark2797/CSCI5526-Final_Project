@@ -1,0 +1,27 @@
+{
+  "generated_utc": "2026-11-12T20:01:39.996409+00:00",
+  "split_fingerprint": "b94997394ad22ccd01472de3b5d277ad3f7d04168c8acb0efdbd4862d701d9c1",
+  "split_sizes": {
+    "train": 150,
+    "val": 51,
+    "test": 51
+  },
+  "test_count": 51,
+  "seed": 5526,
+  "input_files_sha256": {
+    "results/test_models/test_results_summary.csv": "f2bbe4a5416c23f23bce67dbd7ac29b848ef7d2cc52f34b84fc1ab8386f32ef9",
+    "baseline/results/segmentation/segmentation_summary.csv": "d4954d5286e95f6b9d77f5845124ce9921d82a6e4835cb666d13f40da0501ae3",
+    "data/BrEaST/manifest.csv": "734de0f11a6d5558a7de84cf215bcc86e0fa4dbf48585d3f3cadda651c14fbc1",
+    "baseline/results/segmentation/unet_resnet34_scratch_per_case.csv": "d8fb336a32f5606708708c9cbf0540d83e9537b86c45eb5461c81a2353aedd79",
+    "baseline/results/segmentation/unet_resnet34_imagenet_per_case.csv": "0aad62a5b675ee8cc1bf70183c6961d9190485092c5e8b46c9a5c13eb0383216",
+    "results/test_models/samus_test_masks_metrics.csv": "393fc9819ee7407472193a5126bf65b3a55230b2807bb39d8efa3060c98bcec7",
+    "results/test_models/ultrasam_test_masks_metrics.csv": "1ebee3cc37cff8ceb265e10a05f6161986d95d04fa92c47d12bc247917ace650"
+  },
+  "notes": [
+    "All models evaluated on the same saved stratified held-out case IDs.",
+    "U-Net is automatic; SAMUS has a GT-derived point; UltraSam has a GT-derived box.",
+    "Prompted scores cannot be interpreted as automatic lesion detection performance.",
+    "UltraSam possible prior BrEaST exposure; checkpoint-level overlap is unverified.",
+    "HD95 measured for U-Net only; missing for both foundation segmenters."
+  ]
+}

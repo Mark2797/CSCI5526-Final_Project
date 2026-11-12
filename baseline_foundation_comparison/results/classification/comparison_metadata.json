@@ -1,0 +1,27 @@
+{
+  "generated_utc": "2026-11-12T20:01:20.814879+00:00",
+  "split_fingerprint": "b94997394ad22ccd01472de3b5d277ad3f7d04168c8acb0efdbd4862d701d9c1",
+  "split_sizes": {
+    "train": 150,
+    "val": 51,
+    "test": 51
+  },
+  "test_count": 51,
+  "seed": 5526,
+  "input_files_sha256": {
+    "results/test_models/test_results_summary.csv": "f2bbe4a5416c23f23bce67dbd7ac29b848ef7d2cc52f34b84fc1ab8386f32ef9",
+    "baseline/results/classification/classification_summary.csv": "a7b954dfc108af24b0079c288bdc8ddc7634e47209d0257f8d04501737967459",
+    "baseline/results/classification/resnet50_scratch_test_predictions.csv": "ebc919dcaf78c80d4ef316b2efbc0382339bee6ab15f58922f028d132adc7048",
+    "baseline/results/classification/resnet50_imagenet_test_predictions.csv": "21812928325b6d629e3a8a6fc7aaeaaebb08763fa1505ac566167efd47e11f3a",
+    "results/test_models/usfm_test_predictions.csv": "85190698dee6f04483dbcec4f3481308c6f529c76d419b67ad67872095512046",
+    "results/test_models/echocare_test_predictions.csv": "97d8fb731057c179e34a6f75351ef03201f5aa7e22352c459f63e8e5d62abb42",
+    "results/test_models/openus_test_predictions.csv": "41a96e455933ee8ac35de220234c8d569e7abb1437f38dc60ad14ec91f1ba868",
+    "results/test_models/radimagenet_test_predictions.csv": "2d52d9b81d654d60493940b9f871ef910ce5fb598cbe5da697238b30bf1a5835"
+  },
+  "notes": [
+    "Same persisted stratified held-out test IDs; no retraining or test-based model selection.",
+    "ResNet baseline: supervised full-network training; foundation: frozen encoder + linear probe.",
+    "OpenUS possible prior BrEaST pretraining exposure; checkpoint-level overlap unknown.",
+    "Supervised threshold was selected on validation; linear probe uses threshold=0.5."
+  ]
+}
