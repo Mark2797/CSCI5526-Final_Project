@@ -1,4 +1,4 @@
-# CSCI 5526 — Dataset & Foundation Model Setup
+# CSCI 5526 — BrEaST Dataset and Model Evaluation
 
 Follow the workflow from the project root. Keep the scripts and notebooks together; the downloaders automatically reuse valid cached files.
 
@@ -13,7 +13,9 @@ Follow the workflow from the project root. Keep the scripts and notebooks togeth
 | 5 | `model_factory.py` | Shared loader used by other scripts; handles model architectures, weights, and model-specific dependencies. **No standalone run needed.** | Import `get_foundation_model` |
 | 6 | `verify_models.ipynb` | Use the factory to instantiate each model and audit pretrained-weight compatibility. | Open in Jupyter / VS Code → **Run All** |
 | 7 | `image_preprocessing.py` | Shared model-specific image, mask, and prompt preprocessing. **No standalone run needed.** | Import `preprocess_image` |
-| 8 | `test_models.ipynb` | Confirm end-to-end performance with a stratified held-out test split; train linear classification heads on frozen encoders and evaluate prompted segmentation. | Open in Jupyter / VS Code → **Run All** |
+| 8 | `test_foundation/test_foundation.ipynb` | Confirm end-to-end performance with a stratified held-out test split; train linear classification heads on frozen encoders and evaluate prompted segmentation. | Open in Jupyter / VS Code → **Run All** |
+| 9 | `baseline/classification_baselines.ipynb` and `baseline/segmentation_baselines.ipynb` | Train supervised ResNet-50 classification and U-Net segmentation baselines from scratch and with ImageNet initialization, using the saved split. | Run both notebooks; results go to `baseline/results/`. |
+| 10 | `baseline_foundation_comparison/classification_comparison.ipynb` and `baseline_foundation_comparison/segmentation_comparison.ipynb` | Compare the saved held-out predictions and metrics across supervised baselines and foundation models; check consistent test IDs. | Run both after steps 8–9; results go to `baseline_foundation_comparison/results/`. |
 
 ## Initial setup
 
@@ -86,24 +88,26 @@ model = get_foundation_model("usfm", device="auto")
 
 Available model names: `usfm`, `echocare`, `openus`, `radimagenet`, `samus`, `ultrasam`.
 
-**Notes:** `verify_models.ipynb` checks architecture/weight compatibility; `test_models.ipynb` checks actual inference and saves its evaluation outputs under `results/test_models/`. Classification uses frozen encoders with trained linear heads; segmentation uses ground-truth-derived prompts, so these results are not automatic lesion detection. Models retain their native interfaces, and should be adapted separately for classification or segmentation. The factory can use unrestricted checkpoint deserialization for UltraSam; use only checkpoints from sources you trust. Do not commit `data/`, `models/`, or `third_party/` to Git.
+**Notes:** `verify_models.ipynb` checks architecture/weight compatibility; `test_foundation/test_foundation.ipynb` checks actual inference and saves its evaluation outputs under `test_foundation/results/`. Classification uses frozen encoders with trained linear heads; segmentation uses ground-truth-derived prompts, so these results are not automatic lesion detection. Models retain their native interfaces, and should be adapted separately for classification or segmentation. The factory can use unrestricted checkpoint deserialization for UltraSam; use only checkpoints from sources you trust. Do not commit `data/`, `models/`, or `third_party/` to Git.
 
 ## Generated results directories
 
-- `results/test_models/` — foundation-model execution checks, linear-probe predictions, prompted segmentation metrics, checkpoints, and the original shared stratified split.
+- `test_foundation/results/` — foundation-model inference checks, linear-probe predictions, prompted segmentation metrics (including HD95), checkpoints, and the shared stratified split.
 - `baseline/results/` — supervised ResNet-50 and U-Net training outputs, including a verified copy of the shared split.
 - `baseline_foundation_comparison/results/` — comparison tables and plots that reuse saved predictions from both workflows.
 
-If upgrading from the old layout, **rename `results/baselines/` to `results/test_models/`** rather than deleting it. The comparison notebooks require these saved predictions and split assignments.
+When reorganizing an existing checkout, **move `results/test_models/` to `test_foundation/results/`** and `test_models.ipynb` to `test_foundation/test_foundation.ipynb`. Do not delete the saved predictions or split: the baseline and comparison notebooks reuse them.
+
+Add `test_foundation/results/` to `.gitignore` if generated checkpoints and prediction files should remain local. The old `results/` ignore rule will not automatically cover this new location.
 
 ## Model evaluation methodology
 
-Run `test_models.ipynb` after dataset and checkpoint verification to confirm **end-to-end inference and baseline performance**. It uses `model_factory.py` to load pretrained weights and `image_preprocessing.py` for model-specific resizing and normalization.
+Run `test_foundation/test_foundation.ipynb` after dataset and checkpoint verification to confirm **end-to-end inference and baseline performance**. It uses `model_factory.py` to load pretrained weights and `image_preprocessing.py` for model-specific resizing and normalization.
 
 ### Dataset split
 
 - **252 labeled lesion cases** (154 benign, 98 malignant); exclude the four normal cases from binary classification and lesion segmentation.
-- One reproducible **60% train / 20% validation / 20% held-out test** split, stratified by diagnosis at the **case-ID level** (`seed=5526`). All six models use the same saved split: `results/test_models/stratified_split.json`.
+- One reproducible **60% train / 20% validation / 20% held-out test** split, stratified by diagnosis at the **case-ID level** (`seed=5526`). All six models use the same saved split: `test_foundation/results/stratified_split.json`.
 - Classification test cases are not used to fit the head, feature scaler, or choose hyperparameters.
 
 ### Adaptation for each model
@@ -119,8 +123,16 @@ Run `test_models.ipynb` after dataset and checkpoint verification to confirm **e
 
 **Classification (linear probing):** Extract features without gradient updates. Fit a `StandardScaler` and class-balanced logistic-regression head on training cases; select regularization `C ∈ {0.01, 0.1, 1, 10}` using **validation AUROC**. Refit the scaler and head on train + validation, then evaluate the untouched test set at a **0.5 probability threshold**. Report **accuracy, balanced accuracy, precision, recall/sensitivity, specificity, F1, AUROC, and AUPRC**.
 
-**Segmentation (zero-shot prompted):** Use the **held-out test images** without fine-tuning. Derive a tight lesion box from each ground-truth tumor mask; give SAMUS a point inside the lesion and UltraSam the bounding box. Restore predicted masks to original image dimensions and report **mean Dice, IoU, mask precision, and mask recall** across cases. These are *oracle-prompt* results, **not automatic lesion detection**; point and box prompts are not directly equivalent.
+**Segmentation (zero-shot prompted):** Use the **held-out test images** without fine-tuning. Derive a tight lesion box from each ground-truth tumor mask; give SAMUS a point inside the lesion and UltraSam the bounding box. Restore predicted masks to original image dimensions and report **mean Dice, IoU, mask precision, mask recall, and symmetric HD95** across cases. HD95 is recorded in pixels and as a **percentage of the original image diagonal** (lower is better; not millimeters). For an empty predicted mask, HD95 uses the image diagonal as a failure penalty, matching the supervised U-Net notebooks. These are *oracle-prompt* results, **not automatic lesion detection**; point and box prompts are not directly equivalent.
 
-**Outputs:** `results/test_models/` stores the split, per-case test predictions/segmentation metrics, summary CSV/JSON, and `checkpoints/<model>_baseline.pt`. By default, checkpoints include the frozen pretrained weights; classification checkpoints also include the fitted linear head and feature-scaling parameters. Files can be large.
+**Outputs:** `test_foundation/results/` stores the split, per-case test predictions/segmentation metrics, summary CSV/JSON, and `checkpoints/<model>_baseline.pt`. By default, checkpoints include the frozen pretrained weights; classification checkpoints also include the fitted linear head and feature-scaling parameters. Files can be large.
 
-**Interpretation:** OpenUS and UltraSam have **potential prior BrEaST exposure** in their published training-data collections, so a local held-out split alone does not establish independence from foundation-model pretraining. A successful weight-loading check in `verify_models.ipynb` is not a substitute for the inference checks in `test_models.ipynb`.
+**Interpretation:** OpenUS and UltraSam have **potential prior BrEaST exposure** in their published training-data collections, so a local held-out split alone does not establish independence from foundation-model pretraining. A successful weight-loading check in `verify_models.ipynb` is not a substitute for the inference checks in `test_foundation/test_foundation.ipynb`.
+
+
+### Supervised baselines and comparisons
+
+- **Supervised baselines:** Both `baseline/` notebooks train full models with random and ImageNet-pretrained initialization using the shared case-level split, selecting checkpoints on validation data and evaluating the held-out test set once. The ResNet-50 experiment reports classification and clinical metrics; the U-Net experiment reports automatic segmentation metrics.
+- **Cross-model comparison:** The two notebooks under `baseline_foundation_comparison/` reuse saved per-case predictions and metrics without retraining. They verify matching test cases and produce comparison tables, figures, and case-level bootstrap intervals.
+- **Four-model boundary comparison:** `segmentation_comparison.ipynb` plots normalized HD95 for both U-Nets, SAMUS, and UltraSam using the same original-resolution distance definition. The comparison requires updated `samus_test_masks_metrics.csv` and `ultrasam_test_masks_metrics.csv` from `test_foundation.ipynb`. It does not calculate HD95 from Dice/IoU.
+- **Interpretation:** U-Net is automatic; SAMUS uses an oracle foreground point, while UltraSam uses an oracle bounding box and may have prior BrEaST exposure. Their scores are displayed together, **not** as equivalent prompt-free performance.
