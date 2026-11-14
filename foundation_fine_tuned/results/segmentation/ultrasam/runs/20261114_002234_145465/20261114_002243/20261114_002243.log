@@ -1,0 +1,1612 @@
+2026/11/14 00:22:43 - mmengine - INFO - 
+------------------------------------------------------------
+System environment:
+    sys.platform: darwin
+    Python: 3.12.14 (main, Sep 29 2026, 14:50:19) [Clang 22.1.3 ]
+    CUDA available: False
+    MUSA available: False
+    numpy_random_seed: 69916826
+    GCC: Apple clang version 21.0.0 (clang-2100.3.34.2)
+    PyTorch: 2.15.0
+    PyTorch compiling details: PyTorch built with:
+  - GCC 4.2
+  - C++ Version: 202002
+  - clang 21.0.0
+  - OpenMP 202011
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: DEFAULT
+  - Build settings: BLAS_INFO=accelerate, BUILD_TYPE=Release, COMMIT_SHA=d0f2af8b66b20da4baa50644c0cd3f887a2eae2e, CUDA_FLAGS= -DLIBCUDACXX_ENABLE_SIMPLIFIED_COMPLEX_OPERATIONS -Xfatbin -compress-all  -Wno-deprecated-gpu-targets --expt-extended-lambda -DCUB_WRAPPED_NAMESPACE=at_cuda_detail -DDISABLE_CUSPARSE_DEPRECATED -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -DC10_NODEPRECATED, CXX_COMPILER=/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DUSE_PYTORCH_QNNPACK -DAT_BUILD_ARM_VEC256_WITH_SLEEF -DUSE_PYTORCH_METAL_EXPORT -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -DUSE_COREML_DELEGATE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=braced-scalar-init -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wvla-extension -Wsuggest-override -Wnewline-eof -Winconsistent-missing-override -Winconsistent-missing-destructor-override -Wno-pass-failed -Wno-error=old-style-cast -Wconstant-conversion -Qunused-arguments -faligned-new -fno-math-errno -fno-trapping-math -Werror=format -fclang-abi-compat=17 -DUSE_MPS -Wno-missing-braces, LAPACK_INFO=accelerate, TORCH_VERSION=2.15.0, USE_CUDA=OFF, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_EIGEN_FOR_BLAS=ON, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_HIPSPARSELT=OFF, USE_MKL=OFF, USE_MKLDNN=OFF, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF, 
+
+    TorchVision: 0.29.2
+    OpenCV: 5.0.0
+    MMEngine: 0.10.7
+
+Runtime environment:
+    cudnn_benchmark: False
+    mp_cfg: {'mp_start_method': 'fork', 'opencv_num_threads': 0}
+    dist_cfg: {'backend': 'gloo'}
+    seed: 69916826
+    Distributed launcher: none
+    Distributed training: False
+    GPU number: 1
+------------------------------------------------------------
+
+2026/11/14 00:22:44 - mmengine - INFO - Config:
+N_POINTS = 1
+backend_args = None
+custom_hooks = [
+    dict(type='MonkeyPatchHook'),
+    dict(
+        check_finite=True,
+        min_delta=0.001,
+        monitor='coco/segm_mAP',
+        patience=8,
+        rule='greater',
+        strict=True,
+        type='EarlyStoppingHook'),
+]
+custom_imports = dict(
+    allow_failed_imports=False,
+    imports=[
+        'mmpretrain.models',
+        'endosam.datasets.transforms.custom_pipeline',
+        'endosam.datasets.transforms.point_formatting',
+        'endosam.visualization.point_visualization',
+        'endosam.models.detectors.SAM',
+        'endosam.models.backbones.vit_sam',
+        'endosam.models.backbones.MED_SA',
+        'endosam.models.dense_heads.sam_mask_decoder',
+        'endosam.models.dense_heads.sam_mask_class_decoder',
+        'endosam.datasets.evaluation.LabelMetric',
+        'endosam.models.utils.sam_layers',
+        'endosam.models.task_modules.assigners.SAMassigner',
+        'endosam.models.task_modules.prior_generators.prompt_encoder',
+        'endosam.models.task_modules.prior_generators.label_encoder',
+        'endosam.hooks.MonkeyPatchHook',
+        'endosam.hooks.FreezeHook',
+        'endosam.hooks.ValLossHook',
+    ])
+data_preprocessor = dict(
+    bgr_to_rgb=True,
+    mean=[
+        123.675,
+        116.28,
+        103.53,
+    ],
+    pad_size_divisor=1024,
+    std=[
+        58.395,
+        57.12,
+        57.375,
+    ],
+    type='DetDataPreprocessor')
+data_root = 'UltraSAM_DATA/UltraSAM'
+dataset_type = 'CocoDataset'
+default_hooks = dict(
+    checkpoint=dict(
+        by_epoch=True,
+        interval=1,
+        max_keep_ckpts=3,
+        rule='greater',
+        save_best='coco/segm_mAP',
+        save_last=True,
+        save_optimizer=False,
+        type='CheckpointHook'),
+    logger=dict(interval=50, log_metric_by_epoch=False, type='LoggerHook'),
+    param_scheduler=dict(type='ParamSchedulerHook'),
+    sampler_seed=dict(type='DistSamplerSeedHook'),
+    timer=dict(type='IterTimerHook'),
+    visualization=dict(draw=False, type='DetVisualizationHook'))
+default_scope = 'mmdet'
+dummy_metainfo = dict(classes=('object', ))
+env_cfg = dict(
+    cudnn_benchmark=False,
+    dist_cfg=dict(backend='gloo'),
+    mp_cfg=dict(mp_start_method='fork', opencv_num_threads=0))
+experiment_name = 'ultrasam_train_20261114_002234_145465_e92fe159'
+file_client_args = dict(backend='disk')
+launcher = 'none'
+load_from = '/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/models/ultrasam/UltraSam.pth'
+log_level = 'INFO'
+log_processor = dict(by_epoch=True, type='LogProcessor', window_size=50)
+model = dict(
+    backbone=dict(
+        arch='base',
+        img_size=1024,
+        out_channels=256,
+        patch_size=16,
+        type='mmpretrain.ViTSAM',
+        use_abs_pos=True,
+        use_rel_pos=True,
+        window_size=14),
+    bbox_head=dict(type='SAMHead'),
+    data_preprocessor=dict(
+        bgr_to_rgb=True,
+        mean=[
+            123.675,
+            116.28,
+            103.53,
+        ],
+        pad_size_divisor=1024,
+        std=[
+            58.395,
+            57.12,
+            57.375,
+        ],
+        type='mmdet.DetDataPreprocessor'),
+    decoder=dict(
+        layer_cfg=dict(
+            embedding_dim=256,
+            ffn_cfg=dict(
+                embed_dims=256, feedforward_channels=2048, ffn_drop=0.1),
+            num_heads=8),
+        num_layers=2),
+    prompt_encoder=dict(
+        label_encoder=dict(embed_dims=256, type='LabelEmbedEncoder'),
+        type='SAMPaddingGenerator'),
+    train_cfg=dict(assigner=dict(type='SAMassigner')),
+    type='SAM',
+    use_mask_refinement=True)
+optim_wrapper = dict(
+    accumulative_counts=4,
+    clip_grad=dict(max_norm=0.1, norm_type=2),
+    optimizer=dict(lr=1e-05, type='AdamW', weight_decay=0.0001),
+    type='OptimWrapper')
+orig_test_evaluator = dict(
+    ann_file=
+    'UltraSAM_DATA/UltraSAM/MMOTU_2d/annotations/test.agnostic.MMOTU_2d__coco.json',
+    backend_args=None,
+    classwise=True,
+    format_only=False,
+    metric=[
+        'bbox',
+        'segm',
+    ],
+    type='CocoMetric')
+orig_val_evaluator = dict(
+    ann_file='UltraSAM_DATA/UltraSAM/test.agnostic.noSmall.coco.json',
+    backend_args=None,
+    classwise=True,
+    format_only=False,
+    metric=[
+        'bbox',
+        'segm',
+    ],
+    type='CocoMetric')
+param_scheduler = []
+resume = False
+test_cfg = dict(type='TestLoop')
+test_dataloader = dict(
+    batch_size=1,
+    dataset=dict(
+        ann_file=
+        '/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/foundation_fine_tuned/results/segmentation/ultrasam/coco/annotations/test.json',
+        backend_args=None,
+        data_prefix=dict(img='images/test/'),
+        data_root=
+        '/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/foundation_fine_tuned/results/segmentation/ultrasam/coco/',
+        metainfo=dict(classes=('lesion', )),
+        pipeline=[
+            dict(
+                file_client_args=dict(backend='disk'),
+                type='LoadImageFromFile'),
+            dict(keep_ratio=True, scale=(
+                1024,
+                1024,
+            ), type='FixScaleResize'),
+            dict(type='LoadAnnotations', with_bbox=True, with_mask=True),
+            dict(
+                get_center_point=True,
+                normalize=False,
+                number_of_points=[
+                    1,
+                ],
+                test=True,
+                type='GetPointFromBox'),
+            dict(
+                max_jitter=0.0, normalize=False, test=True,
+                type='GetPointBox'),
+            dict(prompt_probabilities=[
+                0.0,
+                1.0,
+            ], type='GetPromptType'),
+            dict(
+                meta_keys=(
+                    'img_id',
+                    'img_path',
+                    'ori_shape',
+                    'img_shape',
+                    'scale_factor',
+                ),
+                type='PackPointDetInputs'),
+        ],
+        test_mode=True,
+        type='CocoDataset'),
+    drop_last=False,
+    num_workers=0,
+    persistent_workers=False,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+test_evaluator = dict(
+    ann_file=
+    '/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/foundation_fine_tuned/results/segmentation/ultrasam/coco/annotations/test.json',
+    backend_args=None,
+    classwise=True,
+    format_only=False,
+    metric=[
+        'bbox',
+        'segm',
+    ],
+    type='CocoMetric')
+test_pipeline = [
+    dict(file_client_args=dict(backend='disk'), type='LoadImageFromFile'),
+    dict(keep_ratio=True, scale=(
+        1024,
+        1024,
+    ), type='FixScaleResize'),
+    dict(type='LoadAnnotations', with_bbox=True, with_mask=True),
+    dict(
+        get_center_point=True,
+        normalize=False,
+        number_of_points=[
+            1,
+        ],
+        test=True,
+        type='GetPointFromBox'),
+    dict(max_jitter=0.0, normalize=False, test=True, type='GetPointBox'),
+    dict(prompt_probabilities=[
+        0.0,
+        1.0,
+    ], type='GetPromptType'),
+    dict(
+        meta_keys=(
+            'img_id',
+            'img_path',
+            'ori_shape',
+            'img_shape',
+            'scale_factor',
+        ),
+        type='PackPointDetInputs'),
+]
+train_cfg = dict(
+    max_epochs=35, type='EpochBasedTrainLoop', val_begin=1, val_interval=1)
+train_dataloader = dict(
+    batch_sampler=dict(type='AspectRatioBatchSampler'),
+    batch_size=1,
+    dataset=dict(
+        ann_file=
+        '/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/foundation_fine_tuned/results/segmentation/ultrasam/coco/annotations/train.json',
+        backend_args=None,
+        data_prefix=dict(img='images/train/'),
+        data_root=
+        '/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/foundation_fine_tuned/results/segmentation/ultrasam/coco/',
+        filter_cfg=dict(filter_empty_gt=True),
+        metainfo=dict(classes=('lesion', )),
+        pipeline=[
+            dict(
+                file_client_args=dict(backend='disk'),
+                type='LoadImageFromFile'),
+            dict(type='LoadAnnotations', with_bbox=True, with_mask=True),
+            dict(prob=0.5, type='RandomFlip'),
+            dict(keep_ratio=True, scale=(
+                1024,
+                1024,
+            ), type='FixScaleResize'),
+            dict(
+                normalize=False,
+                number_of_points=[
+                    1,
+                ],
+                test=False,
+                type='GetPointFromMask'),
+            dict(normalize=False, test=False, type='GetPointBox'),
+            dict(prompt_probabilities=[
+                0.0,
+                1.0,
+            ], type='GetPromptType'),
+            dict(type='PackPointDetInputs'),
+        ],
+        type='CocoDataset'),
+    num_workers=0,
+    persistent_workers=False,
+    sampler=dict(shuffle=True, type='DefaultSampler'))
+train_pipeline = [
+    dict(file_client_args=dict(backend='disk'), type='LoadImageFromFile'),
+    dict(type='LoadAnnotations', with_bbox=True, with_mask=True),
+    dict(prob=0.5, type='RandomFlip'),
+    dict(keep_ratio=True, scale=(
+        1024,
+        1024,
+    ), type='FixScaleResize'),
+    dict(
+        normalize=False,
+        number_of_points=[
+            1,
+        ],
+        test=False,
+        type='GetPointFromMask'),
+    dict(normalize=False, test=False, type='GetPointBox'),
+    dict(prompt_probabilities=[
+        0.5,
+        0.5,
+    ], type='GetPromptType'),
+    dict(type='PackPointDetInputs'),
+]
+val_cfg = dict(type='ValLoop')
+val_dataloader = dict(
+    batch_size=1,
+    dataset=dict(
+        ann_file=
+        '/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/foundation_fine_tuned/results/segmentation/ultrasam/coco/annotations/val.json',
+        backend_args=None,
+        data_prefix=dict(img='images/val/'),
+        data_root=
+        '/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/foundation_fine_tuned/results/segmentation/ultrasam/coco/',
+        metainfo=dict(classes=('lesion', )),
+        pipeline=[
+            dict(
+                file_client_args=dict(backend='disk'),
+                type='LoadImageFromFile'),
+            dict(keep_ratio=True, scale=(
+                1024,
+                1024,
+            ), type='FixScaleResize'),
+            dict(type='LoadAnnotations', with_bbox=True, with_mask=True),
+            dict(
+                get_center_point=True,
+                normalize=False,
+                number_of_points=[
+                    1,
+                ],
+                test=True,
+                type='GetPointFromBox'),
+            dict(
+                max_jitter=0.0, normalize=False, test=True,
+                type='GetPointBox'),
+            dict(prompt_probabilities=[
+                0.0,
+                1.0,
+            ], type='GetPromptType'),
+            dict(
+                meta_keys=(
+                    'img_id',
+                    'img_path',
+                    'ori_shape',
+                    'img_shape',
+                    'scale_factor',
+                ),
+                type='PackPointDetInputs'),
+        ],
+        test_mode=True,
+        type='CocoDataset'),
+    drop_last=False,
+    num_workers=0,
+    persistent_workers=False,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+val_evaluator = dict(
+    ann_file=
+    '/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/foundation_fine_tuned/results/segmentation/ultrasam/coco/annotations/val.json',
+    backend_args=None,
+    classwise=True,
+    format_only=False,
+    metric=[
+        'bbox',
+        'segm',
+    ],
+    type='CocoMetric')
+vis_backends = [
+    dict(type='LocalVisBackend'),
+    dict(type='TensorboardVisBackend'),
+]
+visualizer = dict(
+    name='ultrasam_train_20261114_002234_145465_e92fe159',
+    type='PointVisualizer',
+    vis_backends=[
+        dict(type='LocalVisBackend'),
+        dict(type='TensorboardVisBackend'),
+    ])
+work_dir = '/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/foundation_fine_tuned/results/segmentation/ultrasam/runs/20261114_002234_145465'
+
+2026/11/14 00:22:44 - mmengine - INFO - Distributed training is not used, all SyncBatchNorm (SyncBN) layers in the model will be automatically reverted to BatchNormXd layers if they are used.
+2026/11/14 00:22:44 - mmengine - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) MonkeyPatchHook                    
+(BELOW_NORMAL) LoggerHook                         
+(LOWEST      ) EarlyStoppingHook                  
+ -------------------- 
+before_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DistSamplerSeedHook                
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) IterTimerHook                      
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_val_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_val_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DetVisualizationHook               
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_val_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+(LOWEST      ) EarlyStoppingHook                  
+ -------------------- 
+after_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_test_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_test_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_test_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DetVisualizationHook               
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_run:
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+Name of parameter - Initialization information
+
+backbone.pos_embed - torch.Size([1, 64, 64, 768]): 
+Initialized by user-defined `init_weights` in ViTSAM  
+
+backbone.patch_embed.projection.weight - torch.Size([768, 3, 16, 16]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.patch_embed.projection.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.0.ln1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.0.ln1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.0.attn.rel_pos_h - torch.Size([27, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.0.attn.rel_pos_w - torch.Size([27, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.0.attn.qkv.weight - torch.Size([2304, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.0.attn.qkv.bias - torch.Size([2304]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.0.attn.proj.weight - torch.Size([768, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.0.attn.proj.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.0.ln2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.0.ln2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.0.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.0.ffn.layers.0.0.bias - torch.Size([3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.0.ffn.layers.1.weight - torch.Size([768, 3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.0.ffn.layers.1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.1.ln1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.1.ln1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.1.attn.rel_pos_h - torch.Size([27, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.1.attn.rel_pos_w - torch.Size([27, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.1.attn.qkv.weight - torch.Size([2304, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.1.attn.qkv.bias - torch.Size([2304]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.1.attn.proj.weight - torch.Size([768, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.1.attn.proj.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.1.ln2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.1.ln2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.1.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.1.ffn.layers.0.0.bias - torch.Size([3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.1.ffn.layers.1.weight - torch.Size([768, 3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.1.ffn.layers.1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.2.ln1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.2.ln1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.2.attn.rel_pos_h - torch.Size([127, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.2.attn.rel_pos_w - torch.Size([127, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.2.attn.qkv.weight - torch.Size([2304, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.2.attn.qkv.bias - torch.Size([2304]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.2.attn.proj.weight - torch.Size([768, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.2.attn.proj.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.2.ln2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.2.ln2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.2.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.2.ffn.layers.0.0.bias - torch.Size([3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.2.ffn.layers.1.weight - torch.Size([768, 3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.2.ffn.layers.1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.3.ln1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.3.ln1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.3.attn.rel_pos_h - torch.Size([27, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.3.attn.rel_pos_w - torch.Size([27, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.3.attn.qkv.weight - torch.Size([2304, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.3.attn.qkv.bias - torch.Size([2304]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.3.attn.proj.weight - torch.Size([768, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.3.attn.proj.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.3.ln2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.3.ln2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.3.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.3.ffn.layers.0.0.bias - torch.Size([3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.3.ffn.layers.1.weight - torch.Size([768, 3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.3.ffn.layers.1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.4.ln1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.4.ln1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.4.attn.rel_pos_h - torch.Size([27, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.4.attn.rel_pos_w - torch.Size([27, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.4.attn.qkv.weight - torch.Size([2304, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.4.attn.qkv.bias - torch.Size([2304]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.4.attn.proj.weight - torch.Size([768, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.4.attn.proj.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.4.ln2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.4.ln2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.4.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.4.ffn.layers.0.0.bias - torch.Size([3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.4.ffn.layers.1.weight - torch.Size([768, 3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.4.ffn.layers.1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.5.ln1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.5.ln1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.5.attn.rel_pos_h - torch.Size([127, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.5.attn.rel_pos_w - torch.Size([127, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.5.attn.qkv.weight - torch.Size([2304, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.5.attn.qkv.bias - torch.Size([2304]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.5.attn.proj.weight - torch.Size([768, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.5.attn.proj.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.5.ln2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.5.ln2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.5.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.5.ffn.layers.0.0.bias - torch.Size([3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.5.ffn.layers.1.weight - torch.Size([768, 3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.5.ffn.layers.1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.6.ln1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.6.ln1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.6.attn.rel_pos_h - torch.Size([27, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.6.attn.rel_pos_w - torch.Size([27, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.6.attn.qkv.weight - torch.Size([2304, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.6.attn.qkv.bias - torch.Size([2304]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.6.attn.proj.weight - torch.Size([768, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.6.attn.proj.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.6.ln2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.6.ln2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.6.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.6.ffn.layers.0.0.bias - torch.Size([3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.6.ffn.layers.1.weight - torch.Size([768, 3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.6.ffn.layers.1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.7.ln1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.7.ln1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.7.attn.rel_pos_h - torch.Size([27, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.7.attn.rel_pos_w - torch.Size([27, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.7.attn.qkv.weight - torch.Size([2304, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.7.attn.qkv.bias - torch.Size([2304]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.7.attn.proj.weight - torch.Size([768, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.7.attn.proj.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.7.ln2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.7.ln2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.7.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.7.ffn.layers.0.0.bias - torch.Size([3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.7.ffn.layers.1.weight - torch.Size([768, 3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.7.ffn.layers.1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.8.ln1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.8.ln1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.8.attn.rel_pos_h - torch.Size([127, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.8.attn.rel_pos_w - torch.Size([127, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.8.attn.qkv.weight - torch.Size([2304, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.8.attn.qkv.bias - torch.Size([2304]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.8.attn.proj.weight - torch.Size([768, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.8.attn.proj.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.8.ln2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.8.ln2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.8.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.8.ffn.layers.0.0.bias - torch.Size([3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.8.ffn.layers.1.weight - torch.Size([768, 3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.8.ffn.layers.1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.9.ln1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.9.ln1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.9.attn.rel_pos_h - torch.Size([27, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.9.attn.rel_pos_w - torch.Size([27, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.9.attn.qkv.weight - torch.Size([2304, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.9.attn.qkv.bias - torch.Size([2304]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.9.attn.proj.weight - torch.Size([768, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.9.attn.proj.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.9.ln2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.9.ln2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.9.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.9.ffn.layers.0.0.bias - torch.Size([3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.9.ffn.layers.1.weight - torch.Size([768, 3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.9.ffn.layers.1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.10.ln1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.10.ln1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.10.attn.rel_pos_h - torch.Size([27, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.10.attn.rel_pos_w - torch.Size([27, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.10.attn.qkv.weight - torch.Size([2304, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.10.attn.qkv.bias - torch.Size([2304]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.10.attn.proj.weight - torch.Size([768, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.10.attn.proj.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.10.ln2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.10.ln2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.10.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.10.ffn.layers.0.0.bias - torch.Size([3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.10.ffn.layers.1.weight - torch.Size([768, 3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.10.ffn.layers.1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.11.ln1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.11.ln1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.11.attn.rel_pos_h - torch.Size([127, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.11.attn.rel_pos_w - torch.Size([127, 64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.11.attn.qkv.weight - torch.Size([2304, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.11.attn.qkv.bias - torch.Size([2304]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.11.attn.proj.weight - torch.Size([768, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.11.attn.proj.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.11.ln2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.11.ln2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.11.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.11.ffn.layers.0.0.bias - torch.Size([3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.11.ffn.layers.1.weight - torch.Size([768, 3072]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.layers.11.ffn.layers.1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.channel_reduction.0.weight - torch.Size([256, 768, 1, 1]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.channel_reduction.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.channel_reduction.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.channel_reduction.2.weight - torch.Size([256, 256, 3, 3]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.channel_reduction.3.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+backbone.channel_reduction.3.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_upscaling.0.weight - torch.Size([256, 64, 2, 2]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_upscaling.0.bias - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_upscaling.1.weight - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_upscaling.1.bias - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_upscaling.3.weight - torch.Size([64, 32, 2, 2]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_upscaling.3.bias - torch.Size([32]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.0.layers.0.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.0.layers.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.0.layers.1.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.0.layers.2.weight - torch.Size([32, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.0.layers.2.bias - torch.Size([32]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.1.layers.0.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.1.layers.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.1.layers.1.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.1.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.1.layers.2.weight - torch.Size([32, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.1.layers.2.bias - torch.Size([32]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.2.layers.0.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.2.layers.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.2.layers.1.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.2.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.2.layers.2.weight - torch.Size([32, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.2.layers.2.bias - torch.Size([32]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.3.layers.0.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.3.layers.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.3.layers.1.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.3.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.3.layers.2.weight - torch.Size([32, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.output_hypernetworks_mlps.3.layers.2.bias - torch.Size([32]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.iou_prediction_head.layers.0.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.iou_prediction_head.layers.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.iou_prediction_head.layers.1.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.iou_prediction_head.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.iou_prediction_head.layers.2.weight - torch.Size([4, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+bbox_head.iou_prediction_head.layers.2.bias - torch.Size([4]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.self_attn.attn.q_proj_weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.self_attn.attn.k_proj_weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.self_attn.attn.v_proj_weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.self_attn.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.self_attn.attn.out_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.self_attn.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.norm1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.norm1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.cross_attn_token_to_image.attn.q_proj_weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.cross_attn_token_to_image.attn.k_proj_weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.cross_attn_token_to_image.attn.v_proj_weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.cross_attn_token_to_image.attn.in_proj_bias - torch.Size([384]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.cross_attn_token_to_image.attn.out_proj.weight - torch.Size([256, 128]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.cross_attn_token_to_image.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.norm2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.norm2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.mlp.layers.0.0.weight - torch.Size([2048, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.mlp.layers.0.0.bias - torch.Size([2048]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.mlp.layers.1.weight - torch.Size([256, 2048]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.mlp.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.norm3.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.norm3.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.norm4.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.norm4.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.cross_attn_image_to_token.attn.q_proj_weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.cross_attn_image_to_token.attn.k_proj_weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.cross_attn_image_to_token.attn.v_proj_weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.cross_attn_image_to_token.attn.in_proj_bias - torch.Size([384]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.cross_attn_image_to_token.attn.out_proj.weight - torch.Size([256, 128]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.0.cross_attn_image_to_token.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.self_attn.attn.q_proj_weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in SAMTransformerDecoder  
+
+decoder.layers.1.self_attn.attn.k_proj_weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.self_attn.attn.v_proj_weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.self_attn.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.self_attn.attn.out_proj.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.self_attn.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.norm1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.norm1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.cross_attn_token_to_image.attn.q_proj_weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.cross_attn_token_to_image.attn.k_proj_weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.cross_attn_token_to_image.attn.v_proj_weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.cross_attn_token_to_image.attn.in_proj_bias - torch.Size([384]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.cross_attn_token_to_image.attn.out_proj.weight - torch.Size([256, 128]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.cross_attn_token_to_image.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.norm2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.norm2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.mlp.layers.0.0.weight - torch.Size([2048, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.mlp.layers.0.0.bias - torch.Size([2048]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.mlp.layers.1.weight - torch.Size([256, 2048]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.mlp.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.norm3.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.norm3.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.norm4.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.norm4.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.cross_attn_image_to_token.attn.q_proj_weight - torch.Size([128, 256]): 
+Initialized by user-defined `init_weights` in SAMTransformerDecoder  
+
+decoder.layers.1.cross_attn_image_to_token.attn.k_proj_weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.cross_attn_image_to_token.attn.v_proj_weight - torch.Size([128, 256]): 
+Initialized by user-defined `init_weights` in SAMTransformerDecoder  
+
+decoder.layers.1.cross_attn_image_to_token.attn.in_proj_bias - torch.Size([384]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.cross_attn_image_to_token.attn.out_proj.weight - torch.Size([256, 128]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.layers.1.cross_attn_image_to_token.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.final_attn_token_to_image.attn.q_proj_weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.final_attn_token_to_image.attn.k_proj_weight - torch.Size([128, 256]): 
+Initialized by user-defined `init_weights` in SAMTransformerDecoder  
+
+decoder.final_attn_token_to_image.attn.v_proj_weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.final_attn_token_to_image.attn.in_proj_bias - torch.Size([384]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.final_attn_token_to_image.attn.out_proj.weight - torch.Size([256, 128]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.final_attn_token_to_image.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.post_norm.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+decoder.post_norm.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+prompt_encoder.label_encoder.label_embedding.weight - torch.Size([11, 256]): 
+Initialized by user-defined `init_weights` in LabelEmbedEncoder  
+
+prompt_encoder.mask_downscaling.0.weight - torch.Size([4, 1, 2, 2]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+prompt_encoder.mask_downscaling.0.bias - torch.Size([4]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+prompt_encoder.mask_downscaling.1.weight - torch.Size([4]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+prompt_encoder.mask_downscaling.1.bias - torch.Size([4]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+prompt_encoder.mask_downscaling.3.weight - torch.Size([16, 4, 2, 2]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+prompt_encoder.mask_downscaling.3.bias - torch.Size([16]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+prompt_encoder.mask_downscaling.4.weight - torch.Size([16]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+prompt_encoder.mask_downscaling.4.bias - torch.Size([16]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+prompt_encoder.mask_downscaling.6.weight - torch.Size([256, 16, 1, 1]): 
+The value is the same before and after calling `init_weights` of SAM  
+
+prompt_encoder.mask_downscaling.6.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of SAM  
+2026/11/14 00:22:45 - mmengine - INFO - Load checkpoint from /Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/models/ultrasam/UltraSam.pth
+2026/11/14 00:22:45 - mmengine - WARNING - "FileClient" will be deprecated in future. Please use io functions in https://mmengine.readthedocs.io/en/latest/api/fileio.html#file-io
+2026/11/14 00:22:45 - mmengine - INFO - Checkpoints will be saved to /Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/foundation_fine_tuned/results/segmentation/ultrasam/runs/20261114_002234_145465.
+2026/11/14 00:23:18 - mmengine - INFO - Epoch(train)  [1][ 50/150]  lr: 1.0000e-05  eta: 0:56:28  time: 0.6517  data_time: 0.0073  loss: 0.2734  loss_dice: 0.0738  loss_focal: 0.0632  loss_iou: 0.0028  loss_dice.0: 0.0690  loss_focal.0: 0.0626  loss_iou.0: 0.0021  grad_norm: 2.1135
+2026/11/14 00:23:50 - mmengine - INFO - Epoch(train)  [1][100/150]  lr: 1.0000e-05  eta: 0:55:38  time: 0.6450  data_time: 0.0074  loss: 0.2396  loss_dice: 0.0667  loss_focal: 0.0549  loss_iou: 0.0022  loss_dice.0: 0.0631  loss_focal.0: 0.0510  loss_iou.0: 0.0016  grad_norm: 1.9085
+2026/11/14 00:24:22 - mmengine - INFO - Exp name: ultrasam_train_20261114_002234_145465_e92fe159_20261114_002243
+2026/11/14 00:24:22 - mmengine - INFO - Epoch(train)  [1][150/150]  lr: 1.0000e-05  eta: 0:55:01  time: 0.6452  data_time: 0.0076  loss: 0.2083  loss_dice: 0.0623  loss_focal: 0.0452  loss_iou: 0.0018  loss_dice.0: 0.0584  loss_focal.0: 0.0393  loss_iou.0: 0.0014  grad_norm: 1.8042
+2026/11/14 00:24:22 - mmengine - INFO - Saving checkpoint at 1 epochs
+2026/11/14 00:24:36 - mmengine - INFO - Epoch(val)  [1][50/51]    eta: 0:00:00  time: 0.2689  data_time: 0.0051  
+2026/11/14 00:24:37 - mmengine - INFO - Evaluating bbox...
+2026/11/14 00:24:37 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.796 | 1.0    | 0.978  | nan   | 0.789 | 0.8   |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:24:37 - mmengine - INFO - bbox_mAP_copypaste: 0.796 1.000 0.978 -1.000 0.789 0.800
+2026/11/14 00:24:37 - mmengine - INFO - Evaluating segm...
+2026/11/14 00:24:37 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.741 | 1.0    | 0.935  | nan   | 0.731 | 0.75  |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:24:37 - mmengine - INFO - segm_mAP_copypaste: 0.741 1.000 0.935 -1.000 0.731 0.750
+2026/11/14 00:24:37 - mmengine - INFO - Epoch(val) [1][51/51]    coco/lesion_precision: 0.7410  coco/bbox_mAP: 0.7960  coco/bbox_mAP_50: 1.0000  coco/bbox_mAP_75: 0.9780  coco/bbox_mAP_s: -1.0000  coco/bbox_mAP_m: 0.7890  coco/bbox_mAP_l: 0.8000  coco/segm_mAP: 0.7410  coco/segm_mAP_50: 1.0000  coco/segm_mAP_75: 0.9350  coco/segm_mAP_s: -1.0000  coco/segm_mAP_m: 0.7310  coco/segm_mAP_l: 0.7500  data_time: 0.0051  time: 0.2689
+2026/11/14 00:24:37 - mmengine - INFO - The best checkpoint with 0.7410 coco/segm_mAP at 1 epoch is saved to best_coco_segm_mAP_epoch_1.pth.
+2026/11/14 00:25:10 - mmengine - INFO - Epoch(train)  [2][ 50/150]  lr: 1.0000e-05  eta: 0:54:26  time: 0.6454  data_time: 0.0072  loss: 0.2235  loss_dice: 0.0629  loss_focal: 0.0505  loss_iou: 0.0013  loss_dice.0: 0.0589  loss_focal.0: 0.0489  loss_iou.0: 0.0010  grad_norm: 1.7090
+2026/11/14 00:25:42 - mmengine - INFO - Epoch(train)  [2][100/150]  lr: 1.0000e-05  eta: 0:53:51  time: 0.6442  data_time: 0.0075  loss: 0.2231  loss_dice: 0.0598  loss_focal: 0.0547  loss_iou: 0.0011  loss_dice.0: 0.0563  loss_focal.0: 0.0503  loss_iou.0: 0.0008  grad_norm: 1.5510
+2026/11/14 00:26:14 - mmengine - INFO - Exp name: ultrasam_train_20261114_002234_145465_e92fe159_20261114_002243
+2026/11/14 00:26:14 - mmengine - INFO - Epoch(train)  [2][150/150]  lr: 1.0000e-05  eta: 0:53:18  time: 0.6449  data_time: 0.0076  loss: 0.1896  loss_dice: 0.0582  loss_focal: 0.0381  loss_iou: 0.0012  loss_dice.0: 0.0548  loss_focal.0: 0.0364  loss_iou.0: 0.0008  grad_norm: 1.4162
+2026/11/14 00:26:14 - mmengine - INFO - Saving checkpoint at 2 epochs
+2026/11/14 00:26:28 - mmengine - INFO - Epoch(val)  [2][50/51]    eta: 0:00:00  time: 0.2679  data_time: 0.0051  
+2026/11/14 00:26:29 - mmengine - INFO - Evaluating bbox...
+2026/11/14 00:26:29 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.797 | 1.0    | 1.0    | nan   | 0.792 | 0.801 |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:26:29 - mmengine - INFO - bbox_mAP_copypaste: 0.797 1.000 1.000 -1.000 0.792 0.801
+2026/11/14 00:26:29 - mmengine - INFO - Evaluating segm...
+2026/11/14 00:26:29 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.751 | 1.0    | 0.933  | nan   | 0.719 | 0.771 |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:26:29 - mmengine - INFO - segm_mAP_copypaste: 0.751 1.000 0.933 -1.000 0.719 0.771
+2026/11/14 00:26:29 - mmengine - INFO - Epoch(val) [2][51/51]    coco/lesion_precision: 0.7510  coco/bbox_mAP: 0.7970  coco/bbox_mAP_50: 1.0000  coco/bbox_mAP_75: 1.0000  coco/bbox_mAP_s: -1.0000  coco/bbox_mAP_m: 0.7920  coco/bbox_mAP_l: 0.8010  coco/segm_mAP: 0.7510  coco/segm_mAP_50: 1.0000  coco/segm_mAP_75: 0.9330  coco/segm_mAP_s: -1.0000  coco/segm_mAP_m: 0.7190  coco/segm_mAP_l: 0.7710  data_time: 0.0051  time: 0.2679
+2026/11/14 00:26:29 - mmengine - INFO - The previous best checkpoint /Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/foundation_fine_tuned/results/segmentation/ultrasam/runs/20261114_002234_145465/best_coco_segm_mAP_epoch_1.pth is removed
+2026/11/14 00:26:29 - mmengine - INFO - The best checkpoint with 0.7510 coco/segm_mAP at 2 epoch is saved to best_coco_segm_mAP_epoch_2.pth.
+2026/11/14 00:27:02 - mmengine - INFO - Epoch(train)  [3][ 50/150]  lr: 1.0000e-05  eta: 0:52:45  time: 0.6460  data_time: 0.0075  loss: 0.2021  loss_dice: 0.0592  loss_focal: 0.0451  loss_iou: 0.0010  loss_dice.0: 0.0544  loss_focal.0: 0.0416  loss_iou.0: 0.0007  grad_norm: 1.3318
+2026/11/14 00:27:34 - mmengine - INFO - Epoch(train)  [3][100/150]  lr: 1.0000e-05  eta: 0:52:13  time: 0.6463  data_time: 0.0073  loss: 0.2213  loss_dice: 0.0643  loss_focal: 0.0474  loss_iou: 0.0018  loss_dice.0: 0.0604  loss_focal.0: 0.0453  loss_iou.0: 0.0020  grad_norm: 1.3673
+2026/11/14 00:28:07 - mmengine - INFO - Exp name: ultrasam_train_20261114_002234_145465_e92fe159_20261114_002243
+2026/11/14 00:28:07 - mmengine - INFO - Epoch(train)  [3][150/150]  lr: 1.0000e-05  eta: 0:51:41  time: 0.6475  data_time: 0.0076  loss: 0.1813  loss_dice: 0.0519  loss_focal: 0.0409  loss_iou: 0.0006  loss_dice.0: 0.0483  loss_focal.0: 0.0391  loss_iou.0: 0.0005  grad_norm: 1.2558
+2026/11/14 00:28:07 - mmengine - INFO - Saving checkpoint at 3 epochs
+2026/11/14 00:28:21 - mmengine - INFO - Epoch(val)  [3][50/51]    eta: 0:00:00  time: 0.2697  data_time: 0.0051  
+2026/11/14 00:28:21 - mmengine - INFO - Evaluating bbox...
+2026/11/14 00:28:21 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.798 | 1.0    | 0.956  | nan   | 0.78  | 0.809 |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:28:21 - mmengine - INFO - bbox_mAP_copypaste: 0.798 1.000 0.956 -1.000 0.780 0.809
+2026/11/14 00:28:21 - mmengine - INFO - Evaluating segm...
+2026/11/14 00:28:21 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.738 | 1.0    | 0.933  | nan   | 0.705 | 0.759 |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:28:21 - mmengine - INFO - segm_mAP_copypaste: 0.738 1.000 0.933 -1.000 0.705 0.759
+2026/11/14 00:28:21 - mmengine - INFO - Epoch(val) [3][51/51]    coco/lesion_precision: 0.7380  coco/bbox_mAP: 0.7980  coco/bbox_mAP_50: 1.0000  coco/bbox_mAP_75: 0.9560  coco/bbox_mAP_s: -1.0000  coco/bbox_mAP_m: 0.7800  coco/bbox_mAP_l: 0.8090  coco/segm_mAP: 0.7380  coco/segm_mAP_50: 1.0000  coco/segm_mAP_75: 0.9330  coco/segm_mAP_s: -1.0000  coco/segm_mAP_m: 0.7050  coco/segm_mAP_l: 0.7590  data_time: 0.0051  time: 0.2697
+2026/11/14 00:28:53 - mmengine - INFO - Epoch(train)  [4][ 50/150]  lr: 1.0000e-05  eta: 0:51:09  time: 0.6460  data_time: 0.0074  loss: 0.2000  loss_dice: 0.0567  loss_focal: 0.0427  loss_iou: 0.0023  loss_dice.0: 0.0537  loss_focal.0: 0.0430  loss_iou.0: 0.0016  grad_norm: 1.3914
+2026/11/14 00:29:26 - mmengine - INFO - Epoch(train)  [4][100/150]  lr: 1.0000e-05  eta: 0:50:36  time: 0.6455  data_time: 0.0075  loss: 0.2082  loss_dice: 0.0582  loss_focal: 0.0464  loss_iou: 0.0009  loss_dice.0: 0.0560  loss_focal.0: 0.0459  loss_iou.0: 0.0008  grad_norm: 1.4068
+2026/11/14 00:29:58 - mmengine - INFO - Exp name: ultrasam_train_20261114_002234_145465_e92fe159_20261114_002243
+2026/11/14 00:29:58 - mmengine - INFO - Epoch(train)  [4][150/150]  lr: 1.0000e-05  eta: 0:50:04  time: 0.6458  data_time: 0.0074  loss: 0.1760  loss_dice: 0.0503  loss_focal: 0.0391  loss_iou: 0.0008  loss_dice.0: 0.0475  loss_focal.0: 0.0377  loss_iou.0: 0.0006  grad_norm: 1.2590
+2026/11/14 00:29:58 - mmengine - INFO - Saving checkpoint at 4 epochs
+2026/11/14 00:30:12 - mmengine - INFO - Epoch(val)  [4][50/51]    eta: 0:00:00  time: 0.2683  data_time: 0.0050  
+2026/11/14 00:30:12 - mmengine - INFO - Evaluating bbox...
+2026/11/14 00:30:12 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.792 | 1.0    | 0.977  | nan   | 0.784 | 0.797 |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:30:12 - mmengine - INFO - bbox_mAP_copypaste: 0.792 1.000 0.977 -1.000 0.784 0.797
+2026/11/14 00:30:12 - mmengine - INFO - Evaluating segm...
+2026/11/14 00:30:12 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.741 | 1.0    | 0.932  | nan   | 0.719 | 0.757 |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:30:12 - mmengine - INFO - segm_mAP_copypaste: 0.741 1.000 0.932 -1.000 0.719 0.757
+2026/11/14 00:30:12 - mmengine - INFO - Epoch(val) [4][51/51]    coco/lesion_precision: 0.7410  coco/bbox_mAP: 0.7920  coco/bbox_mAP_50: 1.0000  coco/bbox_mAP_75: 0.9770  coco/bbox_mAP_s: -1.0000  coco/bbox_mAP_m: 0.7840  coco/bbox_mAP_l: 0.7970  coco/segm_mAP: 0.7410  coco/segm_mAP_50: 1.0000  coco/segm_mAP_75: 0.9320  coco/segm_mAP_s: -1.0000  coco/segm_mAP_m: 0.7190  coco/segm_mAP_l: 0.7570  data_time: 0.0051  time: 0.2684
+2026/11/14 00:30:44 - mmengine - INFO - Epoch(train)  [5][ 50/150]  lr: 1.0000e-05  eta: 0:49:31  time: 0.6449  data_time: 0.0074  loss: 0.1965  loss_dice: 0.0523  loss_focal: 0.0480  loss_iou: 0.0008  loss_dice.0: 0.0488  loss_focal.0: 0.0458  loss_iou.0: 0.0007  grad_norm: 1.3259
+2026/11/14 00:31:17 - mmengine - INFO - Epoch(train)  [5][100/150]  lr: 1.0000e-05  eta: 0:48:59  time: 0.6456  data_time: 0.0076  loss: 0.1802  loss_dice: 0.0537  loss_focal: 0.0363  loss_iou: 0.0012  loss_dice.0: 0.0513  loss_focal.0: 0.0370  loss_iou.0: 0.0008  grad_norm: 1.1887
+2026/11/14 00:31:49 - mmengine - INFO - Exp name: ultrasam_train_20261114_002234_145465_e92fe159_20261114_002243
+2026/11/14 00:31:49 - mmengine - INFO - Epoch(train)  [5][150/150]  lr: 1.0000e-05  eta: 0:48:26  time: 0.6442  data_time: 0.0073  loss: 0.1816  loss_dice: 0.0539  loss_focal: 0.0394  loss_iou: 0.0009  loss_dice.0: 0.0508  loss_focal.0: 0.0359  loss_iou.0: 0.0007  grad_norm: 1.1432
+2026/11/14 00:31:49 - mmengine - INFO - Saving checkpoint at 5 epochs
+2026/11/14 00:32:03 - mmengine - INFO - Epoch(val)  [5][50/51]    eta: 0:00:00  time: 0.2675  data_time: 0.0051  
+2026/11/14 00:32:03 - mmengine - INFO - Evaluating bbox...
+2026/11/14 00:32:03 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.802 | 1.0    | 0.977  | nan   | 0.801 | 0.805 |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:32:03 - mmengine - INFO - bbox_mAP_copypaste: 0.802 1.000 0.977 -1.000 0.801 0.805
+2026/11/14 00:32:03 - mmengine - INFO - Evaluating segm...
+2026/11/14 00:32:03 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.744 | 1.0    | 0.932  | nan   | 0.72  | 0.76  |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:32:03 - mmengine - INFO - segm_mAP_copypaste: 0.744 1.000 0.932 -1.000 0.720 0.760
+2026/11/14 00:32:03 - mmengine - INFO - Epoch(val) [5][51/51]    coco/lesion_precision: 0.7440  coco/bbox_mAP: 0.8020  coco/bbox_mAP_50: 1.0000  coco/bbox_mAP_75: 0.9770  coco/bbox_mAP_s: -1.0000  coco/bbox_mAP_m: 0.8010  coco/bbox_mAP_l: 0.8050  coco/segm_mAP: 0.7440  coco/segm_mAP_50: 1.0000  coco/segm_mAP_75: 0.9320  coco/segm_mAP_s: -1.0000  coco/segm_mAP_m: 0.7200  coco/segm_mAP_l: 0.7600  data_time: 0.0051  time: 0.2675
+2026/11/14 00:32:35 - mmengine - INFO - Epoch(train)  [6][ 50/150]  lr: 1.0000e-05  eta: 0:47:53  time: 0.6442  data_time: 0.0072  loss: 0.1780  loss_dice: 0.0514  loss_focal: 0.0391  loss_iou: 0.0009  loss_dice.0: 0.0489  loss_focal.0: 0.0371  loss_iou.0: 0.0007  grad_norm: 1.1546
+2026/11/14 00:33:07 - mmengine - INFO - Epoch(train)  [6][100/150]  lr: 1.0000e-05  eta: 0:47:20  time: 0.6436  data_time: 0.0074  loss: 0.1777  loss_dice: 0.0492  loss_focal: 0.0406  loss_iou: 0.0008  loss_dice.0: 0.0471  loss_focal.0: 0.0393  loss_iou.0: 0.0008  grad_norm: 1.1029
+2026/11/14 00:33:40 - mmengine - INFO - Exp name: ultrasam_train_20261114_002234_145465_e92fe159_20261114_002243
+2026/11/14 00:33:40 - mmengine - INFO - Epoch(train)  [6][150/150]  lr: 1.0000e-05  eta: 0:46:48  time: 0.6457  data_time: 0.0076  loss: 0.1911  loss_dice: 0.0556  loss_focal: 0.0409  loss_iou: 0.0022  loss_dice.0: 0.0517  loss_focal.0: 0.0390  loss_iou.0: 0.0017  grad_norm: 1.2458
+2026/11/14 00:33:40 - mmengine - INFO - Saving checkpoint at 6 epochs
+2026/11/14 00:33:53 - mmengine - INFO - Epoch(val)  [6][50/51]    eta: 0:00:00  time: 0.2684  data_time: 0.0051  
+2026/11/14 00:33:54 - mmengine - INFO - Evaluating bbox...
+2026/11/14 00:33:54 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.794 | 1.0    | 0.957  | nan   | 0.788 | 0.8   |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:33:54 - mmengine - INFO - bbox_mAP_copypaste: 0.794 1.000 0.957 -1.000 0.788 0.800
+2026/11/14 00:33:54 - mmengine - INFO - Evaluating segm...
+2026/11/14 00:33:54 - mmengine - INFO - 
++----------+------+--------+--------+-------+-------+-------+
+| category | mAP  | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+------+--------+--------+-------+-------+-------+
+| lesion   | 0.74 | 1.0    | 0.933  | nan   | 0.726 | 0.751 |
++----------+------+--------+--------+-------+-------+-------+
+2026/11/14 00:33:54 - mmengine - INFO - segm_mAP_copypaste: 0.740 1.000 0.933 -1.000 0.726 0.751
+2026/11/14 00:33:54 - mmengine - INFO - Epoch(val) [6][51/51]    coco/lesion_precision: 0.7400  coco/bbox_mAP: 0.7940  coco/bbox_mAP_50: 1.0000  coco/bbox_mAP_75: 0.9570  coco/bbox_mAP_s: -1.0000  coco/bbox_mAP_m: 0.7880  coco/bbox_mAP_l: 0.8000  coco/segm_mAP: 0.7400  coco/segm_mAP_50: 1.0000  coco/segm_mAP_75: 0.9330  coco/segm_mAP_s: -1.0000  coco/segm_mAP_m: 0.7260  coco/segm_mAP_l: 0.7510  data_time: 0.0051  time: 0.2684
+2026/11/14 00:34:26 - mmengine - INFO - Epoch(train)  [7][ 50/150]  lr: 1.0000e-05  eta: 0:46:16  time: 0.6455  data_time: 0.0074  loss: 0.1646  loss_dice: 0.0434  loss_focal: 0.0396  loss_iou: 0.0007  loss_dice.0: 0.0414  loss_focal.0: 0.0391  loss_iou.0: 0.0005  grad_norm: 1.2860
+2026/11/14 00:34:58 - mmengine - INFO - Exp name: ultrasam_train_20261114_002234_145465_e92fe159_20261114_002243
+2026/11/14 00:34:58 - mmengine - INFO - Epoch(train)  [7][100/150]  lr: 1.0000e-05  eta: 0:45:44  time: 0.6474  data_time: 0.0076  loss: 0.1785  loss_dice: 0.0512  loss_focal: 0.0385  loss_iou: 0.0008  loss_dice.0: 0.0487  loss_focal.0: 0.0385  loss_iou.0: 0.0009  grad_norm: 1.3587
+2026/11/14 00:35:31 - mmengine - INFO - Exp name: ultrasam_train_20261114_002234_145465_e92fe159_20261114_002243
+2026/11/14 00:35:31 - mmengine - INFO - Epoch(train)  [7][150/150]  lr: 1.0000e-05  eta: 0:45:12  time: 0.6459  data_time: 0.0074  loss: 0.1670  loss_dice: 0.0515  loss_focal: 0.0335  loss_iou: 0.0004  loss_dice.0: 0.0494  loss_focal.0: 0.0319  loss_iou.0: 0.0003  grad_norm: 1.3321
+2026/11/14 00:35:31 - mmengine - INFO - Saving checkpoint at 7 epochs
+2026/11/14 00:35:45 - mmengine - INFO - Epoch(val)  [7][50/51]    eta: 0:00:00  time: 0.2686  data_time: 0.0051  
+2026/11/14 00:35:45 - mmengine - INFO - Evaluating bbox...
+2026/11/14 00:35:45 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.806 | 1.0    | 0.957  | nan   | 0.803 | 0.811 |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:35:45 - mmengine - INFO - bbox_mAP_copypaste: 0.806 1.000 0.957 -1.000 0.803 0.811
+2026/11/14 00:35:45 - mmengine - INFO - Evaluating segm...
+2026/11/14 00:35:45 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.744 | 1.0    | 0.958  | nan   | 0.725 | 0.758 |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:35:45 - mmengine - INFO - segm_mAP_copypaste: 0.744 1.000 0.958 -1.000 0.725 0.758
+2026/11/14 00:35:45 - mmengine - INFO - Epoch(val) [7][51/51]    coco/lesion_precision: 0.7440  coco/bbox_mAP: 0.8060  coco/bbox_mAP_50: 1.0000  coco/bbox_mAP_75: 0.9570  coco/bbox_mAP_s: -1.0000  coco/bbox_mAP_m: 0.8030  coco/bbox_mAP_l: 0.8110  coco/segm_mAP: 0.7440  coco/segm_mAP_50: 1.0000  coco/segm_mAP_75: 0.9580  coco/segm_mAP_s: -1.0000  coco/segm_mAP_m: 0.7250  coco/segm_mAP_l: 0.7580  data_time: 0.0051  time: 0.2688
+2026/11/14 00:36:17 - mmengine - INFO - Epoch(train)  [8][ 50/150]  lr: 1.0000e-05  eta: 0:44:40  time: 0.6469  data_time: 0.0076  loss: 0.1565  loss_dice: 0.0447  loss_focal: 0.0337  loss_iou: 0.0005  loss_dice.0: 0.0432  loss_focal.0: 0.0341  loss_iou.0: 0.0005  grad_norm: 1.1284
+2026/11/14 00:36:50 - mmengine - INFO - Epoch(train)  [8][100/150]  lr: 1.0000e-05  eta: 0:44:07  time: 0.6464  data_time: 0.0074  loss: 0.1580  loss_dice: 0.0492  loss_focal: 0.0308  loss_iou: 0.0007  loss_dice.0: 0.0464  loss_focal.0: 0.0301  loss_iou.0: 0.0007  grad_norm: 1.0742
+2026/11/14 00:37:22 - mmengine - INFO - Exp name: ultrasam_train_20261114_002234_145465_e92fe159_20261114_002243
+2026/11/14 00:37:22 - mmengine - INFO - Epoch(train)  [8][150/150]  lr: 1.0000e-05  eta: 0:43:35  time: 0.6461  data_time: 0.0073  loss: 0.1745  loss_dice: 0.0470  loss_focal: 0.0395  loss_iou: 0.0007  loss_dice.0: 0.0456  loss_focal.0: 0.0411  loss_iou.0: 0.0006  grad_norm: 1.0526
+2026/11/14 00:37:22 - mmengine - INFO - Saving checkpoint at 8 epochs
+2026/11/14 00:37:36 - mmengine - INFO - Epoch(val)  [8][50/51]    eta: 0:00:00  time: 0.2688  data_time: 0.0051  
+2026/11/14 00:37:36 - mmengine - INFO - Evaluating bbox...
+2026/11/14 00:37:36 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.812 | 1.0    | 1.0    | nan   | 0.82  | 0.81  |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:37:36 - mmengine - INFO - bbox_mAP_copypaste: 0.812 1.000 1.000 -1.000 0.820 0.810
+2026/11/14 00:37:36 - mmengine - INFO - Evaluating segm...
+2026/11/14 00:37:36 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.747 | 1.0    | 0.937  | nan   | 0.735 | 0.754 |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:37:36 - mmengine - INFO - segm_mAP_copypaste: 0.747 1.000 0.937 -1.000 0.735 0.754
+2026/11/14 00:37:36 - mmengine - INFO - Epoch(val) [8][51/51]    coco/lesion_precision: 0.7470  coco/bbox_mAP: 0.8120  coco/bbox_mAP_50: 1.0000  coco/bbox_mAP_75: 1.0000  coco/bbox_mAP_s: -1.0000  coco/bbox_mAP_m: 0.8200  coco/bbox_mAP_l: 0.8100  coco/segm_mAP: 0.7470  coco/segm_mAP_50: 1.0000  coco/segm_mAP_75: 0.9370  coco/segm_mAP_s: -1.0000  coco/segm_mAP_m: 0.7350  coco/segm_mAP_l: 0.7540  data_time: 0.0051  time: 0.2690
+2026/11/14 00:38:08 - mmengine - INFO - Epoch(train)  [9][ 50/150]  lr: 1.0000e-05  eta: 0:43:03  time: 0.6461  data_time: 0.0073  loss: 0.1493  loss_dice: 0.0456  loss_focal: 0.0294  loss_iou: 0.0005  loss_dice.0: 0.0439  loss_focal.0: 0.0294  loss_iou.0: 0.0006  grad_norm: 1.0383
+2026/11/14 00:38:41 - mmengine - INFO - Epoch(train)  [9][100/150]  lr: 1.0000e-05  eta: 0:42:31  time: 0.6461  data_time: 0.0074  loss: 0.1468  loss_dice: 0.0411  loss_focal: 0.0324  loss_iou: 0.0004  loss_dice.0: 0.0396  loss_focal.0: 0.0329  loss_iou.0: 0.0004  grad_norm: 1.0577
+2026/11/14 00:39:13 - mmengine - INFO - Exp name: ultrasam_train_20261114_002234_145465_e92fe159_20261114_002243
+2026/11/14 00:39:13 - mmengine - INFO - Epoch(train)  [9][150/150]  lr: 1.0000e-05  eta: 0:41:58  time: 0.6452  data_time: 0.0075  loss: 0.1621  loss_dice: 0.0450  loss_focal: 0.0373  loss_iou: 0.0002  loss_dice.0: 0.0435  loss_focal.0: 0.0359  loss_iou.0: 0.0002  grad_norm: 1.0879
+2026/11/14 00:39:13 - mmengine - INFO - Saving checkpoint at 9 epochs
+2026/11/14 00:39:27 - mmengine - INFO - Epoch(val)  [9][50/51]    eta: 0:00:00  time: 0.2681  data_time: 0.0050  
+2026/11/14 00:39:27 - mmengine - INFO - Evaluating bbox...
+2026/11/14 00:39:27 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.802 | 1.0    | 1.0    | nan   | 0.81  | 0.801 |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:39:27 - mmengine - INFO - bbox_mAP_copypaste: 0.802 1.000 1.000 -1.000 0.810 0.801
+2026/11/14 00:39:27 - mmengine - INFO - Evaluating segm...
+2026/11/14 00:39:27 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.734 | 1.0    | 0.937  | nan   | 0.714 | 0.75  |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:39:27 - mmengine - INFO - segm_mAP_copypaste: 0.734 1.000 0.937 -1.000 0.714 0.750
+2026/11/14 00:39:27 - mmengine - INFO - Epoch(val) [9][51/51]    coco/lesion_precision: 0.7340  coco/bbox_mAP: 0.8020  coco/bbox_mAP_50: 1.0000  coco/bbox_mAP_75: 1.0000  coco/bbox_mAP_s: -1.0000  coco/bbox_mAP_m: 0.8100  coco/bbox_mAP_l: 0.8010  coco/segm_mAP: 0.7340  coco/segm_mAP_50: 1.0000  coco/segm_mAP_75: 0.9370  coco/segm_mAP_s: -1.0000  coco/segm_mAP_m: 0.7140  coco/segm_mAP_l: 0.7500  data_time: 0.0051  time: 0.2683
+2026/11/14 00:40:00 - mmengine - INFO - Epoch(train) [10][ 50/150]  lr: 1.0000e-05  eta: 0:41:26  time: 0.6464  data_time: 0.0073  loss: 0.1601  loss_dice: 0.0456  loss_focal: 0.0346  loss_iou: 0.0008  loss_dice.0: 0.0445  loss_focal.0: 0.0338  loss_iou.0: 0.0008  grad_norm: 1.0958
+2026/11/14 00:40:32 - mmengine - INFO - Epoch(train) [10][100/150]  lr: 1.0000e-05  eta: 0:40:54  time: 0.6451  data_time: 0.0075  loss: 0.1492  loss_dice: 0.0415  loss_focal: 0.0348  loss_iou: 0.0006  loss_dice.0: 0.0391  loss_focal.0: 0.0327  loss_iou.0: 0.0005  grad_norm: 1.1323
+2026/11/14 00:41:04 - mmengine - INFO - Exp name: ultrasam_train_20261114_002234_145465_e92fe159_20261114_002243
+2026/11/14 00:41:04 - mmengine - INFO - Epoch(train) [10][150/150]  lr: 1.0000e-05  eta: 0:40:21  time: 0.6452  data_time: 0.0075  loss: 0.1292  loss_dice: 0.0382  loss_focal: 0.0267  loss_iou: 0.0003  loss_dice.0: 0.0369  loss_focal.0: 0.0268  loss_iou.0: 0.0003  grad_norm: 1.0947
+2026/11/14 00:41:04 - mmengine - INFO - Saving checkpoint at 10 epochs
+2026/11/14 00:41:18 - mmengine - INFO - Epoch(val) [10][50/51]    eta: 0:00:00  time: 0.2691  data_time: 0.0051  
+2026/11/14 00:41:18 - mmengine - INFO - Evaluating bbox...
+2026/11/14 00:41:18 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.804 | 1.0    | 0.977  | nan   | 0.819 | 0.8   |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:41:18 - mmengine - INFO - bbox_mAP_copypaste: 0.804 1.000 0.977 -1.000 0.819 0.800
+2026/11/14 00:41:18 - mmengine - INFO - Evaluating segm...
+2026/11/14 00:41:18 - mmengine - INFO - 
++----------+-------+--------+--------+-------+-------+-------+
+| category | mAP   | mAP_50 | mAP_75 | mAP_s | mAP_m | mAP_l |
++----------+-------+--------+--------+-------+-------+-------+
+| lesion   | 0.745 | 1.0    | 0.928  | nan   | 0.725 | 0.758 |
++----------+-------+--------+--------+-------+-------+-------+
+2026/11/14 00:41:18 - mmengine - INFO - segm_mAP_copypaste: 0.745 1.000 0.928 -1.000 0.725 0.758
+2026/11/14 00:41:18 - mmengine - INFO - Epoch(val) [10][51/51]    coco/lesion_precision: 0.7450  coco/bbox_mAP: 0.8040  coco/bbox_mAP_50: 1.0000  coco/bbox_mAP_75: 0.9770  coco/bbox_mAP_s: -1.0000  coco/bbox_mAP_m: 0.8190  coco/bbox_mAP_l: 0.8000  coco/segm_mAP: 0.7450  coco/segm_mAP_50: 1.0000  coco/segm_mAP_75: 0.9280  coco/segm_mAP_s: -1.0000  coco/segm_mAP_m: 0.7250  coco/segm_mAP_l: 0.7580  data_time: 0.0051  time: 0.2691
+2026/11/14 00:41:18 - mmengine - INFO - the monitored metric did not improve in the last 8 records. best score: 0.751. 

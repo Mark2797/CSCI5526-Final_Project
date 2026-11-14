@@ -4,6 +4,4 @@
 /third_party
 .DS_Store
 *.pt
-
-foundation_frozen/results/
-foundation_fine_tuned/results/
+*.pth

@@ -1,0 +1,19 @@
+{
+  "Model": "samus",
+  "Task": "Segmentation / fine-tuned oracle point",
+  "Mode": "full",
+  "Status": "PASS",
+  "Batch size": 16,
+  "Accum steps": 1,
+  "Test cases": 51,
+  "Best epoch": 3,
+  "Exposure": "Not listed in US30K",
+  "Checkpoint": "/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/foundation_fine_tuned/results/segmentation/samus/best.pt",
+  "split_fingerprint": "b94997394ad22ccd01472de3b5d277ad3f7d04168c8acb0efdbd4862d701d9c1",
+  "Dice": 0.872776980329856,
+  "IoU": 0.7807085696229213,
+  "Mask precision": 0.8696694214322531,
+  "Mask recall": 0.89165794685138,
+  "HD95 (pixels)": 22.798553927477187,
+  "HD95 (% image diagonal)": 2.7987189204406757
+}

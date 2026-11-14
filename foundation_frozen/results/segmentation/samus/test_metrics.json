@@ -1,0 +1,18 @@
+{
+  "Model": "samus",
+  "Task": "Segmentation / oracle prompt",
+  "Status": "PASS",
+  "Test cases": 51,
+  "Exposure": "Not listed (US30K)",
+  "Dice": 0.7324065420946068,
+  "IoU": 0.6282194669751098,
+  "Mask precision": 0.6754557342419262,
+  "Mask recall": 0.8925000118666038,
+  "HD95 (pixels)": 65.35597178596792,
+  "HD95 (% image diagonal)": 7.777272177606698,
+  "Saved model": "/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/foundation_frozen/results/segmentation/samus/frozen_model.pt",
+  "Mode": "oracle_prompt_segmentation",
+  "split_fingerprint": "b94997394ad22ccd01472de3b5d277ad3f7d04168c8acb0efdbd4862d701d9c1",
+  "seed": 5526,
+  "checkpoint_file": "frozen_model.pt"
+}
