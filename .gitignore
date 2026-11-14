@@ -3,5 +3,7 @@
 /models
 /third_party
 .DS_Store
-/results/baselines/checkpoints
 *.pt
+
+foundation_frozen/results/
+foundation_fine_tuned/results/
