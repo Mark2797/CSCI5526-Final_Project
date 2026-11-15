@@ -71,22 +71,24 @@ After completing the environment check, each team member can run the experiments
 
 | Group | Notebook | Models / training mode |
 |---|---|---|
-| **Baseline · Frozen** | `baseline_frozen/classification_baseline_frozen.ipynb` | ResNet-50 (ImageNet or random frozen backbone); train a linear classification head. |
-| **Baseline · Frozen** | `baseline_frozen/segmentation_baseline_frozen.ipynb` | U-Net / ResNet-34 (ImageNet or random frozen encoder); train decoder and segmentation head. **Not** a linear probe. |
+| **Baseline · Frozen** | `baseline_frozen/classification_baseline_frozen.ipynb` | ResNet-50 with frozen ImageNet encoder; train a linear classification head. |
+| **Baseline · Frozen** | `baseline_frozen/segmentation_baseline_frozen.ipynb` | U-Net / ResNet-34 with frozen ImageNet encoder; train decoder and segmentation head. **Not** a linear probe. |
 | **Baseline · Fine-tuned** | `baseline_fine_tuned/classification_baseline_fine_tuned.ipynb` | ResNet-50: full fine-tuning from ImageNet weights, or full training from random initialization. |
 | **Baseline · Fine-tuned** | `baseline_fine_tuned/segmentation_baseline_fine_tuned.ipynb` | U-Net / ResNet-34: full fine-tuning with ImageNet encoder, or full training from scratch. |
-| **Foundation · Frozen** | `foundation_frozen/foundation_frozen.ipynb` | USFM, EchoCare, OpenUS, RadImageNet: frozen encoders + linear probes; SAMUS and UltraSam: zero-shot prompted segmentation. Also the final environment check above. |
+| **Foundation · Frozen** | `foundation_frozen/foundation_frozen.ipynb` | USFM, EchoCare, OpenUS, RadImageNet: frozen encoders + linear probes; SAMUS and UltraSam: oracle single-positive-point segmentation. Also the final environment check above. |
 | **Foundation · Fine-tuned** | `foundation_fine_tuned/classification_fine_tuned.ipynb` | Full fine-tuning: USFM, EchoCare, OpenUS, RadImageNet. |
 | **Foundation · Fine-tuned** | `foundation_fine_tuned/samus_fine_tuned.ipynb` | Full fine-tuning: SAMUS segmentation. |
-| **Foundation · Fine-tuned** | `foundation_fine_tuned/ultrasam_fine_tuned.ipynb` | Full fine-tuning: UltraSam segmentation; includes a training preflight check. |
+| **Foundation · Fine-tuned** | `foundation_fine_tuned/ultrasam_fine_tuned.ipynb` | Full fine-tuning: UltraSam segmentation using oracle single-positive-point prompts; includes a training preflight check. |
 
-For frozen vs. fine-tuned comparisons, run `baseline_foundation_comparison/classification_comparison.ipynb` or `baseline_foundation_comparison/segmentation_comparison.ipynb` (AUROC/AUPRC and Dice/IoU/HD95, respectively). These use saved results; no retraining is needed.
+For clinical label probing across the 12 foundation and 6 baseline encoder configurations, run `linear_probing/training.ipynb` followed by `linear_probing/evaluation.ipynb` (target-specific CV, fixed held-out test; saved probes are reused).
 
-**Shared outputs:** All four training folders are available on [Google Drive](https://drive.google.com/drive/folders/1t7xEeVpYoDp-y46guJYKeV1LooO4lkDi?usp=drive_link) (also linked in [`model_checkpoints.txt`](model_checkpoints.txt)). Keep their original repository-relative paths when downloading them.
+For frozen vs. fine-tuned **foundation-model** comparisons, run `baseline_foundation_comparison/classification_comparison.ipynb` or `baseline_foundation_comparison/segmentation_comparison.ipynb` (AUROC/AUPRC and Dice/IoU/HD95, respectively). These use saved results; no retraining is needed.
 
-**Consistency checklist:** Keep the canonical `stratified_split.json` unchanged; fit on `train`, select checkpoints and hyperparameters on `val`, and report final performance only on `test`. Use the same evaluation definitions and clearly label frozen vs. fine-tuned methods. For segmentation, **SAMUS point prompts and UltraSam box prompts use ground-truth information**, unlike automatic U-Net predictions; these are not identical evaluation conditions. OpenUS and UltraSam also have potential BrEaST pretraining overlap, which must be disclosed when interpreting comparisons.
+**Shared training artifacts:** Team artifacts may be exchanged via [Google Drive](https://drive.google.com/drive/folders/1t7xEeVpYoDp-y46guJYKeV1LooO4lkDi?usp=drive_link) (also in [`model_checkpoints.txt`](model_checkpoints.txt)). Verify the saved split fingerprint and oracle-point protocol before reusing segmentation results.
 
-Each experiment saves checkpoints, predictions, and metrics under its own `results/` directory. Keep generated `results/`, `data/`, `models/`, and `third_party/` out of Git. **Commit the root `stratified_split.json`**, shared source code, and notebook configurations; teammates can share generated results separately.
+**Consistency checklist:** Keep the canonical `stratified_split.json` unchanged; fit on `train`, select checkpoints and hyperparameters on `val`, and report final performance only on `test`. Use the same evaluation definitions and clearly label frozen vs. fine-tuned methods. For segmentation, **SAMUS and UltraSam both use the same GT-derived single positive point** for segmentation (oracle prompts, not automatic localization); U-Net baselines are automatic mask predictors. Cross-model scores should be interpreted with that distinction. OpenUS and UltraSam also have potential BrEaST pretraining overlap, which must be disclosed when interpreting comparisons.
+
+Each experiment saves checkpoints, predictions, and metrics under its own `results/` directory. Generated `data/`, `models/`, `third_party/` and large checkpoint weights should remain outside Git; evaluation metrics and figures in `results/` may be committed. **Commit the root `stratified_split.json`**, shared source code, and notebook configurations; teammates can share generated results separately.
 
 ## 5. Run policy (`RUN_POLICY`)
 

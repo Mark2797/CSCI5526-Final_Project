@@ -1,0 +1,48 @@
+target,kind,group,source,train_n,train_counts,val_n,val_counts,test_n,test_counts,token
+malignancy,binary,diagnosis,Classification,150,"{0: 92, 1: 58}",51,"{0: 31, 1: 20}",51,"{0: 31, 1: 20}",
+shape,multiclass,image_descriptor,Shape,150,"{'irregular': 85, 'oval': 56, 'round': 9}",51,"{'oval': 25, 'irregular': 22, 'round': 4}",51,"{'irregular': 33, 'oval': 16, 'round': 2}",
+shape_irregular,binary,image_descriptor,Shape,150,"{1: 85, 0: 65}",51,"{0: 29, 1: 22}",51,"{1: 33, 0: 18}",
+margin_not_circumscribed,binary,image_descriptor,Margin,150,"{1: 86, 0: 64}",51,"{0: 27, 1: 24}",51,"{1: 27, 0: 24}",
+echogenicity,multiclass,image_descriptor,Echogenicity,150,"{'hypoechoic': 84, 'heterogeneous': 38, 'isoechoic': 9, 'complex cystic/solid': 8, 'anechoic': 8, 'hyperechoic': 3}",51,"{'hypoechoic': 28, 'heterogeneous': 13, 'hyperechoic': 3, 'anechoic': 3, 'complex cystic/solid': 2, 'isoechoic': 2}",51,"{'hypoechoic': 36, 'heterogeneous': 6, 'anechoic': 4, 'hyperechoic': 3, 'isoechoic': 1, 'complex cystic/solid': 1}",
+echogenicity_hypoechoic,binary,image_descriptor,Echogenicity,150,"{1: 84, 0: 66}",51,"{1: 28, 0: 23}",51,"{1: 36, 0: 15}",
+posterior_features,multiclass,image_descriptor,Posterior_features,150,"{'no': 95, 'shadowing': 28, 'enhancement': 20, 'combined': 7}",51,"{'no': 31, 'shadowing': 12, 'enhancement': 8}",51,"{'no': 33, 'shadowing': 10, 'enhancement': 8}",
+posterior_shadowing,binary,image_descriptor,Posterior_features,150,"{0: 115, 1: 35}",51,"{0: 39, 1: 12}",51,"{0: 41, 1: 10}",
+posterior_enhancement,binary,image_descriptor,Posterior_features,150,"{0: 123, 1: 27}",51,"{0: 43, 1: 8}",51,"{0: 43, 1: 8}",
+halo,binary,image_descriptor,Halo,150,"{0: 117, 1: 33}",51,"{0: 41, 1: 10}",51,"{0: 39, 1: 12}",
+calcifications,binary,image_descriptor,Calcifications,150,"{0: 132, 1: 18}",51,"{0: 45, 1: 6}",51,"{0: 48, 1: 3}",
+skin_thickening,binary,image_descriptor,Skin_thickening,150,"{0: 140, 1: 10}",51,"{0: 49, 1: 2}",51,"{0: 48, 1: 3}",
+tissue_composition,multiclass,image_descriptor,Tissue_composition,115,"{'heterogeneous: predominantly fat': 43, 'heterogeneous: predominantly fibroglandular': 31, 'homogeneous: fibroglandular': 23, 'homogeneous: fat': 15, 'lactating&homogeneous: fibroglandular': 2, 'lactating&heterogeneous: predominantly fibroglandular': 1}",45,"{'heterogeneous: predominantly fat': 17, 'heterogeneous: predominantly fibroglandular': 12, 'homogeneous: fibroglandular': 10, 'homogeneous: fat': 4, 'lactating': 1, 'lactating&heterogeneous: predominantly fat': 1}",43,"{'heterogeneous: predominantly fat': 17, 'heterogeneous: predominantly fibroglandular': 12, 'homogeneous: fibroglandular': 9, 'homogeneous: fat': 5}",
+birads,multiclass,assessment,BIRADS,150,"{'5': 32, '4c': 29, '3': 26, '4a': 25, '4b': 24, '2': 14}",51,"{'4b': 12, '4a': 10, '5': 9, '2': 7, '4c': 7, '3': 6}",51,"{'4c': 13, '4b': 10, '2': 9, '4a': 9, '3': 5, '5': 5}",
+birads_4plus,binary,assessment,BIRADS,150,"{1: 110, 0: 40}",51,"{1: 38, 0: 13}",51,"{1: 37, 0: 14}",
+age,regression,patient,Age,125,continuous values (n=125),44,continuous values (n=44),42,continuous values (n=42),
+verification,multiclass,clinical,Verification,150,"{'confirmed by biopsy': 118, 'confirmed by follow-up care': 32}",51,"{'confirmed by biopsy': 39, 'confirmed by follow-up care': 12}",51,"{'confirmed by biopsy': 40, 'confirmed by follow-up care': 11}",
+margin__angular,binary,image_descriptor,Margin,150,"{0: 122, 1: 28}",51,"{0: 42, 1: 9}",51,"{0: 46, 1: 5}",angular
+margin__indistinct,binary,image_descriptor,Margin,150,"{1: 78, 0: 72}",51,"{0: 34, 1: 17}",51,"{0: 31, 1: 20}",indistinct
+margin__microlobulated,binary,image_descriptor,Margin,150,"{0: 129, 1: 21}",51,"{0: 45, 1: 6}",51,"{0: 42, 1: 9}",microlobulated
+margin__spiculated,binary,image_descriptor,Margin,150,"{0: 132, 1: 18}",51,"{0: 42, 1: 9}",51,"{0: 45, 1: 6}",spiculated
+signs__no,binary,clinical,Signs,122,"{1.0: 82, 0.0: 40}",44,"{1.0: 31, 0.0: 13}",41,"{1.0: 31, 0.0: 10}",no
+signs__palpable,binary,clinical,Signs,122,"{0.0: 85, 1.0: 37}",44,"{0.0: 31, 1.0: 13}",41,"{0.0: 33, 1.0: 8}",palpable
+symptoms__family_history_of_breast_ovarian_cancer,binary,clinical,Symptoms,95,"{0.0: 79, 1.0: 16}",31,"{0.0: 28, 1.0: 3}",32,"{0.0: 29, 1.0: 3}",family history of breast/ovarian cancer
+symptoms__hrt_hormonal_contraception,binary,clinical,Symptoms,95,"{0.0: 84, 1.0: 11}",31,"{0.0: 27, 1.0: 4}",32,"{0.0: 30, 1.0: 2}",hrt/hormonal contraception
+symptoms__nipple_discharge,binary,clinical,Symptoms,95,"{0.0: 92, 1.0: 3}",31,"{0.0: 29, 1.0: 2}",32,"{0.0: 30, 1.0: 2}",nipple discharge
+symptoms__no,binary,clinical,Symptoms,95,"{1.0: 68, 0.0: 27}",31,"{1.0: 21, 0.0: 10}",32,"{1.0: 24, 0.0: 8}",no
+interpretation__breast_scar_surgery,binary,assessment,Interpretation,150,"{0: 147, 1: 3}",51,"{0: 49, 1: 2}",51,"{0: 50, 1: 1}",breast scar (surgery)
+interpretation__complex_cyst_non_simple_cyst,binary,assessment,Interpretation,150,"{0: 138, 1: 12}",51,"{0: 45, 1: 6}",51,"{0: 42, 1: 9}",complex cyst / non-simple cyst
+interpretation__cyst_filled_with_thick_fluid,binary,assessment,Interpretation,150,"{0: 136, 1: 14}",51,"{0: 41, 1: 10}",51,"{0: 44, 1: 7}",cyst filled with thick fluid
+interpretation__duct_filled_with_thick_fluid,binary,assessment,Interpretation,150,"{0: 143, 1: 7}",51,"{0: 48, 1: 3}",51,"{0: 49, 1: 2}",duct filled with thick fluid
+interpretation__dysplasia,binary,assessment,Interpretation,150,"{0: 112, 1: 38}",51,"{0: 37, 1: 14}",51,"{0: 37, 1: 14}",dysplasia
+interpretation__fibroadenoma,binary,assessment,Interpretation,150,"{0: 91, 1: 59}",51,"{0: 29, 1: 22}",51,"{0: 31, 1: 20}",fibroadenoma
+interpretation__hamartoma,binary,assessment,Interpretation,150,"{0: 145, 1: 5}",51,"{0: 49, 1: 2}",51,"{0: 50, 1: 1}",hamartoma
+interpretation__intraductal_papilloma,binary,assessment,Interpretation,150,"{0: 109, 1: 41}",51,"{0: 40, 1: 11}",51,"{0: 35, 1: 16}",intraductal papilloma
+interpretation__mammary_duct_ectasia,binary,assessment,Interpretation,150,"{0: 143, 1: 7}",51,"{0: 47, 1: 4}",51,"{0: 49, 1: 2}",mammary duct ectasia
+interpretation__mastitis,binary,assessment,Interpretation,150,"{0: 145, 1: 5}",51,"{0: 50, 1: 1}",51,{0: 51},mastitis
+interpretation__suspicion_of_malignancy,binary,assessment,Interpretation,150,"{1: 90, 0: 60}",51,"{1: 28, 0: 23}",51,"{1: 31, 0: 20}",suspicion of malignancy
+diagnosis__benign_mammary_dysplasia,binary,diagnosis,Diagnosis,118,"{0.0: 99, 1.0: 19}",39,"{0.0: 36, 1.0: 3}",40,"{0.0: 35, 1.0: 5}",benign mammary dysplasia
+diagnosis__ductal_carcinoma_in_situ_dcis,binary,diagnosis,Diagnosis,118,"{0.0: 112, 1.0: 6}",39,"{0.0: 34, 1.0: 5}",40,"{0.0: 37, 1.0: 3}",ductal carcinoma in situ (dcis)
+diagnosis__fibroadenoma,binary,diagnosis,Diagnosis,118,"{0.0: 101, 1.0: 17}",39,"{0.0: 33, 1.0: 6}",40,"{0.0: 33, 1.0: 7}",fibroadenoma
+diagnosis__fibrosclerosis,binary,diagnosis,Diagnosis,118,"{0.0: 111, 1.0: 7}",39,"{0.0: 37, 1.0: 2}",40,"{0.0: 38, 1.0: 2}",fibrosclerosis
+diagnosis__intraductal_papilloma,binary,diagnosis,Diagnosis,118,"{0.0: 116, 1.0: 2}",39,"{0.0: 36, 1.0: 3}",40,"{0.0: 37, 1.0: 3}",intraductal papilloma
+diagnosis__invasive_carcinoma_of_no_special_type_nst,binary,diagnosis,Diagnosis,118,"{0.0: 80, 1.0: 38}",39,"{0.0: 26, 1.0: 13}",40,"{0.0: 25, 1.0: 15}",invasive carcinoma of no special type (nst)
+diagnosis__invasive_lobular_carcinoma,binary,diagnosis,Diagnosis,118,"{0.0: 108, 1.0: 10}",39,"{0.0: 38, 1.0: 1}",40,"{0.0: 38, 1.0: 2}",invasive lobular carcinoma
+diagnosis__pseudoangiomatous_stromal_hyperplasia_pash,binary,diagnosis,Diagnosis,118,"{0.0: 113, 1.0: 5}",39,"{0.0: 38, 1.0: 1}",40,{0.0: 40},pseudoangiomatous stromal hyperplasia (pash)
+diagnosis__usual_ductal_hyperplasia_udh,binary,diagnosis,Diagnosis,118,"{0.0: 113, 1.0: 5}",39,"{0.0: 38, 1.0: 1}",40,"{0.0: 39, 1.0: 1}",usual ductal hyperplasia (udh)

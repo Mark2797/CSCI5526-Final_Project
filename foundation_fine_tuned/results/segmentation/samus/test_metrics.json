@@ -9,11 +9,12 @@
   "Best epoch": 3,
   "Exposure": "Not listed in US30K",
   "Checkpoint": "/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/foundation_fine_tuned/results/segmentation/samus/best.pt",
+  "Prompt protocol": "oracle_single_positive_point_nearest_bbox_center",
   "split_fingerprint": "b94997394ad22ccd01472de3b5d277ad3f7d04168c8acb0efdbd4862d701d9c1",
-  "Dice": 0.872776980329856,
-  "IoU": 0.7807085696229213,
-  "Mask precision": 0.8696694214322531,
-  "Mask recall": 0.89165794685138,
-  "HD95 (pixels)": 22.798553927477187,
-  "HD95 (% image diagonal)": 2.7987189204406757
+  "Dice": 0.8624779296860287,
+  "IoU": 0.7679169272203623,
+  "Mask precision": 0.8496355830430866,
+  "Mask recall": 0.8960303666883979,
+  "HD95 (pixels)": 24.345021266046952,
+  "HD95 (% image diagonal)": 3.0131781526148234
 }

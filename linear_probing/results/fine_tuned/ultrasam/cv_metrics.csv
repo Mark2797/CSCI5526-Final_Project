@@ -1,0 +1,236 @@
+model,variant,layer,target,kind,group,cv_selection_score,cv_score_std,chosen_regularization,cv_folds,train_val_n,feature_dim,train_val_class_counts,excluded_train_val
+ultrasam,fine_tuned,layer_1,malignancy,binary,diagnosis,0.6853333333333332,0.0588329792246189,0.1,5,201,768,"{'0': 123, '1': 78}",0
+ultrasam,fine_tuned,layer_2,malignancy,binary,diagnosis,0.6604166666666667,0.07789103856599221,0.1,5,201,768,"{'0': 123, '1': 78}",0
+ultrasam,fine_tuned,layer_3,malignancy,binary,diagnosis,0.6545833333333333,0.05953669503386588,0.1,5,201,768,"{'0': 123, '1': 78}",0
+ultrasam,fine_tuned,layer_4,malignancy,binary,diagnosis,0.7469166666666667,0.052760267563132554,0.1,5,201,768,"{'0': 123, '1': 78}",0
+ultrasam,fine_tuned,final,malignancy,binary,diagnosis,0.76,0.06598018957737743,10.0,5,201,256,"{'0': 123, '1': 78}",0
+ultrasam,fine_tuned,layer_1,shape,multiclass,image_descriptor,0.5642846532552415,0.14209307893422268,0.1,5,201,768,"{'irregular': 107, 'oval': 81, 'round': 13}",0
+ultrasam,fine_tuned,layer_2,shape,multiclass,image_descriptor,0.5517835922247687,0.14567762280095933,10.0,5,201,768,"{'irregular': 107, 'oval': 81, 'round': 13}",0
+ultrasam,fine_tuned,layer_3,shape,multiclass,image_descriptor,0.5634400729988964,0.1663568515580303,1.0,5,201,768,"{'irregular': 107, 'oval': 81, 'round': 13}",0
+ultrasam,fine_tuned,layer_4,shape,multiclass,image_descriptor,0.5752907223495459,0.11999589039794785,10.0,5,201,768,"{'irregular': 107, 'oval': 81, 'round': 13}",0
+ultrasam,fine_tuned,final,shape,multiclass,image_descriptor,0.5569720312367371,0.05657322035520728,0.1,5,201,256,"{'irregular': 107, 'oval': 81, 'round': 13}",0
+ultrasam,fine_tuned,layer_1,shape_irregular,binary,image_descriptor,0.6850839219260273,0.057366902229426725,1.0,5,201,768,"{'0': 94, '1': 107}",0
+ultrasam,fine_tuned,layer_2,shape_irregular,binary,image_descriptor,0.6879585326953748,0.06538378297068101,1.0,5,201,768,"{'0': 94, '1': 107}",0
+ultrasam,fine_tuned,layer_3,shape_irregular,binary,image_descriptor,0.6987088934457356,0.05984986991978778,0.1,5,201,768,"{'0': 94, '1': 107}",0
+ultrasam,fine_tuned,layer_4,shape_irregular,binary,image_descriptor,0.810663021189337,0.06662337103270322,10.0,5,201,768,"{'0': 94, '1': 107}",0
+ultrasam,fine_tuned,final,shape_irregular,binary,image_descriptor,0.7743145743145743,0.05994179050525875,10.0,5,201,256,"{'0': 94, '1': 107}",0
+ultrasam,fine_tuned,layer_1,margin_not_circumscribed,binary,image_descriptor,0.6294524189261032,0.061630428369434824,0.1,5,201,768,"{'0': 91, '1': 110}",0
+ultrasam,fine_tuned,layer_2,margin_not_circumscribed,binary,image_descriptor,0.6573099415204678,0.029697524783848697,0.1,5,201,768,"{'0': 91, '1': 110}",0
+ultrasam,fine_tuned,layer_3,margin_not_circumscribed,binary,image_descriptor,0.7198564593301435,0.051053241515611886,1.0,5,201,768,"{'0': 91, '1': 110}",0
+ultrasam,fine_tuned,layer_4,margin_not_circumscribed,binary,image_descriptor,0.7874534821903244,0.051909935164464086,1.0,5,201,768,"{'0': 91, '1': 110}",0
+ultrasam,fine_tuned,final,margin_not_circumscribed,binary,image_descriptor,0.7518872939925572,0.06770900298608369,10.0,5,201,256,"{'0': 91, '1': 110}",0
+ultrasam,fine_tuned,layer_1,echogenicity,multiclass,image_descriptor,0.22878787878787876,0.14655309248631737,10.0,5,201,768,"{'anechoic': 11, 'complex cystic/solid': 10, 'heterogeneous': 51, 'hyperechoic': 6, 'hypoechoic': 112, 'isoechoic': 11}",0
+ultrasam,fine_tuned,layer_2,echogenicity,multiclass,image_descriptor,0.24848484848484848,0.07021770790827976,0.1,5,201,768,"{'anechoic': 11, 'complex cystic/solid': 10, 'heterogeneous': 51, 'hyperechoic': 6, 'hypoechoic': 112, 'isoechoic': 11}",0
+ultrasam,fine_tuned,layer_3,echogenicity,multiclass,image_descriptor,0.22154589371980676,0.05587285426772051,0.1,5,201,768,"{'anechoic': 11, 'complex cystic/solid': 10, 'heterogeneous': 51, 'hyperechoic': 6, 'hypoechoic': 112, 'isoechoic': 11}",0
+ultrasam,fine_tuned,layer_4,echogenicity,multiclass,image_descriptor,0.22514712340799298,0.03621042603294588,1.0,5,201,768,"{'anechoic': 11, 'complex cystic/solid': 10, 'heterogeneous': 51, 'hyperechoic': 6, 'hypoechoic': 112, 'isoechoic': 11}",0
+ultrasam,fine_tuned,final,echogenicity,multiclass,image_descriptor,0.2548880105401844,0.09665409941967394,10.0,5,201,256,"{'anechoic': 11, 'complex cystic/solid': 10, 'heterogeneous': 51, 'hyperechoic': 6, 'hypoechoic': 112, 'isoechoic': 11}",0
+ultrasam,fine_tuned,layer_1,echogenicity_hypoechoic,binary,image_descriptor,0.5673706373194863,0.045885648447571946,1.0,5,201,768,"{'0': 89, '1': 112}",0
+ultrasam,fine_tuned,layer_2,echogenicity_hypoechoic,binary,image_descriptor,0.5143506678033533,0.06348695720226653,0.1,5,201,768,"{'0': 89, '1': 112}",0
+ultrasam,fine_tuned,layer_3,echogenicity_hypoechoic,binary,image_descriptor,0.5155674390968509,0.04952812911298184,1.0,5,201,768,"{'0': 89, '1': 112}",0
+ultrasam,fine_tuned,layer_4,echogenicity_hypoechoic,binary,image_descriptor,0.47550052959260125,0.019807908411031826,0.1,5,201,768,"{'0': 89, '1': 112}",0
+ultrasam,fine_tuned,final,echogenicity_hypoechoic,binary,image_descriptor,0.5622813815908445,0.04092984916718935,1.0,5,201,256,"{'0': 89, '1': 112}",0
+ultrasam,fine_tuned,layer_1,posterior_features,multiclass,image_descriptor,0.4074871794871795,0.12416839083827334,0.1,5,201,768,"{'combined': 7, 'enhancement': 28, 'no': 126, 'shadowing': 40}",0
+ultrasam,fine_tuned,layer_2,posterior_features,multiclass,image_descriptor,0.42868589743589747,0.154581909526822,10.0,5,201,768,"{'combined': 7, 'enhancement': 28, 'no': 126, 'shadowing': 40}",0
+ultrasam,fine_tuned,layer_3,posterior_features,multiclass,image_descriptor,0.465525641025641,0.11489543428423193,1.0,5,201,768,"{'combined': 7, 'enhancement': 28, 'no': 126, 'shadowing': 40}",0
+ultrasam,fine_tuned,layer_4,posterior_features,multiclass,image_descriptor,0.39392307692307693,0.07957529622665253,0.1,5,201,768,"{'combined': 7, 'enhancement': 28, 'no': 126, 'shadowing': 40}",0
+ultrasam,fine_tuned,final,posterior_features,multiclass,image_descriptor,0.3886666666666666,0.0505863192419101,0.1,5,201,256,"{'combined': 7, 'enhancement': 28, 'no': 126, 'shadowing': 40}",0
+ultrasam,fine_tuned,layer_1,posterior_shadowing,binary,image_descriptor,0.6407885304659497,0.07906136948704919,0.1,5,201,768,"{'0': 154, '1': 47}",0
+ultrasam,fine_tuned,layer_2,posterior_shadowing,binary,image_descriptor,0.6934767025089605,0.09649049082657576,0.1,5,201,768,"{'0': 154, '1': 47}",0
+ultrasam,fine_tuned,layer_3,posterior_shadowing,binary,image_descriptor,0.6440143369175628,0.12664588119759854,0.1,5,201,768,"{'0': 154, '1': 47}",0
+ultrasam,fine_tuned,layer_4,posterior_shadowing,binary,image_descriptor,0.6753763440860215,0.055987395509659886,10.0,5,201,768,"{'0': 154, '1': 47}",0
+ultrasam,fine_tuned,final,posterior_shadowing,binary,image_descriptor,0.6874551971326165,0.0442690419616986,0.1,5,201,256,"{'0': 154, '1': 47}",0
+ultrasam,fine_tuned,layer_1,posterior_enhancement,binary,image_descriptor,0.688069773363891,0.09322198710953494,1.0,5,201,768,"{'0': 166, '1': 35}",0
+ultrasam,fine_tuned,layer_2,posterior_enhancement,binary,image_descriptor,0.6818309141838552,0.08039955113544495,10.0,5,201,768,"{'0': 166, '1': 35}",0
+ultrasam,fine_tuned,layer_3,posterior_enhancement,binary,image_descriptor,0.6676343264578557,0.03729676991940932,0.1,5,201,768,"{'0': 166, '1': 35}",0
+ultrasam,fine_tuned,layer_4,posterior_enhancement,binary,image_descriptor,0.7379424497071556,0.08845830638164441,1.0,5,201,768,"{'0': 166, '1': 35}",0
+ultrasam,fine_tuned,final,posterior_enhancement,binary,image_descriptor,0.6956073338426279,0.03427376889778033,0.1,5,201,256,"{'0': 166, '1': 35}",0
+ultrasam,fine_tuned,layer_1,halo,binary,image_descriptor,0.7287522401433691,0.05533077031372769,1.0,5,201,768,"{'0': 158, '1': 43}",0
+ultrasam,fine_tuned,layer_2,halo,binary,image_descriptor,0.7711133512544802,0.05147856651680566,0.1,5,201,768,"{'0': 158, '1': 43}",0
+ultrasam,fine_tuned,layer_3,halo,binary,image_descriptor,0.7491375448028673,0.07076891763315468,0.1,5,201,768,"{'0': 158, '1': 43}",0
+ultrasam,fine_tuned,layer_4,halo,binary,image_descriptor,0.7053427419354839,0.06915009084088114,0.1,5,201,768,"{'0': 158, '1': 43}",0
+ultrasam,fine_tuned,final,halo,binary,image_descriptor,0.7304883512544802,0.08265295766201382,0.1,5,201,256,"{'0': 158, '1': 43}",0
+ultrasam,fine_tuned,layer_1,calcifications,binary,image_descriptor,0.47031746031746036,0.1530590072905675,0.1,5,201,768,"{'0': 177, '1': 24}",0
+ultrasam,fine_tuned,layer_2,calcifications,binary,image_descriptor,0.4558730158730159,0.09668681534744404,0.1,5,201,768,"{'0': 177, '1': 24}",0
+ultrasam,fine_tuned,layer_3,calcifications,binary,image_descriptor,0.4436507936507937,0.04006855897071193,10.0,5,201,768,"{'0': 177, '1': 24}",0
+ultrasam,fine_tuned,layer_4,calcifications,binary,image_descriptor,0.48936507936507934,0.05805150036287999,0.1,5,201,768,"{'0': 177, '1': 24}",0
+ultrasam,fine_tuned,final,calcifications,binary,image_descriptor,0.5064285714285715,0.07848740898135637,1.0,5,201,256,"{'0': 177, '1': 24}",0
+ultrasam,fine_tuned,layer_1,skin_thickening,binary,image_descriptor,0.6497866287339972,0.11626717682598403,0.1,5,201,768,"{'0': 189, '1': 12}",0
+ultrasam,fine_tuned,layer_2,skin_thickening,binary,image_descriptor,0.7322427690848743,0.23366571806079675,0.1,5,201,768,"{'0': 189, '1': 12}",0
+ultrasam,fine_tuned,layer_3,skin_thickening,binary,image_descriptor,0.6341394025604552,0.13678181279085913,10.0,5,201,768,"{'0': 189, '1': 12}",0
+ultrasam,fine_tuned,layer_4,skin_thickening,binary,image_descriptor,0.6008060692271219,0.1206750107706205,10.0,5,201,768,"{'0': 189, '1': 12}",0
+ultrasam,fine_tuned,final,skin_thickening,binary,image_descriptor,0.6444523470839261,0.2148000964908859,0.1,5,201,256,"{'0': 189, '1': 12}",0
+ultrasam,fine_tuned,layer_1,tissue_composition,multiclass,image_descriptor,0.26757161955691366,0.03439695458189794,10.0,2,157,768,"{'heterogeneous: predominantly fat': 60, 'heterogeneous: predominantly fibroglandular': 43, 'homogeneous: fat': 19, 'homogeneous: fibroglandular': 33, 'lactating&homogeneous: fibroglandular': 2}",44
+ultrasam,fine_tuned,layer_2,tissue_composition,multiclass,image_descriptor,0.2507263814616756,0.013669470663044747,0.1,2,157,768,"{'heterogeneous: predominantly fat': 60, 'heterogeneous: predominantly fibroglandular': 43, 'homogeneous: fat': 19, 'homogeneous: fibroglandular': 33, 'lactating&homogeneous: fibroglandular': 2}",44
+ultrasam,fine_tuned,layer_3,tissue_composition,multiclass,image_descriptor,0.25122994652406416,0.008117232924850936,0.1,2,157,768,"{'heterogeneous: predominantly fat': 60, 'heterogeneous: predominantly fibroglandular': 43, 'homogeneous: fat': 19, 'homogeneous: fibroglandular': 33, 'lactating&homogeneous: fibroglandular': 2}",44
+ultrasam,fine_tuned,layer_4,tissue_composition,multiclass,image_descriptor,0.2395254010695187,0.017863584414200242,0.1,2,157,768,"{'heterogeneous: predominantly fat': 60, 'heterogeneous: predominantly fibroglandular': 43, 'homogeneous: fat': 19, 'homogeneous: fibroglandular': 33, 'lactating&homogeneous: fibroglandular': 2}",44
+ultrasam,fine_tuned,final,tissue_composition,multiclass,image_descriptor,0.2655138570579747,0.001380331737572141,0.1,2,157,256,"{'heterogeneous: predominantly fat': 60, 'heterogeneous: predominantly fibroglandular': 43, 'homogeneous: fat': 19, 'homogeneous: fibroglandular': 33, 'lactating&homogeneous: fibroglandular': 2}",44
+ultrasam,fine_tuned,layer_1,birads,multiclass,assessment,0.3053968253968254,0.05840405091485785,1.0,5,201,768,"{'2': 21, '3': 32, '4a': 35, '4b': 36, '4c': 36, '5': 41}",0
+ultrasam,fine_tuned,layer_2,birads,multiclass,assessment,0.30148148148148146,0.06923596509151812,10.0,5,201,768,"{'2': 21, '3': 32, '4a': 35, '4b': 36, '4c': 36, '5': 41}",0
+ultrasam,fine_tuned,layer_3,birads,multiclass,assessment,0.29354497354497355,0.07597606849040789,0.1,5,201,768,"{'2': 21, '3': 32, '4a': 35, '4b': 36, '4c': 36, '5': 41}",0
+ultrasam,fine_tuned,layer_4,birads,multiclass,assessment,0.3303968253968254,0.07742614166872988,10.0,5,201,768,"{'2': 21, '3': 32, '4a': 35, '4b': 36, '4c': 36, '5': 41}",0
+ultrasam,fine_tuned,final,birads,multiclass,assessment,0.3137301587301587,0.10151717414561172,10.0,5,201,256,"{'2': 21, '3': 32, '4a': 35, '4b': 36, '4c': 36, '5': 41}",0
+ultrasam,fine_tuned,layer_1,birads_4plus,binary,assessment,0.6384326018808777,0.07358283237200565,10.0,5,201,768,"{'0': 53, '1': 148}",0
+ultrasam,fine_tuned,layer_2,birads_4plus,binary,assessment,0.6566144200626959,0.10612731274699568,1.0,5,201,768,"{'0': 53, '1': 148}",0
+ultrasam,fine_tuned,layer_3,birads_4plus,binary,assessment,0.7072204806687565,0.10220840902769161,0.1,5,201,768,"{'0': 53, '1': 148}",0
+ultrasam,fine_tuned,layer_4,birads_4plus,binary,assessment,0.7023406478578893,0.10682485713864351,1.0,5,201,768,"{'0': 53, '1': 148}",0
+ultrasam,fine_tuned,final,birads_4plus,binary,assessment,0.6458202716823406,0.08528668803381845,1.0,5,201,256,"{'0': 53, '1': 148}",0
+ultrasam,fine_tuned,layer_1,age,regression,patient,-13.118899464394744,1.5816412147715253,10.0,5,169,768,{},32
+ultrasam,fine_tuned,layer_2,age,regression,patient,-12.647741056636054,1.483110768560743,10.0,5,169,768,{},32
+ultrasam,fine_tuned,layer_3,age,regression,patient,-13.320652728157247,1.3540770987996225,10.0,5,169,768,{},32
+ultrasam,fine_tuned,layer_4,age,regression,patient,-11.600313039769464,1.7561287557342908,10.0,5,169,768,{},32
+ultrasam,fine_tuned,final,age,regression,patient,-11.623452685691031,1.5871858142680597,10.0,5,169,256,{},32
+ultrasam,fine_tuned,layer_1,verification,multiclass,clinical,0.6318100358422939,0.19948428591567244,0.1,5,201,768,"{'confirmed by biopsy': 157, 'confirmed by follow-up care': 44}",0
+ultrasam,fine_tuned,layer_2,verification,multiclass,clinical,0.6466061827956989,0.08925552151395716,1.0,5,201,768,"{'confirmed by biopsy': 157, 'confirmed by follow-up care': 44}",0
+ultrasam,fine_tuned,layer_3,verification,multiclass,clinical,0.6651993727598565,0.15695990582002065,0.1,5,201,768,"{'confirmed by biopsy': 157, 'confirmed by follow-up care': 44}",0
+ultrasam,fine_tuned,layer_4,verification,multiclass,clinical,0.6952172939068101,0.12785827034108266,0.1,5,201,768,"{'confirmed by biopsy': 157, 'confirmed by follow-up care': 44}",0
+ultrasam,fine_tuned,final,verification,multiclass,clinical,0.6651433691756271,0.10061781060299452,0.1,5,201,256,"{'confirmed by biopsy': 157, 'confirmed by follow-up care': 44}",0
+ultrasam,fine_tuned,layer_1,margin__angular,binary,image_descriptor,0.6595102813852813,0.034739156083701685,1.0,5,201,768,"{'0': 164, '1': 37}",0
+ultrasam,fine_tuned,layer_2,margin__angular,binary,image_descriptor,0.6410443722943724,0.06164717955434973,0.1,5,201,768,"{'0': 164, '1': 37}",0
+ultrasam,fine_tuned,layer_3,margin__angular,binary,image_descriptor,0.6219426406926407,0.10319884415439239,0.1,5,201,768,"{'0': 164, '1': 37}",0
+ultrasam,fine_tuned,layer_4,margin__angular,binary,image_descriptor,0.6992153679653679,0.0997348468700742,0.1,5,201,768,"{'0': 164, '1': 37}",0
+ultrasam,fine_tuned,final,margin__angular,binary,image_descriptor,0.7217261904761905,0.08745237920456808,0.1,5,201,256,"{'0': 164, '1': 37}",0
+ultrasam,fine_tuned,layer_1,margin__indistinct,binary,image_descriptor,0.7050922761449078,0.055630133077789,0.1,5,201,768,"{'0': 106, '1': 95}",0
+ultrasam,fine_tuned,layer_2,margin__indistinct,binary,image_descriptor,0.6732285258601048,0.07633745080766752,0.1,5,201,768,"{'0': 106, '1': 95}",0
+ultrasam,fine_tuned,layer_3,margin__indistinct,binary,image_descriptor,0.6784916837548416,0.11367960833402455,1.0,5,201,768,"{'0': 106, '1': 95}",0
+ultrasam,fine_tuned,layer_4,margin__indistinct,binary,image_descriptor,0.7010480747322853,0.0635984948927969,0.1,5,201,768,"{'0': 106, '1': 95}",0
+ultrasam,fine_tuned,final,margin__indistinct,binary,image_descriptor,0.68049669628617,0.08943818667869502,10.0,5,201,256,"{'0': 106, '1': 95}",0
+ultrasam,fine_tuned,layer_1,margin__microlobulated,binary,image_descriptor,0.5819327731092436,0.04513629916637239,0.1,5,201,768,"{'0': 174, '1': 27}",0
+ultrasam,fine_tuned,layer_2,margin__microlobulated,binary,image_descriptor,0.595266106442577,0.10909520900305199,0.1,5,201,768,"{'0': 174, '1': 27}",0
+ultrasam,fine_tuned,layer_3,margin__microlobulated,binary,image_descriptor,0.5736134453781513,0.13689724308982867,0.1,5,201,768,"{'0': 174, '1': 27}",0
+ultrasam,fine_tuned,layer_4,margin__microlobulated,binary,image_descriptor,0.6526610644257703,0.1578539175965645,0.1,5,201,768,"{'0': 174, '1': 27}",0
+ultrasam,fine_tuned,final,margin__microlobulated,binary,image_descriptor,0.6533613445378152,0.09640637045102729,0.1,5,201,256,"{'0': 174, '1': 27}",0
+ultrasam,fine_tuned,layer_1,margin__spiculated,binary,image_descriptor,0.6791036414565826,0.08691914438913355,0.1,5,201,768,"{'0': 174, '1': 27}",0
+ultrasam,fine_tuned,layer_2,margin__spiculated,binary,image_descriptor,0.6852100840336134,0.07378876495986599,0.1,5,201,768,"{'0': 174, '1': 27}",0
+ultrasam,fine_tuned,layer_3,margin__spiculated,binary,image_descriptor,0.7361064425770307,0.13742751964840838,0.1,5,201,768,"{'0': 174, '1': 27}",0
+ultrasam,fine_tuned,layer_4,margin__spiculated,binary,image_descriptor,0.6773669467787113,0.11774462407682039,0.1,5,201,768,"{'0': 174, '1': 27}",0
+ultrasam,fine_tuned,final,margin__spiculated,binary,image_descriptor,0.6605322128851541,0.10767568577723365,0.1,5,201,256,"{'0': 174, '1': 27}",0
+ultrasam,fine_tuned,layer_1,signs__no,binary,clinical,0.6947826086956523,0.06859395971701578,1.0,5,166,768,"{'0': 53, '1': 113}",35
+ultrasam,fine_tuned,layer_2,signs__no,binary,clinical,0.6954940711462451,0.07475770252677315,0.1,5,166,768,"{'0': 53, '1': 113}",35
+ultrasam,fine_tuned,layer_3,signs__no,binary,clinical,0.7256916996047431,0.07867362806063,0.1,5,166,768,"{'0': 53, '1': 113}",35
+ultrasam,fine_tuned,layer_4,signs__no,binary,clinical,0.7649011857707511,0.06867547700845887,0.1,5,166,768,"{'0': 53, '1': 113}",35
+ultrasam,fine_tuned,final,signs__no,binary,clinical,0.7479446640316205,0.07295095242554904,0.1,5,166,256,"{'0': 53, '1': 113}",35
+ultrasam,fine_tuned,layer_1,signs__palpable,binary,clinical,0.6664855072463768,0.07419998826663768,1.0,5,166,768,"{'0': 116, '1': 50}",35
+ultrasam,fine_tuned,layer_2,signs__palpable,binary,clinical,0.6768478260869566,0.08078983037407284,0.1,5,166,768,"{'0': 116, '1': 50}",35
+ultrasam,fine_tuned,layer_3,signs__palpable,binary,clinical,0.6735144927536231,0.054311642544283396,0.1,5,166,768,"{'0': 116, '1': 50}",35
+ultrasam,fine_tuned,layer_4,signs__palpable,binary,clinical,0.7394202898550724,0.03933654788056321,0.1,5,166,768,"{'0': 116, '1': 50}",35
+ultrasam,fine_tuned,final,signs__palpable,binary,clinical,0.765072463768116,0.09349567302162184,0.1,5,166,256,"{'0': 116, '1': 50}",35
+ultrasam,fine_tuned,layer_1,symptoms__family_history_of_breast_ovarian_cancer,binary,clinical,0.662012987012987,0.15157244201351033,0.1,5,126,768,"{'0': 107, '1': 19}",75
+ultrasam,fine_tuned,layer_2,symptoms__family_history_of_breast_ovarian_cancer,binary,clinical,0.5945887445887446,0.12053223730658376,0.1,5,126,768,"{'0': 107, '1': 19}",75
+ultrasam,fine_tuned,layer_3,symptoms__family_history_of_breast_ovarian_cancer,binary,clinical,0.6220779220779221,0.07461314777691842,1.0,5,126,768,"{'0': 107, '1': 19}",75
+ultrasam,fine_tuned,layer_4,symptoms__family_history_of_breast_ovarian_cancer,binary,clinical,0.5937229437229437,0.12269202770061388,1.0,5,126,768,"{'0': 107, '1': 19}",75
+ultrasam,fine_tuned,final,symptoms__family_history_of_breast_ovarian_cancer,binary,clinical,0.625,0.08039311874144217,0.1,5,126,256,"{'0': 107, '1': 19}",75
+ultrasam,fine_tuned,layer_1,symptoms__hrt_hormonal_contraception,binary,clinical,0.6456521739130434,0.18379998551410429,10.0,5,126,768,"{'0': 111, '1': 15}",75
+ultrasam,fine_tuned,layer_2,symptoms__hrt_hormonal_contraception,binary,clinical,0.7233201581027668,0.1390168284554386,0.1,5,126,768,"{'0': 111, '1': 15}",75
+ultrasam,fine_tuned,layer_3,symptoms__hrt_hormonal_contraception,binary,clinical,0.6519104084321474,0.1827204572279066,0.1,5,126,768,"{'0': 111, '1': 15}",75
+ultrasam,fine_tuned,layer_4,symptoms__hrt_hormonal_contraception,binary,clinical,0.6123188405797102,0.0983324332527505,1.0,5,126,768,"{'0': 111, '1': 15}",75
+ultrasam,fine_tuned,final,symptoms__hrt_hormonal_contraception,binary,clinical,0.638274044795784,0.10076801440124777,0.1,5,126,256,"{'0': 111, '1': 15}",75
+ultrasam,fine_tuned,layer_1,symptoms__nipple_discharge,binary,clinical,0.5835,0.22185330488610916,10.0,5,126,768,"{'0': 121, '1': 5}",75
+ultrasam,fine_tuned,layer_2,symptoms__nipple_discharge,binary,clinical,0.4878333333333333,0.017985333531025268,10.0,5,126,768,"{'0': 121, '1': 5}",75
+ultrasam,fine_tuned,layer_3,symptoms__nipple_discharge,binary,clinical,0.4878333333333333,0.017985333531025268,0.1,5,126,768,"{'0': 121, '1': 5}",75
+ultrasam,fine_tuned,layer_4,symptoms__nipple_discharge,binary,clinical,0.4878333333333334,0.01798533353102527,1.0,5,126,768,"{'0': 121, '1': 5}",75
+ultrasam,fine_tuned,final,symptoms__nipple_discharge,binary,clinical,0.5755000000000001,0.22669776134757047,1.0,5,126,256,"{'0': 121, '1': 5}",75
+ultrasam,fine_tuned,layer_1,symptoms__no,binary,clinical,0.6472572362278244,0.1075783250195165,0.1,5,126,768,"{'0': 37, '1': 89}",75
+ultrasam,fine_tuned,layer_2,symptoms__no,binary,clinical,0.6204715219421102,0.10766009310069492,1.0,5,126,768,"{'0': 37, '1': 89}",75
+ultrasam,fine_tuned,layer_3,symptoms__no,binary,clinical,0.5520191409897292,0.090470631666421,0.1,5,126,768,"{'0': 37, '1': 89}",75
+ultrasam,fine_tuned,layer_4,symptoms__no,binary,clinical,0.48997432306255834,0.06235809374970952,0.1,5,126,768,"{'0': 37, '1': 89}",75
+ultrasam,fine_tuned,final,symptoms__no,binary,clinical,0.5869981325863678,0.12340022731302645,1.0,5,126,256,"{'0': 37, '1': 89}",75
+ultrasam,fine_tuned,layer_1,interpretation__breast_scar_surgery,binary,assessment,0.6898076923076923,0.26584875954573356,0.1,5,201,768,"{'0': 196, '1': 5}",0
+ultrasam,fine_tuned,layer_2,interpretation__breast_scar_surgery,binary,assessment,0.6923717948717949,0.26345689839322795,10.0,5,201,768,"{'0': 196, '1': 5}",0
+ultrasam,fine_tuned,layer_3,interpretation__breast_scar_surgery,binary,assessment,0.5872435897435897,0.20933295683643074,0.1,5,201,768,"{'0': 196, '1': 5}",0
+ultrasam,fine_tuned,layer_4,interpretation__breast_scar_surgery,binary,assessment,0.5872435897435897,0.20933295683643074,1.0,5,201,768,"{'0': 196, '1': 5}",0
+ultrasam,fine_tuned,final,interpretation__breast_scar_surgery,binary,assessment,0.48730769230769233,0.018019548884803806,10.0,5,201,256,"{'0': 196, '1': 5}",0
+ultrasam,fine_tuned,layer_1,interpretation__complex_cyst_non_simple_cyst,binary,assessment,0.49256756756756764,0.08073119228830437,10.0,5,201,768,"{'0': 183, '1': 18}",0
+ultrasam,fine_tuned,layer_2,interpretation__complex_cyst_non_simple_cyst,binary,assessment,0.4963213213213214,0.12735281090597436,0.1,5,201,768,"{'0': 183, '1': 18}",0
+ultrasam,fine_tuned,layer_3,interpretation__complex_cyst_non_simple_cyst,binary,assessment,0.449024024024024,0.06804573048806127,0.1,5,201,768,"{'0': 183, '1': 18}",0
+ultrasam,fine_tuned,layer_4,interpretation__complex_cyst_non_simple_cyst,binary,assessment,0.6066816816816818,0.03277007677723749,0.1,5,201,768,"{'0': 183, '1': 18}",0
+ultrasam,fine_tuned,final,interpretation__complex_cyst_non_simple_cyst,binary,assessment,0.5877627627627627,0.05880012927664954,0.1,5,201,256,"{'0': 183, '1': 18}",0
+ultrasam,fine_tuned,layer_1,interpretation__cyst_filled_with_thick_fluid,binary,assessment,0.7048412698412699,0.12753180505299683,0.1,5,201,768,"{'0': 177, '1': 24}",0
+ultrasam,fine_tuned,layer_2,interpretation__cyst_filled_with_thick_fluid,binary,assessment,0.6333333333333333,0.11917882980809469,1.0,5,201,768,"{'0': 177, '1': 24}",0
+ultrasam,fine_tuned,layer_3,interpretation__cyst_filled_with_thick_fluid,binary,assessment,0.6678571428571428,0.09074209047695,1.0,5,201,768,"{'0': 177, '1': 24}",0
+ultrasam,fine_tuned,layer_4,interpretation__cyst_filled_with_thick_fluid,binary,assessment,0.6765873015873016,0.17430349462604328,0.1,5,201,768,"{'0': 177, '1': 24}",0
+ultrasam,fine_tuned,final,interpretation__cyst_filled_with_thick_fluid,binary,assessment,0.7273809523809525,0.13908149909776796,10.0,5,201,256,"{'0': 177, '1': 24}",0
+ultrasam,fine_tuned,layer_1,interpretation__duct_filled_with_thick_fluid,binary,assessment,0.5501349527665317,0.1364568260571953,0.1,5,201,768,"{'0': 191, '1': 10}",0
+ultrasam,fine_tuned,layer_2,interpretation__duct_filled_with_thick_fluid,binary,assessment,0.5527665317139001,0.15476429660213817,0.1,5,201,768,"{'0': 191, '1': 10}",0
+ultrasam,fine_tuned,layer_3,interpretation__duct_filled_with_thick_fluid,binary,assessment,0.5342105263157894,0.10713791045169618,10.0,5,201,768,"{'0': 191, '1': 10}",0
+ultrasam,fine_tuned,layer_4,interpretation__duct_filled_with_thick_fluid,binary,assessment,0.7238191632928476,0.17774738206563556,0.1,5,201,768,"{'0': 191, '1': 10}",0
+ultrasam,fine_tuned,final,interpretation__duct_filled_with_thick_fluid,binary,assessment,0.689676113360324,0.1732464188878384,0.1,5,201,256,"{'0': 191, '1': 10}",0
+ultrasam,fine_tuned,layer_1,interpretation__dysplasia,binary,assessment,0.5786206896551723,0.08801932044953581,0.1,5,201,768,"{'0': 149, '1': 52}",0
+ultrasam,fine_tuned,layer_2,interpretation__dysplasia,binary,assessment,0.5954022988505747,0.08397971618729004,0.1,5,201,768,"{'0': 149, '1': 52}",0
+ultrasam,fine_tuned,layer_3,interpretation__dysplasia,binary,assessment,0.530062695924765,0.07704324329352637,0.1,5,201,768,"{'0': 149, '1': 52}",0
+ultrasam,fine_tuned,layer_4,interpretation__dysplasia,binary,assessment,0.511765935214211,0.1297334433223808,0.1,5,201,768,"{'0': 149, '1': 52}",0
+ultrasam,fine_tuned,final,interpretation__dysplasia,binary,assessment,0.5433960292580983,0.11617732067461732,0.1,5,201,256,"{'0': 149, '1': 52}",0
+ultrasam,fine_tuned,layer_1,interpretation__fibroadenoma,binary,assessment,0.6404411764705882,0.06943161766393045,0.1,5,201,768,"{'0': 120, '1': 81}",0
+ultrasam,fine_tuned,layer_2,interpretation__fibroadenoma,binary,assessment,0.6627450980392157,0.13526450394323283,0.1,5,201,768,"{'0': 120, '1': 81}",0
+ultrasam,fine_tuned,layer_3,interpretation__fibroadenoma,binary,assessment,0.6678921568627452,0.10906604562927912,10.0,5,201,768,"{'0': 120, '1': 81}",0
+ultrasam,fine_tuned,layer_4,interpretation__fibroadenoma,binary,assessment,0.7328431372549019,0.1076349162429956,0.1,5,201,768,"{'0': 120, '1': 81}",0
+ultrasam,fine_tuned,final,interpretation__fibroadenoma,binary,assessment,0.6841911764705882,0.06275867988343342,1.0,5,201,256,"{'0': 120, '1': 81}",0
+ultrasam,fine_tuned,layer_1,interpretation__hamartoma,binary,assessment,0.6588394062078272,0.25917721852509834,0.1,5,201,768,"{'0': 194, '1': 7}",0
+ultrasam,fine_tuned,layer_2,interpretation__hamartoma,binary,assessment,0.6768556005398111,0.27193237793612735,1.0,5,201,768,"{'0': 194, '1': 7}",0
+ultrasam,fine_tuned,layer_3,interpretation__hamartoma,binary,assessment,0.6871794871794872,0.27401128220292403,10.0,5,201,768,"{'0': 194, '1': 7}",0
+ultrasam,fine_tuned,layer_4,interpretation__hamartoma,binary,assessment,0.6897435897435897,0.271722293163876,1.0,5,201,768,"{'0': 194, '1': 7}",0
+ultrasam,fine_tuned,final,interpretation__hamartoma,binary,assessment,0.6820512820512821,0.2730799325703915,10.0,5,201,256,"{'0': 194, '1': 7}",0
+ultrasam,fine_tuned,layer_1,interpretation__intraductal_papilloma,binary,assessment,0.7516614420062696,0.0815273342234958,0.1,5,201,768,"{'0': 149, '1': 52}",0
+ultrasam,fine_tuned,layer_2,interpretation__intraductal_papilloma,binary,assessment,0.767533960292581,0.061184873422257736,0.1,5,201,768,"{'0': 149, '1': 52}",0
+ultrasam,fine_tuned,layer_3,interpretation__intraductal_papilloma,binary,assessment,0.7408672936259144,0.08177879888529967,1.0,5,201,768,"{'0': 149, '1': 52}",0
+ultrasam,fine_tuned,layer_4,interpretation__intraductal_papilloma,binary,assessment,0.741055381400209,0.060326452530412016,0.1,5,201,768,"{'0': 149, '1': 52}",0
+ultrasam,fine_tuned,final,interpretation__intraductal_papilloma,binary,assessment,0.6952978056426332,0.01734181978564754,0.1,5,201,256,"{'0': 149, '1': 52}",0
+ultrasam,fine_tuned,layer_1,interpretation__mammary_duct_ectasia,binary,assessment,0.6087719298245614,0.1703031262686235,0.1,5,201,768,"{'0': 190, '1': 11}",0
+ultrasam,fine_tuned,layer_2,interpretation__mammary_duct_ectasia,binary,assessment,0.46578947368421053,0.03168840678629551,10.0,5,201,768,"{'0': 190, '1': 11}",0
+ultrasam,fine_tuned,layer_3,interpretation__mammary_duct_ectasia,binary,assessment,0.5543859649122806,0.130426237336117,10.0,5,201,768,"{'0': 190, '1': 11}",0
+ultrasam,fine_tuned,layer_4,interpretation__mammary_duct_ectasia,binary,assessment,0.6596491228070176,0.1253496187922544,0.1,5,201,768,"{'0': 190, '1': 11}",0
+ultrasam,fine_tuned,final,interpretation__mammary_duct_ectasia,binary,assessment,0.6833333333333333,0.16644722395574252,0.1,5,201,256,"{'0': 190, '1': 11}",0
+ultrasam,fine_tuned,layer_1,interpretation__mastitis,binary,assessment,0.4769230769230769,0.010726410596590701,10.0,5,201,768,"{'0': 195, '1': 6}",0
+ultrasam,fine_tuned,layer_2,interpretation__mastitis,binary,assessment,0.48461538461538467,0.014044168141158093,10.0,5,201,768,"{'0': 195, '1': 6}",0
+ultrasam,fine_tuned,layer_3,interpretation__mastitis,binary,assessment,0.49230769230769234,0.0114670152692297,10.0,5,201,768,"{'0': 195, '1': 6}",0
+ultrasam,fine_tuned,layer_4,interpretation__mastitis,binary,assessment,0.49230769230769234,0.0114670152692297,0.1,5,201,768,"{'0': 195, '1': 6}",0
+ultrasam,fine_tuned,final,interpretation__mastitis,binary,assessment,0.4769230769230769,0.021066252211737146,10.0,5,201,256,"{'0': 195, '1': 6}",0
+ultrasam,fine_tuned,layer_1,interpretation__suspicion_of_malignancy,binary,assessment,0.668659420289855,0.06068660007028842,0.1,5,201,768,"{'0': 83, '1': 118}",0
+ultrasam,fine_tuned,layer_2,interpretation__suspicion_of_malignancy,binary,assessment,0.6974477834612106,0.09122786397524014,0.1,5,201,768,"{'0': 83, '1': 118}",0
+ultrasam,fine_tuned,layer_3,interpretation__suspicion_of_malignancy,binary,assessment,0.7495257885763001,0.07852256888673691,10.0,5,201,768,"{'0': 83, '1': 118}",0
+ultrasam,fine_tuned,layer_4,interpretation__suspicion_of_malignancy,binary,assessment,0.7351289428815004,0.0693571285078543,0.1,5,201,768,"{'0': 83, '1': 118}",0
+ultrasam,fine_tuned,final,interpretation__suspicion_of_malignancy,binary,assessment,0.7605658567774937,0.06212087137715398,1.0,5,201,256,"{'0': 83, '1': 118}",0
+ultrasam,fine_tuned,layer_1,diagnosis__benign_mammary_dysplasia,binary,diagnosis,0.6722222222222223,0.045905760208298306,0.1,5,157,768,"{'0': 135, '1': 22}",44
+ultrasam,fine_tuned,layer_2,diagnosis__benign_mammary_dysplasia,binary,diagnosis,0.5598148148148148,0.10300608609344795,0.1,5,157,768,"{'0': 135, '1': 22}",44
+ultrasam,fine_tuned,layer_3,diagnosis__benign_mammary_dysplasia,binary,diagnosis,0.5885185185185184,0.11604330822031943,0.1,5,157,768,"{'0': 135, '1': 22}",44
+ultrasam,fine_tuned,layer_4,diagnosis__benign_mammary_dysplasia,binary,diagnosis,0.6485185185185185,0.025572994586598594,0.1,5,157,768,"{'0': 135, '1': 22}",44
+ultrasam,fine_tuned,final,diagnosis__benign_mammary_dysplasia,binary,diagnosis,0.6359259259259259,0.09838240736819284,1.0,5,157,256,"{'0': 135, '1': 22}",44
+ultrasam,fine_tuned,layer_1,diagnosis__ductal_carcinoma_in_situ_dcis,binary,diagnosis,0.44172413793103454,0.03584382825231163,10.0,5,157,768,"{'0': 146, '1': 11}",44
+ultrasam,fine_tuned,layer_2,diagnosis__ductal_carcinoma_in_situ_dcis,binary,diagnosis,0.4386206896551724,0.030199495235601805,10.0,5,157,768,"{'0': 146, '1': 11}",44
+ultrasam,fine_tuned,layer_3,diagnosis__ductal_carcinoma_in_situ_dcis,binary,diagnosis,0.4779310344827586,0.12476732208842875,0.1,5,157,768,"{'0': 146, '1': 11}",44
+ultrasam,fine_tuned,layer_4,diagnosis__ductal_carcinoma_in_situ_dcis,binary,diagnosis,0.5158620689655173,0.12564577541606756,10.0,5,157,768,"{'0': 146, '1': 11}",44
+ultrasam,fine_tuned,final,diagnosis__ductal_carcinoma_in_situ_dcis,binary,diagnosis,0.47942528735632184,0.007778815777328119,10.0,5,157,256,"{'0': 146, '1': 11}",44
+ultrasam,fine_tuned,layer_1,diagnosis__fibroadenoma,binary,diagnosis,0.5205413105413105,0.10856098860478679,1.0,5,157,768,"{'0': 134, '1': 23}",44
+ultrasam,fine_tuned,layer_2,diagnosis__fibroadenoma,binary,diagnosis,0.5142022792022792,0.10303810814499455,10.0,5,157,768,"{'0': 134, '1': 23}",44
+ultrasam,fine_tuned,layer_3,diagnosis__fibroadenoma,binary,diagnosis,0.5068803418803418,0.10929156577830301,0.1,5,157,768,"{'0': 134, '1': 23}",44
+ultrasam,fine_tuned,layer_4,diagnosis__fibroadenoma,binary,diagnosis,0.6129059829059829,0.05727067978947863,10.0,5,157,768,"{'0': 134, '1': 23}",44
+ultrasam,fine_tuned,final,diagnosis__fibroadenoma,binary,diagnosis,0.5856837606837606,0.05300461459257484,1.0,5,157,256,"{'0': 134, '1': 23}",44
+ultrasam,fine_tuned,layer_1,diagnosis__fibrosclerosis,binary,diagnosis,0.5790804597701149,0.15739080501741387,0.1,5,157,768,"{'0': 148, '1': 9}",44
+ultrasam,fine_tuned,layer_2,diagnosis__fibrosclerosis,binary,diagnosis,0.6562068965517242,0.12537524598363295,0.1,5,157,768,"{'0': 148, '1': 9}",44
+ultrasam,fine_tuned,layer_3,diagnosis__fibrosclerosis,binary,diagnosis,0.5728735632183908,0.12455323781448906,0.1,5,157,768,"{'0': 148, '1': 9}",44
+ultrasam,fine_tuned,layer_4,diagnosis__fibrosclerosis,binary,diagnosis,0.5129885057471265,0.1055709739731841,10.0,5,157,768,"{'0': 148, '1': 9}",44
+ultrasam,fine_tuned,final,diagnosis__fibrosclerosis,binary,diagnosis,0.44609195402298846,0.03274954502230004,10.0,5,157,256,"{'0': 148, '1': 9}",44
+ultrasam,fine_tuned,layer_1,diagnosis__intraductal_papilloma,binary,diagnosis,0.5605376344086022,0.20936549724070574,0.1,5,157,768,"{'0': 152, '1': 5}",44
+ultrasam,fine_tuned,layer_2,diagnosis__intraductal_papilloma,binary,diagnosis,0.5673118279569893,0.23352693766727692,0.1,5,157,768,"{'0': 152, '1': 5}",44
+ultrasam,fine_tuned,layer_3,diagnosis__intraductal_papilloma,binary,diagnosis,0.48365591397849467,0.011408749099618108,1.0,5,157,768,"{'0': 152, '1': 5}",44
+ultrasam,fine_tuned,layer_4,diagnosis__intraductal_papilloma,binary,diagnosis,0.5933333333333334,0.21813604317795202,1.0,5,157,768,"{'0': 152, '1': 5}",44
+ultrasam,fine_tuned,final,diagnosis__intraductal_papilloma,binary,diagnosis,0.5901075268817204,0.2292481566084215,10.0,5,157,256,"{'0': 152, '1': 5}",44
+ultrasam,fine_tuned,layer_1,diagnosis__invasive_carcinoma_of_no_special_type_nst,binary,diagnosis,0.586926406926407,0.08581460852456861,0.1,5,157,768,"{'0': 106, '1': 51}",44
+ultrasam,fine_tuned,layer_2,diagnosis__invasive_carcinoma_of_no_special_type_nst,binary,diagnosis,0.5417316017316016,0.10467168577778997,0.1,5,157,768,"{'0': 106, '1': 51}",44
+ultrasam,fine_tuned,layer_3,diagnosis__invasive_carcinoma_of_no_special_type_nst,binary,diagnosis,0.5409956709956709,0.05945442630751789,0.1,5,157,768,"{'0': 106, '1': 51}",44
+ultrasam,fine_tuned,layer_4,diagnosis__invasive_carcinoma_of_no_special_type_nst,binary,diagnosis,0.5502597402597402,0.06418258084822354,0.1,5,157,768,"{'0': 106, '1': 51}",44
+ultrasam,fine_tuned,final,diagnosis__invasive_carcinoma_of_no_special_type_nst,binary,diagnosis,0.5305627705627705,0.06511040540468394,0.1,5,157,256,"{'0': 106, '1': 51}",44
+ultrasam,fine_tuned,layer_1,diagnosis__invasive_lobular_carcinoma,binary,diagnosis,0.4554022988505747,0.03370188642935015,10.0,5,157,768,"{'0': 146, '1': 11}",44
+ultrasam,fine_tuned,layer_2,diagnosis__invasive_lobular_carcinoma,binary,diagnosis,0.5086206896551724,0.1376613743333734,10.0,5,157,768,"{'0': 146, '1': 11}",44
+ultrasam,fine_tuned,layer_3,diagnosis__invasive_lobular_carcinoma,binary,diagnosis,0.4955172413793103,0.0898818237358164,1.0,5,157,768,"{'0': 146, '1': 11}",44
+ultrasam,fine_tuned,layer_4,diagnosis__invasive_lobular_carcinoma,binary,diagnosis,0.5386206896551725,0.13452352265573395,0.1,5,157,768,"{'0': 146, '1': 11}",44
+ultrasam,fine_tuned,final,diagnosis__invasive_lobular_carcinoma,binary,diagnosis,0.5343678160919539,0.1601481923707523,0.1,5,157,256,"{'0': 146, '1': 11}",44
+ultrasam,fine_tuned,layer_1,diagnosis__pseudoangiomatous_stromal_hyperplasia_pash,binary,diagnosis,0.4934408602150538,0.1277916388948893,0.1,5,157,768,"{'0': 151, '1': 6}",44
+ultrasam,fine_tuned,layer_2,diagnosis__pseudoangiomatous_stromal_hyperplasia_pash,binary,diagnosis,0.5233333333333333,0.10110500592068732,1.0,5,157,768,"{'0': 151, '1': 6}",44
+ultrasam,fine_tuned,layer_3,diagnosis__pseudoangiomatous_stromal_hyperplasia_pash,binary,diagnosis,0.4833333333333334,0.016666666666666663,10.0,5,157,768,"{'0': 151, '1': 6}",44
+ultrasam,fine_tuned,layer_4,diagnosis__pseudoangiomatous_stromal_hyperplasia_pash,binary,diagnosis,0.47333333333333333,0.02527625148017183,1.0,5,157,768,"{'0': 151, '1': 6}",44
+ultrasam,fine_tuned,final,diagnosis__pseudoangiomatous_stromal_hyperplasia_pash,binary,diagnosis,0.45666666666666667,0.03456073558887953,10.0,5,157,256,"{'0': 151, '1': 6}",44
+ultrasam,fine_tuned,layer_1,diagnosis__usual_ductal_hyperplasia_udh,binary,diagnosis,0.4767741935483872,0.019051536314898965,1.0,5,157,768,"{'0': 151, '1': 6}",44
+ultrasam,fine_tuned,layer_2,diagnosis__usual_ductal_hyperplasia_udh,binary,diagnosis,0.4570967741935483,0.029874772356543587,10.0,5,157,768,"{'0': 151, '1': 6}",44
+ultrasam,fine_tuned,layer_3,diagnosis__usual_ductal_hyperplasia_udh,binary,diagnosis,0.47021505376344086,0.02468907120613533,10.0,5,157,768,"{'0': 151, '1': 6}",44
+ultrasam,fine_tuned,layer_4,diagnosis__usual_ductal_hyperplasia_udh,binary,diagnosis,0.4834408602150537,0.02886851474331154,1.0,5,157,768,"{'0': 151, '1': 6}",44
+ultrasam,fine_tuned,final,diagnosis__usual_ductal_hyperplasia_udh,binary,diagnosis,0.4602150537634408,0.02535161452226307,10.0,5,157,256,"{'0': 151, '1': 6}",44

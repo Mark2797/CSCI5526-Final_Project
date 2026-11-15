@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "model": "usfm",
+  "variant": "fine_tuned",
+  "source": "foundation_fine_tuned/results/classification/usfm/best.pt",
+  "split_fingerprint": "b94997394ad22ccd01472de3b5d277ad3f7d04168c8acb0efdbd4862d701d9c1",
+  "config_hash": "31332cbb8ffc1d9ea5fc9732096f4255eb4bfbb62f60e730df482b7df857794f",
+  "plan_fingerprint": "a5d95774bc121fa93fe229d97ff441ea056757f85f2610cea229c8bc33e385f1",
+  "cv_protocol": "target-specific stratified CV on train+val",
+  "layers": [
+    {
+      "name": "layer_1",
+      "module": "blocks.0",
+      "dim": 768
+    },
+    {
+      "name": "layer_2",
+      "module": "blocks.4",
+      "dim": 768
+    },
+    {
+      "name": "layer_3",
+      "module": "blocks.7",
+      "dim": 768
+    },
+    {
+      "name": "layer_4",
+      "module": "blocks.11",
+      "dim": 768
+    },
+    {
+      "name": "final",
+      "module": "<encoder_output>",
+      "dim": 768
+    }
+  ],
+  "trained_heads": 235,
+  "trained_targets": 47,
+  "target_names": [
+    "age",
+    "birads",
+    "birads_4plus",
+    "calcifications",
+    "diagnosis__benign_mammary_dysplasia",
+    "diagnosis__ductal_carcinoma_in_situ_dcis",
+    "diagnosis__fibroadenoma",
+    "diagnosis__fibrosclerosis",
+    "diagnosis__intraductal_papilloma",
+    "diagnosis__invasive_carcinoma_of_no_special_type_nst",
+    "diagnosis__invasive_lobular_carcinoma",
+    "diagnosis__pseudoangiomatous_stromal_hyperplasia_pash",
+    "diagnosis__usual_ductal_hyperplasia_udh",
+    "echogenicity",
+    "echogenicity_hypoechoic",
+    "halo",
+    "interpretation__breast_scar_surgery",
+    "interpretation__complex_cyst_non_simple_cyst",
+    "interpretation__cyst_filled_with_thick_fluid",
+    "interpretation__duct_filled_with_thick_fluid",
+    "interpretation__dysplasia",
+    "interpretation__fibroadenoma",
+    "interpretation__hamartoma",
+    "interpretation__intraductal_papilloma",
+    "interpretation__mammary_duct_ectasia",
+    "interpretation__mastitis",
+    "interpretation__suspicion_of_malignancy",
+    "malignancy",
+    "margin__angular",
+    "margin__indistinct",
+    "margin__microlobulated",
+    "margin__spiculated",
+    "margin_not_circumscribed",
+    "posterior_enhancement",
+    "posterior_features",
+    "posterior_shadowing",
+    "shape",
+    "shape_irregular",
+    "signs__no",
+    "signs__palpable",
+    "skin_thickening",
+    "symptoms__family_history_of_breast_ovarian_cancer",
+    "symptoms__hrt_hormonal_contraception",
+    "symptoms__nipple_discharge",
+    "symptoms__no",
+    "tissue_composition",
+    "verification"
+  ],
+  "seed": 5526,
+  "timestamp_utc": "2026-11-14T23:46:52.840573+00:00"
+}

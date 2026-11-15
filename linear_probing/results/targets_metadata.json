@@ -1,0 +1,273 @@
+{
+  "split_fingerprint": "b94997394ad22ccd01472de3b5d277ad3f7d04168c8acb0efdbd4862d701d9c1",
+  "seed": 5526,
+  "target_specs": {
+    "malignancy": {
+      "kind": "binary",
+      "group": "diagnosis",
+      "source": "Classification"
+    },
+    "shape": {
+      "kind": "multiclass",
+      "group": "image_descriptor",
+      "source": "Shape"
+    },
+    "shape_irregular": {
+      "kind": "binary",
+      "group": "image_descriptor",
+      "source": "Shape"
+    },
+    "margin_not_circumscribed": {
+      "kind": "binary",
+      "group": "image_descriptor",
+      "source": "Margin"
+    },
+    "echogenicity": {
+      "kind": "multiclass",
+      "group": "image_descriptor",
+      "source": "Echogenicity"
+    },
+    "echogenicity_hypoechoic": {
+      "kind": "binary",
+      "group": "image_descriptor",
+      "source": "Echogenicity"
+    },
+    "posterior_features": {
+      "kind": "multiclass",
+      "group": "image_descriptor",
+      "source": "Posterior_features"
+    },
+    "posterior_shadowing": {
+      "kind": "binary",
+      "group": "image_descriptor",
+      "source": "Posterior_features"
+    },
+    "posterior_enhancement": {
+      "kind": "binary",
+      "group": "image_descriptor",
+      "source": "Posterior_features"
+    },
+    "halo": {
+      "kind": "binary",
+      "group": "image_descriptor",
+      "source": "Halo"
+    },
+    "calcifications": {
+      "kind": "binary",
+      "group": "image_descriptor",
+      "source": "Calcifications"
+    },
+    "skin_thickening": {
+      "kind": "binary",
+      "group": "image_descriptor",
+      "source": "Skin_thickening"
+    },
+    "tissue_composition": {
+      "kind": "multiclass",
+      "group": "image_descriptor",
+      "source": "Tissue_composition"
+    },
+    "birads": {
+      "kind": "multiclass",
+      "group": "assessment",
+      "source": "BIRADS"
+    },
+    "birads_4plus": {
+      "kind": "binary",
+      "group": "assessment",
+      "source": "BIRADS"
+    },
+    "age": {
+      "kind": "regression",
+      "group": "patient",
+      "source": "Age"
+    },
+    "verification": {
+      "kind": "multiclass",
+      "group": "clinical",
+      "source": "Verification"
+    },
+    "margin__angular": {
+      "kind": "binary",
+      "group": "image_descriptor",
+      "source": "Margin",
+      "token": "angular"
+    },
+    "margin__indistinct": {
+      "kind": "binary",
+      "group": "image_descriptor",
+      "source": "Margin",
+      "token": "indistinct"
+    },
+    "margin__microlobulated": {
+      "kind": "binary",
+      "group": "image_descriptor",
+      "source": "Margin",
+      "token": "microlobulated"
+    },
+    "margin__spiculated": {
+      "kind": "binary",
+      "group": "image_descriptor",
+      "source": "Margin",
+      "token": "spiculated"
+    },
+    "signs__no": {
+      "kind": "binary",
+      "group": "clinical",
+      "source": "Signs",
+      "token": "no"
+    },
+    "signs__palpable": {
+      "kind": "binary",
+      "group": "clinical",
+      "source": "Signs",
+      "token": "palpable"
+    },
+    "symptoms__family_history_of_breast_ovarian_cancer": {
+      "kind": "binary",
+      "group": "clinical",
+      "source": "Symptoms",
+      "token": "family history of breast/ovarian cancer"
+    },
+    "symptoms__hrt_hormonal_contraception": {
+      "kind": "binary",
+      "group": "clinical",
+      "source": "Symptoms",
+      "token": "hrt/hormonal contraception"
+    },
+    "symptoms__nipple_discharge": {
+      "kind": "binary",
+      "group": "clinical",
+      "source": "Symptoms",
+      "token": "nipple discharge"
+    },
+    "symptoms__no": {
+      "kind": "binary",
+      "group": "clinical",
+      "source": "Symptoms",
+      "token": "no"
+    },
+    "interpretation__breast_scar_surgery": {
+      "kind": "binary",
+      "group": "assessment",
+      "source": "Interpretation",
+      "token": "breast scar (surgery)"
+    },
+    "interpretation__complex_cyst_non_simple_cyst": {
+      "kind": "binary",
+      "group": "assessment",
+      "source": "Interpretation",
+      "token": "complex cyst / non-simple cyst"
+    },
+    "interpretation__cyst_filled_with_thick_fluid": {
+      "kind": "binary",
+      "group": "assessment",
+      "source": "Interpretation",
+      "token": "cyst filled with thick fluid"
+    },
+    "interpretation__duct_filled_with_thick_fluid": {
+      "kind": "binary",
+      "group": "assessment",
+      "source": "Interpretation",
+      "token": "duct filled with thick fluid"
+    },
+    "interpretation__dysplasia": {
+      "kind": "binary",
+      "group": "assessment",
+      "source": "Interpretation",
+      "token": "dysplasia"
+    },
+    "interpretation__fibroadenoma": {
+      "kind": "binary",
+      "group": "assessment",
+      "source": "Interpretation",
+      "token": "fibroadenoma"
+    },
+    "interpretation__hamartoma": {
+      "kind": "binary",
+      "group": "assessment",
+      "source": "Interpretation",
+      "token": "hamartoma"
+    },
+    "interpretation__intraductal_papilloma": {
+      "kind": "binary",
+      "group": "assessment",
+      "source": "Interpretation",
+      "token": "intraductal papilloma"
+    },
+    "interpretation__mammary_duct_ectasia": {
+      "kind": "binary",
+      "group": "assessment",
+      "source": "Interpretation",
+      "token": "mammary duct ectasia"
+    },
+    "interpretation__mastitis": {
+      "kind": "binary",
+      "group": "assessment",
+      "source": "Interpretation",
+      "token": "mastitis"
+    },
+    "interpretation__suspicion_of_malignancy": {
+      "kind": "binary",
+      "group": "assessment",
+      "source": "Interpretation",
+      "token": "suspicion of malignancy"
+    },
+    "diagnosis__benign_mammary_dysplasia": {
+      "kind": "binary",
+      "group": "diagnosis",
+      "source": "Diagnosis",
+      "token": "benign mammary dysplasia"
+    },
+    "diagnosis__ductal_carcinoma_in_situ_dcis": {
+      "kind": "binary",
+      "group": "diagnosis",
+      "source": "Diagnosis",
+      "token": "ductal carcinoma in situ (dcis)"
+    },
+    "diagnosis__fibroadenoma": {
+      "kind": "binary",
+      "group": "diagnosis",
+      "source": "Diagnosis",
+      "token": "fibroadenoma"
+    },
+    "diagnosis__fibrosclerosis": {
+      "kind": "binary",
+      "group": "diagnosis",
+      "source": "Diagnosis",
+      "token": "fibrosclerosis"
+    },
+    "diagnosis__intraductal_papilloma": {
+      "kind": "binary",
+      "group": "diagnosis",
+      "source": "Diagnosis",
+      "token": "intraductal papilloma"
+    },
+    "diagnosis__invasive_carcinoma_of_no_special_type_nst": {
+      "kind": "binary",
+      "group": "diagnosis",
+      "source": "Diagnosis",
+      "token": "invasive carcinoma of no special type (nst)"
+    },
+    "diagnosis__invasive_lobular_carcinoma": {
+      "kind": "binary",
+      "group": "diagnosis",
+      "source": "Diagnosis",
+      "token": "invasive lobular carcinoma"
+    },
+    "diagnosis__pseudoangiomatous_stromal_hyperplasia_pash": {
+      "kind": "binary",
+      "group": "diagnosis",
+      "source": "Diagnosis",
+      "token": "pseudoangiomatous stromal hyperplasia (pash)"
+    },
+    "diagnosis__usual_ductal_hyperplasia_udh": {
+      "kind": "binary",
+      "group": "diagnosis",
+      "source": "Diagnosis",
+      "token": "usual ductal hyperplasia (udh)"
+    }
+  },
+  "plan_fingerprint": "a5d95774bc121fa93fe229d97ff441ea056757f85f2610cea229c8bc33e385f1",
+  "protocol": "target-specific stratified K-fold CV on canonical train+val; test never used in selection"
+}

@@ -1,0 +1,253 @@
+case_id,split,label,malignancy,shape,shape_irregular,margin_not_circumscribed,echogenicity,echogenicity_hypoechoic,posterior_features,posterior_shadowing,posterior_enhancement,halo,calcifications,skin_thickening,tissue_composition,birads,birads_4plus,age,verification,margin__angular,margin__indistinct,margin__microlobulated,margin__spiculated,signs__no,signs__palpable,symptoms__family_history_of_breast_ovarian_cancer,symptoms__hrt_hormonal_contraception,symptoms__nipple_discharge,symptoms__no,interpretation__breast_scar_surgery,interpretation__complex_cyst_non_simple_cyst,interpretation__cyst_filled_with_thick_fluid,interpretation__duct_filled_with_thick_fluid,interpretation__dysplasia,interpretation__fibroadenoma,interpretation__hamartoma,interpretation__intraductal_papilloma,interpretation__mammary_duct_ectasia,interpretation__mastitis,interpretation__suspicion_of_malignancy,diagnosis__benign_mammary_dysplasia,diagnosis__ductal_carcinoma_in_situ_dcis,diagnosis__fibroadenoma,diagnosis__fibrosclerosis,diagnosis__intraductal_papilloma,diagnosis__invasive_carcinoma_of_no_special_type_nst,diagnosis__invasive_lobular_carcinoma,diagnosis__pseudoangiomatous_stromal_hyperplasia_pash,diagnosis__usual_ductal_hyperplasia_udh
+170,train,1,1,irregular,1,1,hypoechoic,1,combined,1,1,0,0,0,heterogeneous: predominantly fat,5,1,,confirmed by biopsy,1,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+203,train,0,0,oval,0,0,heterogeneous,0,no,0,0,0,0,0,homogeneous: fibroglandular,4a,1,50.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,1.0,0.0,0.0,0,0,0,0,0,1,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+24,train,0,0,irregular,1,1,hypoechoic,1,enhancement,0,1,1,0,0,,4b,1,40.0,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+80,train,0,0,oval,0,0,hypoechoic,1,enhancement,0,1,0,0,0,heterogeneous: predominantly fibroglandular,2,0,21.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,1,0,0,0,0,0,0,0,0,,,,,,,,,
+184,train,0,0,round,0,0,hypoechoic,1,no,0,0,0,0,0,homogeneous: fibroglandular,3,0,48.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,1,0,0,0,0,0,0,0,0,,,,,,,,,
+193,train,0,0,round,0,1,heterogeneous,0,no,0,0,0,0,1,,4c,1,,confirmed by biopsy,1,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,1,0,0,1,0,0,0,0,0,1,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+178,train,0,0,irregular,1,1,heterogeneous,0,no,0,0,0,1,0,heterogeneous: predominantly fat,5,1,61.0,confirmed by biopsy,1,0,0,0,1.0,0.0,,,,,0,0,0,0,1,0,0,0,0,0,1,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+8,train,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,0,0,0,heterogeneous: predominantly fat,5,1,,confirmed by biopsy,1,1,0,1,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+3,train,0,0,oval,0,0,hyperechoic,0,no,0,0,0,0,0,heterogeneous: predominantly fat,4a,1,56.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,1.0,0.0,0,0,0,1,0,0,0,1,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0
+63,train,1,1,irregular,1,1,hypoechoic,1,no,0,0,1,0,0,,5,1,64.0,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,1,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+67,train,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,,4c,1,72.0,confirmed by biopsy,0,1,1,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+78,train,0,0,oval,0,0,isoechoic,0,enhancement,0,1,0,0,0,,3,0,23.0,confirmed by biopsy,0,0,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+127,train,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4b,1,66.0,confirmed by biopsy,0,1,0,1,1.0,0.0,,,,,0,0,0,0,1,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+142,train,0,0,oval,0,0,heterogeneous,0,no,0,0,0,0,0,homogeneous: fat,4a,1,87.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,1,1,0,0,0,0,1,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+107,train,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,,4b,1,70.0,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,1,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+221,train,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,1,0,0,,5,1,62.0,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+139,train,0,0,oval,0,0,complex cystic/solid,0,no,0,0,0,0,0,homogeneous: fibroglandular,4a,1,26.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,1,0,0,0,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+175,train,0,0,irregular,1,1,hypoechoic,1,no,0,0,0,0,1,heterogeneous: predominantly fat,2,0,53.0,confirmed by follow-up care,0,1,0,0,0.0,0.0,0.0,0.0,1.0,0.0,0,0,0,0,0,0,0,0,0,1,0,,,,,,,,,
+116,train,0,0,oval,0,1,heterogeneous,0,no,0,0,0,0,0,heterogeneous: predominantly fat,4b,1,47.0,confirmed by biopsy,0,1,0,0,0.0,1.0,1.0,0.0,0.0,0.0,0,0,0,0,0,1,0,1,0,0,1,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+174,train,1,1,irregular,1,1,heterogeneous,0,no,0,0,0,0,0,homogeneous: fibroglandular,4c,1,40.0,confirmed by biopsy,0,1,0,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+241,train,0,0,round,0,0,heterogeneous,0,no,0,0,0,0,0,homogeneous: fibroglandular,3,0,43.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,1,1,1,1,0,0,0,0,0,0,,,,,,,,,
+252,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,homogeneous: fibroglandular,4a,1,18.0,confirmed by biopsy,0,0,0,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,1,0,0,0,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+130,train,1,1,irregular,1,1,hypoechoic,1,no,0,0,1,0,0,homogeneous: fat,5,1,68.0,confirmed by biopsy,1,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+155,train,0,0,oval,0,0,heterogeneous,0,enhancement,0,1,0,0,0,,4a,1,29.0,confirmed by biopsy,0,0,0,0,,,,,,,0,0,0,0,1,1,1,1,0,0,1,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+128,train,1,1,irregular,1,1,heterogeneous,0,enhancement,0,1,1,0,0,,4b,1,63.0,confirmed by biopsy,1,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+250,train,1,1,irregular,1,1,heterogeneous,0,no,0,0,0,0,0,,4c,1,,confirmed by biopsy,0,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,1,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+82,train,1,1,irregular,1,1,hypoechoic,1,no,0,0,1,0,0,,4c,1,43.0,confirmed by biopsy,0,1,0,1,0.0,1.0,0.0,1.0,0.0,0.0,0,0,0,0,0,1,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+219,train,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fat,4c,1,42.0,confirmed by biopsy,1,1,1,0,0.0,1.0,1.0,1.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+140,train,0,0,oval,0,0,anechoic,0,no,0,0,0,0,0,heterogeneous: predominantly fat,2,0,57.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,0,0,0,0,0,0,1,0,0,,,,,,,,,
+9,train,0,0,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4b,1,76.0,confirmed by biopsy,0,0,1,0,1.0,0.0,,,,,0,0,0,0,1,0,0,0,0,0,1,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+199,train,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,1,0,0,homogeneous: fat,4c,1,66.0,confirmed by biopsy,0,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,1,0,0,0,0,0,1,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+6,train,0,0,irregular,1,1,heterogeneous,0,no,0,0,0,1,0,heterogeneous: predominantly fat,4b,1,56.0,confirmed by biopsy,0,1,0,0,1.0,0.0,0.0,1.0,0.0,0.0,0,0,0,0,0,0,0,1,0,1,1,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+79,train,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,0,0,0,homogeneous: fibroglandular,4c,1,44.0,confirmed by biopsy,0,1,0,1,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+33,train,0,0,oval,0,0,isoechoic,0,no,0,0,0,0,0,heterogeneous: predominantly fat,4a,1,,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,1,1,0,1,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+84,train,0,0,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,,4b,1,57.0,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,1,1,0,1,0,0,1,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+161,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fat,4a,1,61.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,1,0,1,0,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+110,train,0,0,oval,0,0,anechoic,0,enhancement,0,1,0,0,0,homogeneous: fibroglandular,2,0,48.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,1.0,1.0,0.0,0.0,0,1,1,0,0,0,0,0,0,0,0,,,,,,,,,
+222,train,0,0,oval,0,0,complex cystic/solid,0,no,0,0,0,0,0,,3,0,70.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,1.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+226,train,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fat,4c,1,62.0,confirmed by biopsy,0,0,1,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+205,train,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,,4c,1,80.0,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+248,train,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,1,0,homogeneous: fibroglandular,4c,1,43.0,confirmed by biopsy,0,1,1,1,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+165,train,0,0,irregular,1,1,hypoechoic,1,enhancement,0,1,0,0,0,,4b,1,42.0,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+23,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fat,4a,1,65.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,1,0,1,1,0,0,0,0,0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+244,train,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,1,0,heterogeneous: predominantly fat,5,1,,confirmed by biopsy,0,1,1,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+1,train,0,0,irregular,1,1,heterogeneous,0,shadowing,1,0,0,0,1,heterogeneous: predominantly fat,2,0,57.0,confirmed by follow-up care,0,1,0,0,0.0,0.0,1.0,0.0,0.0,0.0,1,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+187,train,0,0,irregular,1,1,heterogeneous,0,no,0,0,0,0,0,heterogeneous: predominantly fat,4c,1,,confirmed by biopsy,0,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,1,0,0,0,0,0,1,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+133,train,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4c,1,47.0,confirmed by biopsy,1,1,0,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+182,train,0,0,round,0,1,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4b,1,41.0,confirmed by biopsy,0,0,1,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,1,1,0,1,0,0,1,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+25,train,0,0,oval,0,0,heterogeneous,0,enhancement,0,1,0,0,0,heterogeneous: predominantly fibroglandular,4a,1,38.0,confirmed by biopsy,0,0,0,0,1.0,0.0,,,,,0,0,0,0,0,1,0,0,0,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+81,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fat,4a,1,52.0,confirmed by biopsy,0,0,0,0,1.0,0.0,,,,,0,0,0,0,0,1,0,1,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+134,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,,4a,1,,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,1,0,0,0,0,0,0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+256,train,0,0,oval,0,0,heterogeneous,0,no,0,0,0,0,0,homogeneous: fibroglandular,4a,1,38.0,confirmed by biopsy,0,0,0,0,0.0,1.0,0.0,1.0,0.0,0.0,0,0,0,0,0,1,0,0,0,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+150,train,1,1,irregular,1,1,hypoechoic,1,combined,1,1,1,0,0,,5,1,69.0,confirmed by biopsy,1,1,0,1,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+73,train,0,0,irregular,1,1,hypoechoic,1,shadowing,1,0,0,1,1,heterogeneous: predominantly fat,2,0,55.0,confirmed by follow-up care,0,1,0,0,0.0,0.0,1.0,0.0,0.0,0.0,1,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+249,train,1,1,irregular,1,1,complex cystic/solid,0,no,0,0,1,1,0,,4c,1,87.0,confirmed by biopsy,0,1,1,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+151,train,0,0,oval,0,0,hyperechoic,0,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4a,1,43.0,confirmed by biopsy,0,0,0,0,1.0,0.0,1.0,0.0,1.0,0.0,0,0,0,1,0,0,0,1,1,0,0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+147,train,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,1,0,0,homogeneous: fat,5,1,72.0,confirmed by biopsy,0,1,1,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+185,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,,3,0,23.0,confirmed by biopsy,0,0,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+93,train,0,0,oval,0,0,isoechoic,0,no,0,0,0,0,0,heterogeneous: predominantly fat,4a,1,67.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,1,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+59,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fat,4a,1,77.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,1,1,1,0,1,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+86,train,1,1,irregular,1,1,heterogeneous,0,shadowing,1,0,1,0,0,,5,1,78.0,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,1,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+255,train,1,1,irregular,1,1,heterogeneous,0,shadowing,1,0,0,1,0,heterogeneous: predominantly fibroglandular,4c,1,42.0,confirmed by biopsy,0,1,1,0,0.0,1.0,1.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,1,1,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+135,train,0,0,irregular,1,1,hypoechoic,1,enhancement,0,1,0,0,0,,4b,1,43.0,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+153,train,1,1,irregular,1,1,heterogeneous,0,no,0,0,0,1,0,heterogeneous: predominantly fat,4c,1,52.0,confirmed by biopsy,0,1,1,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+115,train,0,0,irregular,1,1,heterogeneous,0,no,0,0,1,0,0,homogeneous: fat,5,1,56.0,confirmed by biopsy,0,1,0,0,1.0,0.0,,,,,0,0,0,0,1,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+117,train,1,1,irregular,1,1,heterogeneous,0,no,0,0,0,0,1,heterogeneous: predominantly fibroglandular,4c,1,52.0,confirmed by biopsy,0,0,1,0,0.0,1.0,1.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+129,train,0,0,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fat,5,1,68.0,confirmed by biopsy,1,1,1,0,,,,,,,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0
+240,train,0,0,oval,0,1,hypoechoic,1,shadowing,1,0,0,0,0,lactating&homogeneous: fibroglandular,3,0,,confirmed by follow-up care,0,1,0,0,1.0,0.0,,,,,0,0,0,0,0,1,0,0,0,0,0,,,,,,,,,
+169,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,homogeneous: fat,2,0,75.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+204,train,0,0,round,0,0,isoechoic,0,no,0,0,0,0,0,,3,0,66.0,confirmed by biopsy,0,0,0,0,1.0,0.0,,,,,0,0,1,0,1,1,0,0,0,0,0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+189,train,0,0,oval,0,1,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fat,4b,1,57.0,confirmed by biopsy,0,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,1,0,0,1,0,0,1,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+168,train,0,0,oval,0,0,complex cystic/solid,0,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4a,1,48.0,confirmed by biopsy,0,0,0,0,1.0,0.0,,,,,0,0,0,0,1,1,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+47,train,0,0,irregular,1,1,hypoechoic,1,shadowing,1,0,0,0,0,heterogeneous: predominantly fibroglandular,4c,1,55.0,confirmed by biopsy,0,1,1,1,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+237,train,0,0,oval,0,0,anechoic,0,enhancement,0,1,0,0,0,heterogeneous: predominantly fibroglandular,2,0,21.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+195,train,1,1,irregular,1,1,heterogeneous,0,no,0,0,1,0,0,homogeneous: fat,5,1,,confirmed by biopsy,1,0,0,1,1.0,0.0,,,,,0,0,0,0,1,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+206,train,1,1,irregular,1,1,heterogeneous,0,enhancement,0,1,1,0,0,,5,1,63.0,confirmed by biopsy,1,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+146,train,0,0,irregular,1,1,isoechoic,0,combined,1,1,0,0,0,,4a,1,35.0,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+54,train,0,0,irregular,1,0,isoechoic,0,no,0,0,0,0,0,heterogeneous: predominantly fat,3,0,38.0,confirmed by biopsy,0,0,0,0,1.0,0.0,,,,,0,0,0,0,1,0,0,0,0,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+97,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,3,0,,confirmed by follow-up care,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,1,0,0,1,0,0,0,0,0,,,,,,,,,
+183,train,0,0,oval,0,0,heterogeneous,0,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,3,0,32.0,confirmed by biopsy,0,0,0,0,1.0,0.0,,,,,0,1,0,0,0,1,0,0,0,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+166,train,0,0,irregular,1,1,heterogeneous,0,no,0,0,0,0,0,,4c,1,,confirmed by biopsy,1,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,1,0,0,0,0,0,1,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+85,train,0,0,oval,0,0,complex cystic/solid,0,no,0,0,0,0,0,heterogeneous: predominantly fat,3,0,57.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,0,1,0,0,0,0,1,0,0,,,,,,,,,
+164,train,1,1,irregular,1,1,heterogeneous,0,shadowing,1,0,0,1,0,heterogeneous: predominantly fat,5,1,59.0,confirmed by biopsy,0,0,0,1,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+223,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,3,0,46.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,1.0,0.0,0.0,0.0,0,0,0,0,0,1,0,0,0,0,0,,,,,,,,,
+181,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,3,0,47.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,1,1,0,0,1,0,0,0,0,0,,,,,,,,,
+94,train,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,1,0,heterogeneous: predominantly fibroglandular,4c,1,48.0,confirmed by biopsy,1,0,0,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+122,train,0,0,oval,0,1,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4b,1,39.0,confirmed by biopsy,0,1,1,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,1,0,0,0,0,1,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+53,train,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,0,1,0,heterogeneous: predominantly fibroglandular,4b,1,44.0,confirmed by biopsy,0,1,0,1,1.0,0.0,0.0,1.0,0.0,0.0,0,0,0,0,1,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+254,train,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,0,0,0,heterogeneous: predominantly fat,5,1,57.0,confirmed by biopsy,0,1,1,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+5,train,1,1,oval,0,0,complex cystic/solid,0,enhancement,0,1,0,0,0,homogeneous: fat,4b,1,67.0,confirmed by biopsy,0,0,0,0,0.0,1.0,1.0,0.0,0.0,0.0,0,0,0,0,0,0,0,1,0,0,1,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+43,train,0,0,round,0,0,hypoechoic,1,combined,1,1,0,0,0,homogeneous: fibroglandular,4b,1,25.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+224,train,0,0,oval,0,0,anechoic,0,enhancement,0,1,0,0,0,heterogeneous: predominantly fibroglandular,2,0,49.0,confirmed by follow-up care,0,0,0,0,0.0,1.0,0.0,0.0,0.0,1.0,0,1,0,0,0,0,0,0,0,0,0,,,,,,,,,
+104,train,0,0,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fat,4b,1,50.0,confirmed by biopsy,0,1,1,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,1,0,0,1,0,0,1,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+198,train,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,1,0,0,heterogeneous: predominantly fat,5,1,53.0,confirmed by biopsy,0,1,1,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+214,train,0,0,irregular,1,0,anechoic,0,enhancement,0,1,0,0,0,heterogeneous: predominantly fat,3,0,,confirmed by follow-up care,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,1,0,0,1,0,0,0,1,0,0,,,,,,,,,
+225,train,1,1,irregular,1,1,heterogeneous,0,no,0,0,1,0,0,heterogeneous: predominantly fibroglandular,5,1,63.0,confirmed by biopsy,1,1,0,0,0.0,1.0,0.0,1.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+247,train,1,1,irregular,1,1,hypoechoic,1,no,0,0,1,1,0,homogeneous: fat,4c,1,73.0,confirmed by biopsy,0,1,0,1,0.0,1.0,1.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+39,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,homogeneous: fibroglandular,3,0,35.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,1,1,0,0,0,0,0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+119,train,0,0,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,homogeneous: fibroglandular,4c,1,33.0,confirmed by biopsy,0,1,1,1,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+177,train,0,0,round,0,0,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fat,3,0,57.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,1,0,0,0,0,0,0,0,0,,,,,,,,,
+200,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,homogeneous: fibroglandular,4a,1,39.0,confirmed by biopsy,0,0,0,0,0.0,1.0,0.0,1.0,0.0,0.0,0,0,0,0,0,1,0,0,0,0,0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+62,train,0,0,irregular,1,1,hypoechoic,1,shadowing,1,0,0,1,0,homogeneous: fibroglandular,4b,1,45.0,confirmed by biopsy,0,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,1,0,0,0,0,0,1,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+208,train,0,0,oval,0,0,heterogeneous,0,no,0,0,0,0,0,homogeneous: fibroglandular,2,0,,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+11,train,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,0,0,0,heterogeneous: predominantly fibroglandular,4c,1,70.0,confirmed by biopsy,0,1,0,0,0.0,1.0,1.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+4,train,0,0,round,0,0,hypoechoic,1,no,0,0,0,0,0,homogeneous: fibroglandular,3,0,43.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,1,0,0,0,0,0,0,0,0,,,,,,,,,
+118,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,3,0,51.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,1,1,0,0,1,0,0,0,0,0,,,,,,,,,
+46,train,1,1,irregular,1,1,hypoechoic,1,no,0,0,1,0,0,homogeneous: fat,5,1,73.0,confirmed by biopsy,0,1,0,0,1.0,0.0,,,,,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+160,train,1,1,irregular,1,1,heterogeneous,0,combined,1,1,0,1,0,heterogeneous: predominantly fat,5,1,,confirmed by biopsy,1,1,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+2,train,0,0,oval,0,1,hypoechoic,1,no,0,0,0,0,0,homogeneous: fat,4b,1,,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,1,1,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+21,train,0,0,oval,0,0,heterogeneous,0,no,0,0,0,0,0,homogeneous: fibroglandular,4a,1,42.0,confirmed by biopsy,0,0,0,0,0.0,1.0,0.0,1.0,0.0,0.0,0,0,0,0,0,1,1,0,0,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+216,train,0,0,oval,0,0,anechoic,0,enhancement,0,1,0,0,1,homogeneous: fat,2,0,75.0,confirmed by follow-up care,0,0,0,0,0.0,1.0,1.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+242,train,0,0,oval,0,0,heterogeneous,0,no,0,0,0,0,0,homogeneous: fibroglandular,3,0,48.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,0,1,0,1,0,0,0,0,0,,,,,,,,,
+176,train,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,1,0,0,heterogeneous: predominantly fibroglandular,5,1,43.0,confirmed by biopsy,1,1,1,1,0.0,1.0,0.0,1.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+145,train,1,1,irregular,1,1,heterogeneous,0,no,0,0,0,0,0,heterogeneous: predominantly fat,5,1,71.0,confirmed by biopsy,0,1,0,0,1.0,0.0,,,,,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+162,train,0,0,irregular,1,1,heterogeneous,0,shadowing,1,0,1,0,0,lactating&homogeneous: fibroglandular,4b,1,32.0,confirmed by biopsy,0,1,0,0,0.0,1.0,1.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,1,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+90,train,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,homogeneous: fat,4c,1,76.0,confirmed by biopsy,1,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+239,train,1,1,irregular,1,1,hypoechoic,1,combined,1,1,1,0,0,,5,1,76.0,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+148,train,1,1,irregular,1,1,hypoechoic,1,enhancement,0,1,1,0,0,,5,1,69.0,confirmed by biopsy,1,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+91,train,0,0,oval,0,0,heterogeneous,0,no,0,0,0,0,0,heterogeneous: predominantly fat,3,0,74.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,1.0,0.0,0.0,0.0,0,1,0,0,0,1,0,0,0,0,0,,,,,,,,,
+17,train,0,0,oval,0,0,complex cystic/solid,0,no,0,0,0,0,0,heterogeneous: predominantly fat,3,0,57.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,0,0,1,0,0,0,1,0,0,,,,,,,,,
+246,train,0,0,irregular,1,1,hypoechoic,1,shadowing,1,0,0,0,0,heterogeneous: predominantly fat,5,1,,confirmed by biopsy,1,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+207,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4a,1,48.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,1,0,0,0,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+233,train,1,1,irregular,1,1,hypoechoic,1,enhancement,0,1,1,0,0,,4b,1,25.0,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+113,train,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,1,0,1,heterogeneous: predominantly fat,4c,1,,confirmed by biopsy,0,1,0,1,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+163,train,0,0,oval,0,0,isoechoic,0,no,0,0,0,0,0,,3,0,51.0,confirmed by biopsy,0,0,0,0,,,,,,,0,0,0,0,1,1,0,1,0,0,1,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+15,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4a,1,47.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,1,1,1,0,0,0,1,1,0,0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+172,train,1,1,irregular,1,1,hypoechoic,1,no,0,0,1,0,0,heterogeneous: predominantly fibroglandular,5,1,58.0,confirmed by biopsy,1,1,0,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+197,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,homogeneous: fibroglandular,4a,1,50.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,1,1,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+65,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,homogeneous: fat,2,0,85.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,1,0,0,0,0,0,0,0,0,,,,,,,,,
+186,train,0,0,irregular,1,0,hyperechoic,0,shadowing,1,0,0,0,0,homogeneous: fibroglandular,2,0,43.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+218,train,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,1,0,1,,5,1,85.0,confirmed by biopsy,1,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+157,train,0,0,irregular,1,0,heterogeneous,0,no,0,0,1,0,1,heterogeneous: predominantly fibroglandular,4b,1,,confirmed by biopsy,0,0,0,0,0.0,1.0,,,,,1,0,0,0,0,0,0,0,0,1,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+243,train,1,1,irregular,1,1,heterogeneous,0,shadowing,1,0,1,0,0,,4c,1,66.0,confirmed by biopsy,1,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+232,train,0,0,oval,0,0,isoechoic,0,enhancement,0,1,0,0,0,,4a,1,,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,1,0,0,0,0,0,0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+101,train,1,1,irregular,1,1,heterogeneous,0,shadowing,1,0,0,1,0,heterogeneous: predominantly fibroglandular,4c,1,51.0,confirmed by biopsy,0,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,1,0,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+227,train,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,1,0,0,homogeneous: fat,5,1,86.0,confirmed by biopsy,1,1,0,1,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+143,train,0,0,irregular,1,1,heterogeneous,0,no,0,0,0,1,0,heterogeneous: predominantly fat,4b,1,70.0,confirmed by biopsy,0,1,0,1,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,1,0,0,0,0,0,1,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+41,train,0,0,irregular,1,0,isoechoic,0,no,0,0,0,0,0,homogeneous: fibroglandular,4a,1,,confirmed by biopsy,0,0,0,0,1.0,0.0,,,,,0,0,0,0,1,0,0,0,0,0,0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+230,train,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,1,1,0,heterogeneous: predominantly fat,5,1,,confirmed by biopsy,1,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+149,train,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,1,0,1,heterogeneous: predominantly fat,5,1,65.0,confirmed by biopsy,1,1,1,1,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+48,train,0,0,round,0,0,anechoic,0,enhancement,0,1,0,0,0,heterogeneous: predominantly fibroglandular,2,0,,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+125,train,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fat,4c,1,87.0,confirmed by biopsy,0,1,0,1,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+12,train,1,1,irregular,1,1,hypoechoic,1,enhancement,0,1,1,0,0,,5,1,74.0,confirmed by biopsy,1,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+137,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fat,3,0,58.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,1,0,0,0,0,0,,,,,,,,,
+131,train,0,0,irregular,1,0,heterogeneous,0,no,0,0,0,0,0,,4b,1,,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,1,1,0,0,0,0,1,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+202,train,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,homogeneous: fibroglandular,3,0,21.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,1,0,0,0,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+52,train,0,0,irregular,1,0,hypoechoic,1,no,0,0,0,0,0,lactating&heterogeneous: predominantly fibroglandular,3,0,,confirmed by follow-up care,0,0,0,0,,,0.0,0.0,0.0,1.0,0,0,0,0,0,1,0,0,0,0,0,,,,,,,,,
+144,train,1,1,oval,0,1,complex cystic/solid,0,no,0,0,0,0,0,heterogeneous: predominantly fat,4c,1,76.0,confirmed by biopsy,0,1,0,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+30,train,0,0,oval,0,0,anechoic,0,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,3,0,35.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,1,0,0,0,0,0,0,0,0,0,,,,,,,,,
+27,train,1,1,irregular,1,1,hypoechoic,1,combined,1,1,1,1,0,,5,1,80.0,confirmed by biopsy,1,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+109,val,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,1,0,0,homogeneous: fat,5,1,62.0,confirmed by biopsy,1,1,1,1,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+37,val,0,0,irregular,1,0,hypoechoic,1,shadowing,1,0,0,1,0,heterogeneous: predominantly fat,4a,1,60.0,confirmed by biopsy,0,0,0,0,0.0,1.0,,,,,0,0,0,0,0,1,0,0,0,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+236,val,0,0,oval,0,0,hyperechoic,0,no,0,0,0,0,0,heterogeneous: predominantly fat,2,0,,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+179,val,0,0,irregular,1,1,hypoechoic,1,shadowing,1,0,1,0,0,heterogeneous: predominantly fibroglandular,4c,1,45.0,confirmed by biopsy,0,1,0,0,1.0,0.0,1.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+95,val,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fat,3,0,68.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,1,0,0,0,1,0,0,0,0,0,,,,,,,,,
+180,val,0,0,oval,0,0,hypoechoic,1,no,0,0,1,0,0,heterogeneous: predominantly fat,4b,1,,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,1,0,0,1,0,0,0,0,0,1,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+87,val,1,1,irregular,1,1,hypoechoic,1,no,0,0,1,0,0,heterogeneous: predominantly fat,4b,1,76.0,confirmed by biopsy,0,1,0,0,0.0,1.0,0.0,1.0,0.0,0.0,0,0,0,0,0,0,0,0,0,1,1,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+141,val,0,0,irregular,1,1,anechoic,0,shadowing,1,0,0,0,1,heterogeneous: predominantly fat,4c,1,,confirmed by biopsy,1,1,0,1,0.0,1.0,0.0,0.0,0.0,1.0,1,0,0,0,1,0,0,0,0,0,1,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+14,val,0,0,oval,0,0,heterogeneous,0,enhancement,0,1,0,0,0,homogeneous: fibroglandular,4a,1,39.0,confirmed by biopsy,0,0,0,0,0.0,1.0,1.0,1.0,0.0,0.0,0,0,1,0,0,1,0,0,0,0,0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+28,val,0,0,oval,0,0,hypoechoic,1,enhancement,0,1,0,0,0,heterogeneous: predominantly fat,3,0,58.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,1,1,0,0,0,0,0,0,0,0,,,,,,,,,
+99,val,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,homogeneous: fat,5,1,62.0,confirmed by biopsy,0,0,0,1,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+253,val,0,0,oval,0,0,anechoic,0,enhancement,0,1,0,0,1,homogeneous: fat,2,0,64.0,confirmed by follow-up care,0,0,0,0,0.0,1.0,1.0,0.0,0.0,0.0,1,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+215,val,0,0,irregular,1,1,heterogeneous,0,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4b,1,62.0,confirmed by biopsy,0,0,1,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,1,1,0,0,0,1,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+16,val,0,0,oval,0,0,hypoechoic,1,shadowing,1,0,0,0,0,homogeneous: fibroglandular,4a,1,52.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,1,1,0,0,1,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+66,val,1,1,irregular,1,1,heterogeneous,0,no,0,0,0,0,0,,4c,1,48.0,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+188,val,0,0,oval,0,0,hypoechoic,1,enhancement,0,1,0,0,0,heterogeneous: predominantly fibroglandular,2,0,33.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,0.0,1.0,0.0,0.0,0,0,1,0,0,0,0,0,0,0,0,,,,,,,,,
+71,val,0,0,oval,0,0,heterogeneous,0,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4a,1,62.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,1.0,0.0,0.0,0,0,0,0,0,0,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+191,val,0,0,oval,0,0,anechoic,0,no,0,0,0,0,0,heterogeneous: predominantly fat,2,0,57.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,0,0,0,0,0,0,1,0,0,,,,,,,,,
+152,val,0,0,oval,0,1,hyperechoic,0,no,0,0,0,0,0,homogeneous: fibroglandular,4b,1,31.0,confirmed by biopsy,0,1,0,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,1,0,0,0,0,1,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+100,val,0,0,oval,0,0,heterogeneous,0,shadowing,1,0,0,0,0,heterogeneous: predominantly fibroglandular,3,0,57.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,1,0,0,0,0,0,0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+229,val,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,homogeneous: fibroglandular,4a,1,20.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,1,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+112,val,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4b,1,64.0,confirmed by biopsy,0,0,1,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,1,1,0,0,1,1,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+58,val,1,1,irregular,1,1,hypoechoic,1,enhancement,0,1,0,1,0,,4b,1,59.0,confirmed by biopsy,1,1,1,0,,,,,,,0,0,0,0,1,1,0,1,0,0,1,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+77,val,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,,4a,1,49.0,confirmed by biopsy,0,0,0,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,1,0,0,0,0,1,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+19,val,0,0,oval,0,0,heterogeneous,0,no,0,0,0,0,0,homogeneous: fibroglandular,4b,1,47.0,confirmed by biopsy,0,0,0,0,1.0,0.0,,,,,0,0,0,0,0,0,0,1,0,0,1,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+154,val,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fat,4c,1,66.0,confirmed by biopsy,1,1,1,1,0.0,1.0,,,,,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+132,val,1,1,oval,0,1,hypoechoic,1,shadowing,1,0,0,0,0,heterogeneous: predominantly fibroglandular,4b,1,70.0,confirmed by biopsy,0,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,1,0,1,1,0,0,0,0,1,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+102,val,1,1,irregular,1,1,heterogeneous,0,shadowing,1,0,1,0,0,,5,1,41.0,confirmed by biopsy,1,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+40,val,0,0,oval,0,0,complex cystic/solid,0,enhancement,0,1,0,1,0,heterogeneous: predominantly fibroglandular,4a,1,43.0,confirmed by biopsy,0,0,0,0,,,,,,,0,0,0,0,1,1,0,0,0,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+245,val,1,1,irregular,1,1,heterogeneous,0,enhancement,0,1,0,0,0,,4c,1,57.0,confirmed by biopsy,1,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+106,val,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,0,0,0,heterogeneous: predominantly fat,5,1,69.0,confirmed by biopsy,1,0,1,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+31,val,0,0,round,0,0,hypoechoic,1,no,0,0,1,0,0,lactating,4a,1,36.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,1,0,1,1,0,1,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+42,val,0,0,round,0,0,isoechoic,0,no,0,0,0,0,0,homogeneous: fibroglandular,4b,1,,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,1.0,0.0,0,0,0,0,0,0,0,1,0,0,1,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+108,val,0,0,oval,0,0,heterogeneous,0,no,0,0,0,0,0,homogeneous: fibroglandular,2,0,37.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+173,val,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,homogeneous: fat,4c,1,67.0,confirmed by biopsy,0,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+238,val,1,1,irregular,1,1,hypoechoic,1,no,0,0,1,0,0,heterogeneous: predominantly fibroglandular,5,1,55.0,confirmed by biopsy,0,0,0,1,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+49,val,0,0,oval,0,0,complex cystic/solid,0,no,0,0,0,0,0,heterogeneous: predominantly fat,2,0,60.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,1,1,1,0,0,0,1,0,0,,,,,,,,,
+228,val,1,1,irregular,1,1,heterogeneous,0,no,0,0,0,1,0,homogeneous: fibroglandular,4b,1,43.0,confirmed by biopsy,0,0,0,1,1.0,0.0,0.0,0.0,1.0,0.0,0,0,0,1,1,0,0,0,0,0,1,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+114,val,1,1,oval,0,1,hypoechoic,1,no,0,0,0,1,0,heterogeneous: predominantly fat,4b,1,59.0,confirmed by biopsy,0,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,1,0,1,1,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+231,val,0,0,oval,0,0,isoechoic,0,no,0,0,0,0,0,homogeneous: fibroglandular,4a,1,23.0,confirmed by biopsy,0,0,0,0,1.0,0.0,,,,,0,0,0,0,0,1,0,0,0,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+35,val,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,1,0,0,heterogeneous: predominantly fat,5,1,56.0,confirmed by biopsy,1,0,0,1,1.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+234,val,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4c,1,,confirmed by biopsy,1,1,0,0,,,,,,,0,0,0,0,1,0,0,0,1,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+7,val,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,0,0,0,heterogeneous: predominantly fat,5,1,52.0,confirmed by biopsy,0,1,0,1,0.0,1.0,,,,,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+50,val,1,1,irregular,1,1,hypoechoic,1,no,0,0,1,0,0,,5,1,55.0,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,1,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+38,val,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,3,0,,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,1,0,0,1,0,0,0,0,0,,,,,,,,,
+196,val,0,0,oval,0,0,heterogeneous,0,no,0,0,0,0,0,lactating&heterogeneous: predominantly fat,3,0,,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,0,0,0,1,0,0,0,0,0,,,,,,,,,
+105,val,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,1,1,0,heterogeneous: predominantly fat,5,1,63.0,confirmed by biopsy,0,1,0,1,0.0,1.0,,,,,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+194,val,0,0,round,0,0,hyperechoic,0,enhancement,0,1,0,0,0,heterogeneous: predominantly fat,2,0,39.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,0.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+22,val,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4b,1,51.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,1,1,0,1,0,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+210,val,0,0,round,0,0,heterogeneous,0,no,0,0,0,0,0,heterogeneous: predominantly fat,4a,1,56.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,1,1,0,0,0,0,1,0,0,0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+98,val,0,0,oval,0,0,heterogeneous,0,no,0,0,0,0,0,homogeneous: fibroglandular,3,0,37.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,1,0,0,0,1,0,0,0,0,0,,,,,,,,,
+70,test,0,0,irregular,1,1,hypoechoic,1,shadowing,1,0,1,0,0,heterogeneous: predominantly fibroglandular,4c,1,47.0,confirmed by biopsy,0,1,0,0,1.0,0.0,1.0,0.0,0.0,0.0,0,0,0,0,1,0,0,0,0,0,1,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+20,test,0,0,oval,0,0,hypoechoic,1,enhancement,0,1,0,0,0,heterogeneous: predominantly fibroglandular,2,0,21.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,1,0,0,0,0,0,0,0,0,,,,,,,,,
+29,test,0,0,irregular,1,0,isoechoic,0,no,0,0,0,0,0,heterogeneous: predominantly fat,3,0,78.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,0,0,1,1,0,0,0,0,0,,,,,,,,,
+68,test,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,homogeneous: fibroglandular,3,0,35.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,1,0,0,0,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+13,test,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,1,0,0,heterogeneous: predominantly fat,5,1,53.0,confirmed by biopsy,1,1,0,1,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+121,test,1,1,round,0,1,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fat,4c,1,68.0,confirmed by biopsy,0,1,1,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+217,test,0,0,irregular,1,1,heterogeneous,0,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4b,1,30.0,confirmed by biopsy,0,0,1,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,1,1,0,0,0,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+57,test,0,0,irregular,1,0,anechoic,0,no,0,0,0,0,0,homogeneous: fat,2,0,,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+126,test,0,0,irregular,1,1,hypoechoic,1,enhancement,0,1,0,0,0,,4a,1,21.0,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+10,test,1,1,irregular,1,1,hypoechoic,1,enhancement,0,1,1,0,0,,4c,1,34.0,confirmed by biopsy,1,1,0,0,,,,,,,0,0,0,0,1,1,0,1,0,0,1,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+190,test,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,homogeneous: fibroglandular,4c,1,63.0,confirmed by biopsy,0,0,1,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+212,test,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,1,0,1,heterogeneous: predominantly fat,5,1,51.0,confirmed by biopsy,0,1,1,1,0.0,1.0,0.0,0.0,1.0,0.0,0,0,0,0,0,0,0,0,0,0,1,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+60,test,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,1,0,0,heterogeneous: predominantly fat,4c,1,71.0,confirmed by biopsy,0,1,0,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+123,test,0,0,oval,0,0,heterogeneous,0,no,0,0,0,0,0,homogeneous: fat,4b,1,,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,1,0,0,1,1,0,1,1,0,1,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+36,test,0,0,oval,0,0,hyperechoic,0,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4a,1,63.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,1.0,0.0,0,0,0,1,0,0,0,1,1,0,0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+167,test,0,0,oval,0,0,hyperechoic,0,no,0,0,0,0,0,heterogeneous: predominantly fat,2,0,78.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+32,test,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fat,4b,1,60.0,confirmed by biopsy,0,0,1,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+51,test,0,0,oval,0,0,complex cystic/solid,0,no,0,0,0,0,0,homogeneous: fibroglandular,4a,1,31.0,confirmed by biopsy,0,0,0,0,1.0,0.0,,,,,0,1,0,0,1,0,1,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+96,test,0,0,oval,0,0,hypoechoic,1,shadowing,1,0,0,1,0,heterogeneous: predominantly fat,3,0,76.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,1,1,0,1,1,0,0,0,0,0,,,,,,,,,
+159,test,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,3,0,50.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,1,1,0,0,1,0,0,0,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+18,test,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fat,4b,1,66.0,confirmed by biopsy,0,0,0,0,,,,,,,0,0,0,0,0,1,0,0,0,0,1,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+26,test,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,1,0,homogeneous: fibroglandular,4c,1,45.0,confirmed by biopsy,0,1,0,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+192,test,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,,3,0,35.0,confirmed by biopsy,0,0,0,0,,,,,,,0,0,0,0,1,1,0,1,0,0,1,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+64,test,0,0,oval,0,0,anechoic,0,enhancement,0,1,0,0,0,homogeneous: fibroglandular,2,0,38.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,0.0,1.0,0.0,0.0,0,1,0,0,0,0,0,0,0,0,0,,,,,,,,,
+156,test,0,0,irregular,1,0,anechoic,0,enhancement,0,1,0,0,0,heterogeneous: predominantly fat,2,0,45.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,1,0,0,0,0,0,0,0,0,0,,,,,,,,,
+211,test,1,1,irregular,1,1,hypoechoic,1,no,0,0,1,0,0,homogeneous: fat,4c,1,,confirmed by biopsy,0,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+72,test,1,1,irregular,1,0,hypoechoic,1,no,0,0,0,0,0,,4b,1,69.0,confirmed by biopsy,0,0,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+138,test,0,0,irregular,1,1,hypoechoic,1,shadowing,1,0,0,0,1,homogeneous: fat,2,0,59.0,confirmed by follow-up care,0,1,0,1,0.0,0.0,0.0,0.0,0.0,0.0,1,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+136,test,0,0,round,0,0,hyperechoic,0,no,0,0,0,0,0,heterogeneous: predominantly fat,2,0,,confirmed by follow-up care,0,0,0,0,1.0,0.0,,,,,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,
+69,test,0,0,oval,0,0,heterogeneous,0,enhancement,0,1,0,0,0,heterogeneous: predominantly fat,4a,1,54.0,confirmed by biopsy,0,0,0,0,1.0,0.0,,,,,0,1,1,0,0,1,0,1,0,0,0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+34,test,1,1,irregular,1,1,hypoechoic,1,no,0,0,1,0,0,,4c,1,60.0,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,1,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+83,test,0,0,irregular,1,0,heterogeneous,0,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4a,1,41.0,confirmed by biopsy,0,0,0,0,,,0.0,0.0,0.0,1.0,0,0,0,0,1,0,0,0,0,0,0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+56,test,0,0,irregular,1,1,hypoechoic,1,enhancement,0,1,0,0,0,,4a,1,32.0,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+124,test,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,homogeneous: fibroglandular,2,0,27.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,1,0,0,0,0,0,,,,,,,,,
+44,test,0,0,irregular,1,1,anechoic,0,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4b,1,,confirmed by biopsy,1,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,1,0,0,0,0,0,0,0,0,1,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+103,test,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,0,0,0,heterogeneous: predominantly fat,4c,1,65.0,confirmed by biopsy,0,1,0,0,0.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+111,test,1,1,oval,0,0,heterogeneous,0,no,0,0,0,0,0,heterogeneous: predominantly fat,4a,1,67.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+55,test,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4b,1,65.0,confirmed by biopsy,1,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+120,test,0,0,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,homogeneous: fibroglandular,4b,1,42.0,confirmed by biopsy,0,1,0,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,1,0,0,0,0,1,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0
+171,test,0,0,oval,0,0,hypoechoic,1,shadowing,1,0,0,0,0,heterogeneous: predominantly fibroglandular,4a,1,46.0,confirmed by biopsy,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,1,1,0,0,1,0,1,0,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+235,test,0,0,oval,0,0,hypoechoic,1,no,0,0,0,0,0,homogeneous: fibroglandular,2,0,50.0,confirmed by follow-up care,0,0,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,1,0,1,1,0,0,0,0,0,,,,,,,,,
+220,test,0,0,irregular,1,1,hypoechoic,1,shadowing,1,0,1,0,0,homogeneous: fat,5,1,61.0,confirmed by biopsy,0,1,0,0,1.0,0.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+74,test,0,0,irregular,1,0,hypoechoic,1,no,0,0,0,0,0,,4a,1,66.0,confirmed by biopsy,0,0,0,0,1.0,0.0,,,,,0,0,1,1,1,0,0,1,0,0,0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+75,test,1,1,irregular,1,1,hypoechoic,1,shadowing,1,0,1,0,0,,4c,1,65.0,confirmed by biopsy,0,1,0,0,,,,,,,0,0,0,0,1,1,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+89,test,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,0,heterogeneous: predominantly fibroglandular,4c,1,43.0,confirmed by biopsy,0,0,0,1,1.0,0.0,1.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+88,test,1,1,irregular,1,1,hypoechoic,1,enhancement,0,1,0,0,0,heterogeneous: predominantly fat,4b,1,,confirmed by biopsy,0,0,1,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,1,0,0,1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+201,test,0,0,irregular,1,0,hypoechoic,1,no,0,0,1,0,0,heterogeneous: predominantly fat,5,1,,confirmed by biopsy,0,0,0,0,,,,,,,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+92,test,0,0,irregular,1,1,heterogeneous,0,no,0,0,0,1,0,homogeneous: fibroglandular,4b,1,,confirmed by biopsy,0,1,0,0,1.0,0.0,,,,,0,0,0,0,1,0,0,0,0,0,1,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+251,test,1,1,irregular,1,1,hypoechoic,1,no,0,0,0,0,1,heterogeneous: predominantly fat,5,1,,confirmed by biopsy,1,0,1,0,0.0,1.0,0.0,0.0,0.0,1.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+76,test,1,1,irregular,1,1,hypoechoic,1,no,0,0,1,0,0,heterogeneous: predominantly fibroglandular,4c,1,59.0,confirmed by biopsy,0,1,1,1,0.0,1.0,1.0,0.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+158,test,1,1,irregular,1,1,hypoechoic,1,no,0,0,1,0,0,heterogeneous: predominantly fibroglandular,4c,1,37.0,confirmed by biopsy,0,1,1,1,1.0,0.0,0.0,1.0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,1,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0

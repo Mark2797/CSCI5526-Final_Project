@@ -128,12 +128,12 @@
     "F1": null,
     "AUROC": null,
     "AUPRC": null,
-    "Dice": 0.9257655414133658,
-    "IoU": 0.8633209027245969,
-    "Mask precision": 0.9231477312739054,
-    "Mask recall": 0.9331975184910762,
-    "HD95 (pixels)": 10.18825887696508,
-    "HD95 (% image diagonal)": 1.2627074216450904,
+    "Dice": 0.8916506523259489,
+    "IoU": 0.8105124529097983,
+    "Mask precision": 0.9147587126451484,
+    "Mask recall": 0.8828770551298538,
+    "HD95 (pixels)": 18.08745823703039,
+    "HD95 (% image diagonal)": 2.3020118777802807,
     "Saved model": "/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/foundation_frozen/results/segmentation/ultrasam/frozen_model.pt",
     "Error": null
   }

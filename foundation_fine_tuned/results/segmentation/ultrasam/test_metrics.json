@@ -1,16 +1,17 @@
 {
   "Model": "ultrasam",
-  "Task": "Segmentation / fine-tuned oracle box",
+  "Task": "Segmentation / fine-tuned oracle point",
   "Mode": "full",
   "Status": "PASS",
   "Test cases": 51,
   "Exposure": "Potential BrEaST pretraining overlap (US-43d)",
-  "Best checkpoint": "/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/foundation_fine_tuned/results/segmentation/ultrasam/runs/20261114_002234_145465/best_coco_segm_mAP_epoch_2.pth",
+  "Best checkpoint": "/Users/mengtautsai/Documents/GitHub/CSCI5526-Final_Project/foundation_fine_tuned/results/segmentation/ultrasam/runs/20261114_155342_314389/best_coco_segm_mAP_epoch_3.pth",
   "split_fingerprint": "b94997394ad22ccd01472de3b5d277ad3f7d04168c8acb0efdbd4862d701d9c1",
-  "Dice": 0.927428467511156,
-  "IoU": 0.865867752204424,
-  "Mask precision": 0.924574985317221,
-  "Mask recall": 0.9351946076795622,
-  "HD95 (pixels)": 9.835590932571014,
-  "HD95 (% image diagonal)": 1.2066911500783963
+  "Prompt protocol": "oracle_single_positive_point_nearest_bbox_center",
+  "Dice": 0.8952222027789347,
+  "IoU": 0.8154754420773136,
+  "Mask precision": 0.9019003942952017,
+  "Mask recall": 0.8991843244702088,
+  "HD95 (pixels)": 16.81704369772281,
+  "HD95 (% image diagonal)": 2.078284549903579
 }

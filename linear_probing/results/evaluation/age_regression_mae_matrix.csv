@@ -1,0 +1,4 @@
+model,,echocare,echocare,openus,openus,radimagenet,radimagenet,resnet50_imagenet,resnet50_imagenet,resnet50_random,samus,samus,ultrasam,ultrasam,unet_resnet34_imagenet,unet_resnet34_imagenet,unet_resnet34_random,usfm,usfm
+variant,,fine_tuned,pretrained,fine_tuned,pretrained,fine_tuned,pretrained,fine_tuned,frozen,fine_tuned,fine_tuned,pretrained,fine_tuned,pretrained,fine_tuned,frozen,fine_tuned,fine_tuned,pretrained
+group,target,,,,,,,,,,,,,,,,,,
+patient,age,10.709713163829985,14.317615554446267,11.787706329709007,11.779605138869513,11.662722496759324,11.515130224682036,12.540528161185128,14.628641764322916,11.528684616088867,12.645503997802734,14.349006834484282,12.829394703819638,14.090720721653529,11.488126118977865,11.637289092654274,11.75294694446382,11.469906261989049,11.321201596941266

@@ -4,6 +4,7 @@
   "Status": "PASS",
   "Test cases": 51,
   "Exposure": "Not listed (US30K)",
+  "Prompt protocol": "oracle_single_positive_point_nearest_bbox_center",
   "Dice": 0.7324065420946068,
   "IoU": 0.6282194669751098,
   "Mask precision": 0.6754557342419262,

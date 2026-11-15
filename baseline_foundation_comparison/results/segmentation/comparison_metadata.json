@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-14T15:32:12.674395+00:00",
+  "generated_utc": "2026-11-14T23:39:50.429732+00:00",
   "source_split_fingerprint": "b94997394ad22ccd01472de3b5d277ad3f7d04168c8acb0efdbd4862d701d9c1",
   "source_split_sizes": {
     "train": 150,
@@ -65,19 +65,19 @@
     "stratified_split.json": "80a643edeb9febffaa41fe0c90bea284be2b7be95d5f5d64eb2230d8fdcfa9fc",
     "data/BrEaST/manifest.csv": "734de0f11a6d5558a7de84cf215bcc86e0fa4dbf48585d3f3cadda651c14fbc1",
     "foundation_frozen/results/segmentation/samus/test_masks_metrics.csv": "90dc2d309683c77be8a522e062609ffcfab21913a016435cfff08650994101c6",
-    "foundation_frozen/results/segmentation/samus/test_metrics.json": "6bdf6707eadfa524c13456d94cfdeb53b1a5b907cb30e7d52b5f2516c7c23e5c",
-    "foundation_fine_tuned/results/segmentation/samus/samus_test_masks_metrics.csv": "c1315888ab9b83c771028d6d09f7d43480af489e15ad12a8d1e360da32852ac4",
-    "foundation_fine_tuned/results/segmentation/samus/test_metrics.json": "f936627f1c0b4b3700240eed9e5a5b88dc454d9e1a7a363350c575480154104c",
-    "foundation_frozen/results/segmentation/ultrasam/test_masks_metrics.csv": "d84d1e8a8a410740fda2b98d13fec1ebe5df2b3175093d75c25f729d014662c4",
-    "foundation_frozen/results/segmentation/ultrasam/test_metrics.json": "55d90d5a23e8e52db262795771f8e28335f02265680da31830be14fc659dee6b",
-    "foundation_fine_tuned/results/segmentation/ultrasam/ultrasam_test_masks_metrics.csv": "481d97f36067c9a56f4735f2ef6058542bfe6e94a589f79a3b0571125f1abae4",
-    "foundation_fine_tuned/results/segmentation/ultrasam/test_metrics.json": "129847427eb468eec396e0e6eeecbf673626453d26513b636144c56427c0302d"
+    "foundation_frozen/results/segmentation/samus/test_metrics.json": "e467aff91f10ec93e7304b334d33c194325f74d5db363e35b92c92ac9113864b",
+    "foundation_fine_tuned/results/segmentation/samus/samus_test_masks_metrics.csv": "c892275398e648a3ebf91d4163a087c09e0358321b83da2476b9dbee7b66fa1f",
+    "foundation_fine_tuned/results/segmentation/samus/test_metrics.json": "3ed7f4548bf703ffd08791fe81cc542cb0e4ba1895d241acedff93319d724bb3",
+    "foundation_frozen/results/segmentation/ultrasam/test_masks_metrics.csv": "fb0bf3f0997c989ac200249f74b0fa21af9092ba7ca65f27a3ae67ed6495226e",
+    "foundation_frozen/results/segmentation/ultrasam/test_metrics.json": "8ec7cddfdef10df6aa954ae61091b28d720e1875fc1ccfffecc01d0d40ebe4f2",
+    "foundation_fine_tuned/results/segmentation/ultrasam/ultrasam_test_masks_metrics.csv": "0f2fa9e923fa5504522dee163bfb86ad8afb4d109624c185048ca1d31e11145f",
+    "foundation_fine_tuned/results/segmentation/ultrasam/test_metrics.json": "b259a74a2ee11a730881aee1b68b2c4bdd52d3e5b29ddda5838786c326e7cf3c"
   },
   "notes": [
     "No segmentation model is retrained and no masks are recomputed in this notebook.",
     "All four results have exactly the same eligible test masks and diagnosis labels.",
     "SAMUS receives a deterministic GT-derived positive point in both modes.",
-    "UltraSam receives a GT-derived bounding box in both modes; internal point tensors are present but prompt type is BOX.",
+    "UltraSam receives the same GT-derived single positive point in both modes; prompt type is POINT=0, and its required box fields are non-lesion whole-image placeholders.",
     "Prompted segmentation is not automatic lesion localization.",
     "UltraSam pretraining lists BrEaST; exact checkpoint/test overlap unverified.",
     "Metrics are per-case on original image grids; HD95 normalized by each image diagonal (not mm).",
