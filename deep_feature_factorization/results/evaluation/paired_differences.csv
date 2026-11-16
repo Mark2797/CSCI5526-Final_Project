@@ -1,0 +1,21 @@
+comparison,family,model,layer,k,before,after,mean_test_auc_difference,ci_low,ci_high,test_cases
+frozen_to_fine_tuned,baseline,resnet50_imagenet,layer_4,3,frozen,fine_tuned,-0.07345194386313751,-0.1365306489297117,-0.002692839505270297,51
+frozen_to_fine_tuned,baseline,resnet50_imagenet,layer_4,5,frozen,fine_tuned,-0.11411715226788184,-0.16685855574393782,-0.059593252847080634,51
+frozen_to_fine_tuned,baseline,unet_resnet34_imagenet,layer_4,3,frozen,fine_tuned,0.1167554129871216,0.07275771798068757,0.16224586650949704,51
+frozen_to_fine_tuned,baseline,unet_resnet34_imagenet,layer_4,5,frozen,fine_tuned,0.03162415075504035,-0.004180302462343003,0.06620953887084126,51
+frozen_to_fine_tuned,foundation,echocare,layer_4,3,pretrained,fine_tuned,-0.20300645851376736,-0.26943208903451304,-0.1351534703085381,51
+frozen_to_fine_tuned,foundation,echocare,layer_4,5,pretrained,fine_tuned,-0.13802841578231081,-0.23070198947757162,-0.03690511769033721,51
+frozen_to_fine_tuned,foundation,openus,layer_4,3,pretrained,fine_tuned,-0.05424092367813096,-0.07815957820870048,-0.029905001487038663,51
+frozen_to_fine_tuned,foundation,openus,layer_4,5,pretrained,fine_tuned,0.125968430360016,0.06329197686066751,0.18150286318352848,51
+frozen_to_fine_tuned,foundation,radimagenet,layer_4,3,pretrained,fine_tuned,0.2887481651045241,0.21571249316282864,0.35932945466756894,51
+frozen_to_fine_tuned,foundation,radimagenet,layer_4,5,pretrained,fine_tuned,0.28921966283757256,0.23183523033277317,0.34548462224381155,51
+frozen_to_fine_tuned,foundation,samus,layer_4,3,pretrained,fine_tuned,-0.005708673216759242,-0.014632633244996564,0.0024038090070587262,51
+frozen_to_fine_tuned,foundation,samus,layer_4,5,pretrained,fine_tuned,0.009373125404762326,0.006139657138101463,0.01186998996233709,51
+frozen_to_fine_tuned,foundation,ultrasam,layer_4,3,pretrained,fine_tuned,0.0027618263409253598,-0.0026212137601979556,0.007576193541481672,51
+frozen_to_fine_tuned,foundation,ultrasam,layer_4,5,pretrained,fine_tuned,0.011632173007123082,0.0069347405020528064,0.016343977188862366,51
+frozen_to_fine_tuned,foundation,usfm,layer_4,3,pretrained,fine_tuned,0.0434329705673092,0.01642100177371072,0.0743858090835355,51
+frozen_to_fine_tuned,foundation,usfm,layer_4,5,pretrained,fine_tuned,0.02857364538095739,-0.03708616061839861,0.0938930314870379,51
+imagenet_vs_scratch,baseline,resnet50,layer_4,3,scratch trained,ImageNet fine-tuned,0.12548301772097167,0.03136065304470059,0.21770552201996787,51
+imagenet_vs_scratch,baseline,resnet50,layer_4,5,scratch trained,ImageNet fine-tuned,0.1480317107667159,0.06368586364798415,0.23771603904937502,51
+imagenet_vs_scratch,baseline,unet_resnet34,layer_4,3,scratch trained,ImageNet fine-tuned,0.03633854296317954,0.019199825554513505,0.055267301912200965,51
+imagenet_vs_scratch,baseline,unet_resnet34,layer_4,5,scratch trained,ImageNet fine-tuned,0.015440685132525233,-0.020936035558965182,0.04724621920779718,51

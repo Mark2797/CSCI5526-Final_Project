@@ -42,6 +42,7 @@ Run each notebook with **Restart Kernel → Run All**. The setup documents speci
 | 2 | `foundation_fine_tuned/` | [Foundation fine-tuning](foundation_fine_tuned/EXPERIMENT_SETUP.md) |
 | 3 | `baseline_foundation_comparison/` | [Saved-result comparisons](baseline_foundation_comparison/EXPERIMENT_SETUP.md) |
 | 4 | `linear_probing/` | [Clinical linear probing](linear_probing/EXPERIMENT_SETUP.md) |
+| 4 | `deep_feature_factorization/` | [Deep Feature Factorization](deep_feature_factorization/EXPERIMENT_SETUP.md) |
 
 All tasks use the same held-out test cases. SAMUS and UltraSam use a **GT-derived single positive point** for prompted segmentation; U-Net uses no prompt.
 
