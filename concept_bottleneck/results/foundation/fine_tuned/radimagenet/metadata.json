@@ -1,0 +1,134 @@
+{
+  "status": "PASS",
+  "family": "foundation",
+  "variant": "fine_tuned",
+  "model": "radimagenet",
+  "config_hash": "2ace1bd3094645c0da53f0599196601432483679ba5bac5416611c88f1a7dd38",
+  "split_fingerprint": "b94997394ad22ccd01472de3b5d277ad3f7d04168c8acb0efdbd4862d701d9c1",
+  "seed": 5526,
+  "cv_folds": 5,
+  "concepts": [
+    "shape_irregular",
+    "margin_not_circumscribed",
+    "margin__indistinct",
+    "margin__spiculated",
+    "margin__microlobulated",
+    "echogenicity_hypoechoic",
+    "posterior_shadowing",
+    "posterior_enhancement",
+    "halo"
+  ],
+  "feature_source": "linear_probing\\results\\fine_tuned\\radimagenet\\features.npz",
+  "concept_stage": [
+    {
+      "concept": "shape_irregular",
+      "layer": "layer_4",
+      "C": 0.1,
+      "linear_probe_cv_balanced_accuracy": 0.6953937874990507,
+      "oof_auroc": 0.642871346192086,
+      "threshold": 0.7776944431265858
+    },
+    {
+      "concept": "margin_not_circumscribed",
+      "layer": "layer_2",
+      "C": 1.0,
+      "linear_probe_cv_balanced_accuracy": 0.7203615098351941,
+      "oof_auroc": 0.7335664335664336,
+      "threshold": 0.24978654109265014
+    },
+    {
+      "concept": "margin__indistinct",
+      "layer": "layer_2",
+      "C": 1.0,
+      "linear_probe_cv_balanced_accuracy": 0.687263613579403,
+      "oof_auroc": 0.6699106256206554,
+      "threshold": 0.19187064657707978
+    },
+    {
+      "concept": "margin__spiculated",
+      "layer": "layer_1",
+      "C": 0.1,
+      "linear_probe_cv_balanced_accuracy": 0.6693557422969187,
+      "oof_auroc": 0.7418050234142187,
+      "threshold": 0.6342054142749013
+    },
+    {
+      "concept": "margin__microlobulated",
+      "layer": "layer_1",
+      "C": 0.1,
+      "linear_probe_cv_balanced_accuracy": 0.6770868347338936,
+      "oof_auroc": 0.6485738612175393,
+      "threshold": 0.2530254067459464
+    },
+    {
+      "concept": "echogenicity_hypoechoic",
+      "layer": "layer_2",
+      "C": 0.1,
+      "linear_probe_cv_balanced_accuracy": 0.5608153142679997,
+      "oof_auroc": 0.5457463884430176,
+      "threshold": 0.08014004955283031
+    },
+    {
+      "concept": "posterior_shadowing",
+      "layer": "layer_1",
+      "C": 10.0,
+      "linear_probe_cv_balanced_accuracy": 0.6642652329749104,
+      "oof_auroc": 0.7094501243437414,
+      "threshold": 0.7588257592263362
+    },
+    {
+      "concept": "posterior_enhancement",
+      "layer": "layer_3",
+      "C": 0.1,
+      "linear_probe_cv_balanced_accuracy": 0.6961166284695696,
+      "oof_auroc": 0.7423407917383821,
+      "threshold": 0.6075790203607768
+    },
+    {
+      "concept": "halo",
+      "layer": "layer_1",
+      "C": 0.1,
+      "linear_probe_cv_balanced_accuracy": 0.7510192652329749,
+      "oof_auroc": 0.8230791875183986,
+      "threshold": 0.5358170320721385
+    }
+  ],
+  "diagnosis_stage": {
+    "C": 1.0,
+    "cv_auroc": 0.7831978319783197,
+    "threshold": 0.5218580573994853,
+    "intercept": -1.8177479439321462,
+    "weights": {
+      "shape_irregular": -0.06282799394425607,
+      "margin_not_circumscribed": 0.8943666168578743,
+      "margin__indistinct": -0.48910681486820873,
+      "margin__spiculated": 0.5652303594639545,
+      "margin__microlobulated": -0.13002234332313042,
+      "echogenicity_hypoechoic": 0.4785478305354286,
+      "posterior_shadowing": 0.6466453977112002,
+      "posterior_enhancement": 0.48582102570399055,
+      "halo": 2.2831721733288246
+    },
+    "grid": [
+      {
+        "C": 0.01,
+        "cv_auroc": 0.7469251615593079
+      },
+      {
+        "C": 0.1,
+        "cv_auroc": 0.7633937877840318
+      },
+      {
+        "C": 1.0,
+        "cv_auroc": 0.7831978319783197
+      },
+      {
+        "C": 10.0,
+        "cv_auroc": 0.7734000416927247
+      }
+    ]
+  },
+  "known_issue": null,
+  "sklearn_version": "1.7.2",
+  "timestamp_utc": "2026-11-16T07:08:25.749428+00:00"
+}
