@@ -1,0 +1,48 @@
+target,kind,test_n,test_class_counts,full_class_coverage,group
+birads,multiclass,51,"{""2"": 9, ""3"": 5, ""4a"": 9, ""4b"": 10, ""4c"": 13, ""5"": 5}",True,assessment
+birads_4plus,binary,51,"{""0"": 14, ""1"": 37}",True,assessment
+interpretation__breast_scar_surgery,binary,51,"{""0"": 50, ""1"": 1}",True,assessment
+interpretation__complex_cyst_non_simple_cyst,binary,51,"{""0"": 42, ""1"": 9}",True,assessment
+interpretation__cyst_filled_with_thick_fluid,binary,51,"{""0"": 44, ""1"": 7}",True,assessment
+interpretation__duct_filled_with_thick_fluid,binary,51,"{""0"": 49, ""1"": 2}",True,assessment
+interpretation__dysplasia,binary,51,"{""0"": 37, ""1"": 14}",True,assessment
+interpretation__fibroadenoma,binary,51,"{""0"": 31, ""1"": 20}",True,assessment
+interpretation__hamartoma,binary,51,"{""0"": 50, ""1"": 1}",True,assessment
+interpretation__intraductal_papilloma,binary,51,"{""0"": 35, ""1"": 16}",True,assessment
+interpretation__mammary_duct_ectasia,binary,51,"{""0"": 49, ""1"": 2}",True,assessment
+interpretation__mastitis,binary,51,"{""0"": 51, ""1"": 0}",False,assessment
+interpretation__suspicion_of_malignancy,binary,51,"{""0"": 20, ""1"": 31}",True,assessment
+signs__no,binary,41,"{""0"": 10, ""1"": 31}",True,clinical
+signs__palpable,binary,41,"{""0"": 33, ""1"": 8}",True,clinical
+symptoms__family_history_of_breast_ovarian_cancer,binary,32,"{""0"": 29, ""1"": 3}",True,clinical
+symptoms__hrt_hormonal_contraception,binary,32,"{""0"": 30, ""1"": 2}",True,clinical
+symptoms__nipple_discharge,binary,32,"{""0"": 30, ""1"": 2}",True,clinical
+symptoms__no,binary,32,"{""0"": 8, ""1"": 24}",True,clinical
+verification,multiclass,51,"{""confirmed by biopsy"": 40, ""confirmed by follow-up care"": 11}",True,clinical
+diagnosis__benign_mammary_dysplasia,binary,40,"{""0"": 35, ""1"": 5}",True,diagnosis
+diagnosis__ductal_carcinoma_in_situ_dcis,binary,40,"{""0"": 37, ""1"": 3}",True,diagnosis
+diagnosis__fibroadenoma,binary,40,"{""0"": 33, ""1"": 7}",True,diagnosis
+diagnosis__fibrosclerosis,binary,40,"{""0"": 38, ""1"": 2}",True,diagnosis
+diagnosis__intraductal_papilloma,binary,40,"{""0"": 37, ""1"": 3}",True,diagnosis
+diagnosis__invasive_carcinoma_of_no_special_type_nst,binary,40,"{""0"": 25, ""1"": 15}",True,diagnosis
+diagnosis__invasive_lobular_carcinoma,binary,40,"{""0"": 38, ""1"": 2}",True,diagnosis
+diagnosis__pseudoangiomatous_stromal_hyperplasia_pash,binary,40,"{""0"": 40, ""1"": 0}",False,diagnosis
+diagnosis__usual_ductal_hyperplasia_udh,binary,40,"{""0"": 39, ""1"": 1}",True,diagnosis
+malignancy,binary,51,"{""0"": 31, ""1"": 20}",True,diagnosis
+calcifications,binary,51,"{""0"": 48, ""1"": 3}",True,image_descriptor
+echogenicity,multiclass,51,"{""anechoic"": 4, ""complex cystic/solid"": 1, ""heterogeneous"": 6, ""hyperechoic"": 3, ""hypoechoic"": 36, ""isoechoic"": 1}",True,image_descriptor
+echogenicity_hypoechoic,binary,51,"{""0"": 15, ""1"": 36}",True,image_descriptor
+halo,binary,51,"{""0"": 39, ""1"": 12}",True,image_descriptor
+margin__angular,binary,51,"{""0"": 46, ""1"": 5}",True,image_descriptor
+margin__indistinct,binary,51,"{""0"": 31, ""1"": 20}",True,image_descriptor
+margin__microlobulated,binary,51,"{""0"": 42, ""1"": 9}",True,image_descriptor
+margin__spiculated,binary,51,"{""0"": 45, ""1"": 6}",True,image_descriptor
+margin_not_circumscribed,binary,51,"{""0"": 24, ""1"": 27}",True,image_descriptor
+posterior_enhancement,binary,51,"{""0"": 43, ""1"": 8}",True,image_descriptor
+posterior_features,multiclass,51,"{""combined"": 0, ""enhancement"": 8, ""no"": 33, ""shadowing"": 10}",False,image_descriptor
+posterior_shadowing,binary,51,"{""0"": 41, ""1"": 10}",True,image_descriptor
+shape,multiclass,51,"{""irregular"": 33, ""oval"": 16, ""round"": 2}",True,image_descriptor
+shape_irregular,binary,51,"{""0"": 18, ""1"": 33}",True,image_descriptor
+skin_thickening,binary,51,"{""0"": 48, ""1"": 3}",True,image_descriptor
+tissue_composition,multiclass,43,"{""heterogeneous: predominantly fat"": 17, ""heterogeneous: predominantly fibroglandular"": 12, ""homogeneous: fat"": 5, ""homogeneous: fibroglandular"": 9, ""lactating&homogeneous: fibroglandular"": 0}",False,image_descriptor
+age,regression,42,{},True,patient

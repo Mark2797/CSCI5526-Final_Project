@@ -1,0 +1,24 @@
+filename,purpose
+01_target_inventory.png,How many targets are evaluated per clinical group and type
+02_binary_target_test_support.png,Positive/negative test label counts for all binary tasks
+03_imaging_binary_auroc_heatmap.png,Full binary AUROC matrix for Image-derived radiological binary targets
+04_other_binary_auroc_heatmap.png,"Full binary AUROC matrix for Diagnostic, assessment and other clinical binary targets"
+05_descriptor_score_distributions.png,Model mean and spread across twelve predeclared binary imaging descriptors
+06_binary_group_model_means.png,"Within-group binary target means, labeled by model and variant; n denotes targets contributing"
+07_imaging_finetuning_delta.png,Per-target fine-tuning changes: Fine-tuning change: imaging binary targets
+08_other_finetuning_delta.png,Per-target fine-tuning changes: Fine-tuning change: other binary targets
+09_selected_paired_binary_ci.png,Predeclared binary task examples: paired AUROC change and case-bootstrap CIs
+10_malignancy_probe_ci.png,Malignancy probe AUROC with model-specific held-out bootstrap intervals
+11_multiclass_balanced_accuracy.png,"Multiclass target balanced accuracy, all model configurations"
+12_age_regression.png,Continuous-target MAE with CI and R2
+13_cv_selected_layer_by_group.png,Layer selection frequency by source annotation category
+14_layerwise_fixed_target_examples.png,Predeclared targets across the five saved feature depths
+15_auprc_vs_prevalence.png,"AUPRC against each target prevalence, by clinical category"
+16_uncertainty_vs_test_support.png,How binary AUROC uncertainty relates to support for rare labels
+17_imagenet_vs_scratch.png,Predeclared baseline ImageNet-vs-scratch paired contrasts
+18_target_category_estimability.png,Category-level target counts and the fraction with an estimable held-out primary metric
+19_cross_model_paired_auroc.png,Predeclared fine-tuned foundation versus fine-tuned task-matched ImageNet baseline paired AUROC differences
+20_finetuning_direction_summary.png,"Counts of positive, negative and unchanged imaging descriptor AUROC deltas, with unadjusted paired CI counts"
+21_report_finetuning_concept_effects.png,Report-ready model-specific distributions of 12 predefined binary concept AUROC differences
+22_report_concept_variability.png,"Report-ready imaging concept AUROC differences across all encoder configurations, with rare-label flags"
+23_report_imaging_target_support.png,Report-ready count of positive and negative held-out cases for imaging descriptors

@@ -1,0 +1,19 @@
+model,variant,descriptor_mean_auroc,between_target_sd,n_targets,label
+ultrasam,pretrained,0.7764945113826892,0.10396111026186973,12,UltraSam · Pretrained
+usfm,fine_tuned,0.7660535719704901,0.10840916532232285,12,USFM · Fine-tuned
+openus,fine_tuned,0.7572393305047233,0.14928165598705684,12,OpenUS · Fine-tuned
+ultrasam,fine_tuned,0.7563380588118022,0.10880518586932261,12,UltraSam · Fine-tuned
+usfm,pretrained,0.7531366137468902,0.09346868002485359,12,USFM · Pretrained
+resnet50_random,fine_tuned,0.735158010233553,0.09843536496651434,12,ResNet-50 scratch · Fine-tuned
+resnet50_imagenet,fine_tuned,0.7290361956229819,0.14358564591972053,12,ResNet-50 ImageNet · Fine-tuned
+unet_resnet34_imagenet,frozen,0.7247077441233132,0.11809464432778086,12,U-Net ImageNet · Frozen
+openus,pretrained,0.7239341813746368,0.1559475207300401,12,OpenUS · Pretrained
+resnet50_imagenet,frozen,0.7229980784808695,0.12166426000388846,12,ResNet-50 ImageNet · Frozen
+unet_resnet34_imagenet,fine_tuned,0.7110121985767753,0.12142527759629082,12,U-Net ImageNet · Fine-tuned
+echocare,pretrained,0.7010498992163102,0.13630455464760385,12,EchoCare · Pretrained
+radimagenet,fine_tuned,0.6713070874004311,0.09904740847473212,12,RadImageNet · Fine-tuned
+echocare,fine_tuned,0.6706148601634879,0.1827403171384867,12,EchoCare · Fine-tuned
+radimagenet,pretrained,0.6657139352913138,0.09252464790550816,12,RadImageNet · Pretrained
+samus,fine_tuned,0.6644130625227028,0.17496831914504987,12,SAMUS · Fine-tuned
+samus,pretrained,0.6623504716847641,0.08237974549547274,12,SAMUS · Pretrained
+unet_resnet34_random,fine_tuned,0.6292197487784253,0.08782152582796142,12,U-Net scratch · Fine-tuned

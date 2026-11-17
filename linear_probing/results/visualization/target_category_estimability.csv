@@ -1,0 +1,9 @@
+group,kind,metric,targets,estimable_targets,not_estimable_targets,estimable_fraction
+assessment,binary,AUROC,12,11,1,0.9166666666666666
+assessment,multiclass,balanced_accuracy,1,1,0,1.0
+clinical,binary,AUROC,6,6,0,1.0
+clinical,multiclass,balanced_accuracy,1,1,0,1.0
+diagnosis,binary,AUROC,10,9,1,0.9
+image_descriptor,binary,AUROC,12,12,0,1.0
+image_descriptor,multiclass,balanced_accuracy,4,2,2,0.5
+patient,regression,MAE,1,1,0,1.0

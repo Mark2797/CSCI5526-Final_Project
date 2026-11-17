@@ -1,0 +1,9 @@
+model,label,n_comparable_targets,improved,declined,unchanged,mean_delta_descriptive,unadjusted_CI_excludes_zero,positive_CI_excludes_zero,negative_CI_excludes_zero
+usfm,USFM,12,4,7,1,0.012916958223599886,1,0,1
+echocare,EchoCare,12,4,7,1,-0.030435039052822365,0,0,0
+openus,OpenUS,12,11,1,0,0.033305149130086455,1,1,0
+radimagenet,RadImageNet,12,6,6,0,0.0055931521091173485,0,0,0
+samus,SAMUS,12,9,3,0,0.00206259083793868,0,0,0
+ultrasam,UltraSam,12,5,7,0,-0.02015645257088709,1,0,1
+resnet50_imagenet,ResNet-50 ImageNet,12,8,4,0,0.006038117142112369,0,0,0
+unet_resnet34_imagenet,U-Net ImageNet,12,4,8,0,-0.01369554554653781,1,0,1

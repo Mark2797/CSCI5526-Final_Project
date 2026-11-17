@@ -1,0 +1,7 @@
+target,group,eligible_class_count,class_counts,chance_balanced_accuracy,n_models_estimable,median_balanced_accuracy
+echogenicity,image_descriptor,6,"{'anechoic': 4, 'complex cystic/solid': 1, 'heterogeneous': 6, 'hyperechoic': 3, 'hypoechoic': 36, 'isoechoic': 1}",0.16666666666666666,18,0.21064814814814814
+posterior_features,image_descriptor,4,"{'combined': 0, 'enhancement': 8, 'no': 33, 'shadowing': 10}",0.25,0,
+shape,image_descriptor,3,"{'irregular': 33, 'oval': 16, 'round': 2}",0.3333333333333333,18,0.46685606060606055
+tissue_composition,image_descriptor,5,"{'heterogeneous: predominantly fat': 17, 'heterogeneous: predominantly fibroglandular': 12, 'homogeneous: fat': 5, 'homogeneous: fibroglandular': 9, 'lactating&homogeneous: fibroglandular': 0}",0.2,0,
+birads,assessment,6,"{'2': 9, '3': 5, '4a': 9, '4b': 10, '4c': 13, '5': 5}",0.16666666666666666,18,0.29779202279202277
+verification,clinical,2,"{'confirmed by biopsy': 40, 'confirmed by follow-up care': 11}",0.5,18,0.6085227272727273

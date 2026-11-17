@@ -1,0 +1,6 @@
+group,binary,multiclass,regression
+image_descriptor,12,4,0
+diagnosis,10,0,0
+assessment,12,1,0
+clinical,6,1,0
+patient,0,0,1
