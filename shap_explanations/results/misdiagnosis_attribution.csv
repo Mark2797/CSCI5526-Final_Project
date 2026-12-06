@@ -1,0 +1,152 @@
+variant,model,configuration,case_id,error,p_malignant,p_malignant_radiologist_concepts,fixed_by_correcting_concepts,blamed_concept,blamed_share,blamed_concept_p,blamed_concept_radiologist
+pretrained,usfm,USFM (pretrained),121,false negative,0.5165080365898064,0.2522294691717017,False,Microlobulated margin,0.5853407496338228,0.4746600279897988,1
+pretrained,usfm,USFM (pretrained),126,false positive,0.8791565178396316,0.4792067881564121,True,Halo,0.7583162891699323,0.8381913334197699,0
+pretrained,usfm,USFM (pretrained),10,false negative,0.383177743177473,0.8749584737680549,True,Halo,0.5405986039460445,0.2863266467863808,1
+pretrained,usfm,USFM (pretrained),190,false negative,0.2885537127714966,0.4754855763700463,False,Margin not circumscribed,0.4726972354126162,0.345322375830572,1
+pretrained,usfm,USFM (pretrained),60,false negative,0.3232397007757867,0.9069069908045629,True,Halo,0.4703191113002525,0.203653850821568,1
+pretrained,usfm,USFM (pretrained),26,false negative,0.1655087219023513,0.35139620300166935,False,Margin not circumscribed,0.6533438260686567,0.0050528280089558,1
+pretrained,usfm,USFM (pretrained),156,false positive,0.592943251289765,0.3259008515386005,True,Margin not circumscribed,0.6148435774264037,0.9332189466515868,0
+pretrained,usfm,USFM (pretrained),211,false negative,0.5182266111477319,0.8046860129098574,True,Halo,0.9513231834072302,0.0936315376140011,1
+pretrained,usfm,USFM (pretrained),138,false positive,0.9462989284417882,0.8347223854597966,False,Halo,0.9396883961595002,0.9768531419873432,0
+pretrained,usfm,USFM (pretrained),103,false negative,0.5473882733035813,0.5616077087859882,True,Margin not circumscribed,0.4422991853626898,0.5266505869680227,1
+pretrained,usfm,USFM (pretrained),111,false negative,0.1724124080188291,0.13694250248739906,False,Indistinct margin,0.8576766765718913,0.6307607369462361,0
+pretrained,usfm,USFM (pretrained),55,false negative,0.3815382552030668,0.35139620300166935,False,Margin not circumscribed,0.8674466722984137,0.610368346283706,1
+pretrained,usfm,USFM (pretrained),89,false negative,0.4292092665682864,0.7618858756134479,True,Spiculated margin,0.5834740592458785,0.0031454777602755,1
+pretrained,usfm,USFM (pretrained),88,false negative,0.2652261476730906,0.6062438416746554,True,Margin not circumscribed,0.5417085575635091,0.0014644245104082,1
+pretrained,usfm,USFM (pretrained),201,false positive,0.7599470460413043,0.6729129800717744,False,Margin not circumscribed,0.7444330417780494,0.9986669915534756,0
+pretrained,usfm,USFM (pretrained),158,false negative,0.3367612325931501,0.9477587222920336,True,Halo,0.5270333395679492,0.0116432227779922,1
+pretrained,echocare,EchoCare (pretrained),10,false negative,0.3522023004140108,0.6147920853665888,True,Halo,0.43907364954093414,0.1386634000776608,1
+pretrained,echocare,EchoCare (pretrained),60,false negative,0.2725351094485158,0.9252371054587928,True,Posterior shadowing,0.48709311760522017,0.0296135960599841,1
+pretrained,echocare,EchoCare (pretrained),36,false positive,0.8307474214497579,0.15599573597826907,True,Posterior shadowing,0.3865618161670838,0.7577502614963745,0
+pretrained,echocare,EchoCare (pretrained),32,false negative,0.4501583637251116,0.1592123865781458,False,Irregular shape,0.7987204127054788,0.6451389663615917,1
+pretrained,echocare,EchoCare (pretrained),26,false negative,0.2402593597357784,0.42940841636362564,False,Indistinct margin,0.4835715348154863,0.4073607880417879,1
+pretrained,echocare,EchoCare (pretrained),211,false negative,0.3566831774863642,0.6534724484429179,True,Halo,0.4490318612660341,0.0191401207354249,1
+pretrained,echocare,EchoCare (pretrained),138,false positive,0.8718068409953008,0.912310618208254,False,Halo,0.8458414645141162,0.4971557865425063,0
+pretrained,echocare,EchoCare (pretrained),103,false negative,0.4142273302648347,0.8316161930925394,True,Posterior shadowing,0.5635248104177023,0.4097772108634029,1
+pretrained,echocare,EchoCare (pretrained),55,false negative,0.4828515207629074,0.42940841636362564,False,Indistinct margin,0.4658084239674824,0.5525425879063295,1
+pretrained,echocare,EchoCare (pretrained),120,false positive,0.7348599460546164,0.42940841636362564,True,Posterior shadowing,0.5273796622451055,0.827301689651238,0
+pretrained,echocare,EchoCare (pretrained),171,false positive,0.550754204968733,0.5263378882669241,False,Halo,0.3059965882662939,0.6367414212996049,0
+pretrained,echocare,EchoCare (pretrained),220,false positive,0.7887341890497309,0.9252371054587928,False,Spiculated margin,0.9999546363605738,0.5736320000593951,0
+pretrained,echocare,EchoCare (pretrained),88,false negative,0.4127342219279846,0.1381266705813768,False,Irregular shape,0.6646261230401842,0.1139307154927253,1
+pretrained,echocare,EchoCare (pretrained),201,false positive,0.876652295544474,0.3930926121254588,True,Posterior shadowing,0.5960103799013684,0.891354165232472,0
+pretrained,echocare,EchoCare (pretrained),158,false negative,0.4242625141027044,0.7065681666764175,True,Halo,0.5575598500693084,0.0156333454576606,1
+pretrained,openus,OpenUS† (pretrained),20,false positive,0.4117442746920637,0.13975394066803326,True,Halo,0.8176851138094262,0.5180066365412851,0
+pretrained,openus,OpenUS† (pretrained),126,false positive,0.7710226454112511,0.3277910312027271,True,Halo,0.8949041325602151,0.77412609925607,0
+pretrained,openus,OpenUS† (pretrained),60,false negative,0.3050632350670998,0.8754381835574983,True,Halo,0.5956758821303013,0.2715656534544827,1
+pretrained,openus,OpenUS† (pretrained),36,false positive,0.4119586166781324,0.10654118940740205,True,Halo,0.7228975922126242,0.5420198815833139,0
+pretrained,openus,OpenUS† (pretrained),26,false negative,0.2017843264170188,0.25827720271237226,False,Irregular shape,0.6202221012814659,0.0012375347010897,1
+pretrained,openus,OpenUS† (pretrained),156,false positive,0.6028404212845341,0.24578162212008856,True,Halo,0.8316949144711862,0.5656429519997218,0
+pretrained,openus,OpenUS† (pretrained),211,false negative,0.308105375007713,0.7912029208467266,True,Halo,0.7285560338547779,0.2884349014443735,1
+pretrained,openus,OpenUS† (pretrained),138,false positive,0.905021569408742,0.6249120115948071,False,Halo,0.7015526447813858,0.5871889128358773,0
+pretrained,openus,OpenUS† (pretrained),83,false positive,0.41671048863132,0.18877529108227045,True,Halo,0.33086678023561067,0.1588753137378185,0
+pretrained,openus,OpenUS† (pretrained),120,false positive,0.70544793677038,0.25827720271237226,True,Halo,0.5795302591276066,0.6049150074524112,0
+pretrained,openus,OpenUS† (pretrained),220,false positive,0.4337844006848994,0.8754381835574983,False,Microlobulated margin,0.8699873868632599,0.1890128251170239,0
+pretrained,openus,OpenUS† (pretrained),88,false negative,0.1362381528855159,0.4251173899264161,True,Irregular shape,0.3541401434264662,0.1032749662023554,1
+pretrained,openus,OpenUS† (pretrained),201,false positive,0.7310164881325185,0.7112844045928062,False,Posterior shadowing,0.5254863476600304,0.8241351366631835,0
+pretrained,radimagenet,RadImageNet (pretrained),126,false positive,0.7155926085067407,0.5663157335022704,False,Halo,0.7503981100593399,0.7608131929393847,0
+pretrained,radimagenet,RadImageNet (pretrained),10,false negative,0.3003888294442811,0.842785472303196,True,Halo,0.38673537451957574,0.2864382332809943,1
+pretrained,radimagenet,RadImageNet (pretrained),212,false negative,0.442837330941308,0.949710850372233,True,Halo,0.42184305771882114,0.0466563632371376,1
+pretrained,radimagenet,RadImageNet (pretrained),36,false positive,0.6546678387990097,0.0826285908542383,True,Halo,0.2918503609674852,0.6296286433950473,0
+pretrained,radimagenet,RadImageNet (pretrained),96,false positive,0.4775404443566406,0.3373966799507934,True,Margin not circumscribed,0.3440224582638035,0.8222046490700166,0
+pretrained,radimagenet,RadImageNet (pretrained),18,false positive,0.7703878394292355,0.19022270893758012,True,Halo,0.25643519321560615,0.4839806597498145,0
+pretrained,radimagenet,RadImageNet (pretrained),26,false negative,0.2214821442320472,0.47393430960449745,True,Hypoechoic,0.39624545079692136,0.2241861492912317,1
+pretrained,radimagenet,RadImageNet (pretrained),192,false positive,0.6105268765223631,0.19022270893758012,True,Margin not circumscribed,0.2991361610720987,0.9875929967440747,0
+pretrained,radimagenet,RadImageNet (pretrained),156,false positive,0.5047212153246875,0.1409587642881495,True,Hypoechoic,0.3134871808091138,0.6732218747139493,0
+pretrained,radimagenet,RadImageNet (pretrained),138,false positive,0.9193419831572668,0.7880144053559794,False,Halo,0.854809755758343,0.9094656803556324,0
+pretrained,radimagenet,RadImageNet (pretrained),103,false negative,0.4575938201051226,0.6613439775957222,True,Posterior shadowing,0.42861990873377975,0.052533637723552,1
+pretrained,radimagenet,RadImageNet (pretrained),55,false negative,0.4457918061681951,0.47393430960449745,True,Hypoechoic,0.5479048971197028,0.4639526840407271,1
+pretrained,radimagenet,RadImageNet (pretrained),171,false positive,0.5574521593504435,0.3373966799507934,True,Margin not circumscribed,0.34607767622032304,0.9001490012061971,0
+pretrained,radimagenet,RadImageNet (pretrained),220,false positive,0.5640443061319583,0.8890974890671276,False,Posterior enhancement,0.962857900453624,0.8309386552948349,0
+pretrained,radimagenet,RadImageNet (pretrained),201,false positive,0.7416903826727251,0.5479316650247548,False,Margin not circumscribed,0.4565987337691474,0.996005501555677,0
+pretrained,radimagenet,RadImageNet (pretrained),251,false negative,0.3840078425267736,0.4401771108812274,False,Hypoechoic,0.6493722974760754,0.0032606896373142,1
+pretrained,radimagenet,RadImageNet (pretrained),158,false negative,0.2429775392069596,0.8970364705953159,True,Halo,0.4150506666066529,0.005451693786811,1
+fine_tuned,usfm,USFM (fine-tuned) *,121,false negative,0.1564093443655535,0.01587388965390338,False,Microlobulated margin,1.0,0.3285083962291341,1
+fine_tuned,usfm,USFM (fine-tuned) *,126,false positive,0.8899519591878179,0.24860183424462304,True,Halo,0.8423015430536719,0.7348971323172886,0
+fine_tuned,usfm,USFM (fine-tuned) *,10,false negative,0.0426525534408395,0.9560724813885711,True,Halo,0.5657013211866395,0.0213524471137996,1
+fine_tuned,usfm,USFM (fine-tuned) *,190,false negative,0.1232335188095478,0.543216465662732,True,Irregular shape,0.6850590957334058,0.4052622918865334,1
+fine_tuned,usfm,USFM (fine-tuned) *,26,false negative,0.1044152651327809,0.16700114384202175,False,Irregular shape,1.0,0.0652869464947042,1
+fine_tuned,usfm,USFM (fine-tuned) *,156,false positive,0.9540225761272956,0.8187649495385746,False,Halo,0.6908770514587339,0.5334110430594655,0
+fine_tuned,usfm,USFM (fine-tuned) *,138,false positive,0.8814478980328467,0.8026257897873612,False,Halo,0.7805911522490078,0.630784199155658,0
+fine_tuned,usfm,USFM (fine-tuned) *,111,false negative,0.2544590722077509,0.10783546255724291,False,Indistinct margin,0.539107156391986,0.7110666441103474,0
+fine_tuned,usfm,USFM (fine-tuned) *,55,false negative,0.2240796442554766,0.16700114384202175,False,Irregular shape,1.0,0.6254985752831078,1
+fine_tuned,usfm,USFM (fine-tuned) *,220,false positive,0.4634150394315308,0.9782800321523654,False,Indistinct margin,0.5370185703971212,0.776221732135346,1
+fine_tuned,usfm,USFM (fine-tuned) *,89,false negative,0.2556730625453021,0.7949208285865319,True,Spiculated margin,0.45069851303930586,0.0011025639440907,1
+fine_tuned,usfm,USFM (fine-tuned) *,88,false negative,0.091371997847934,0.6624534240976596,True,Irregular shape,0.7425397931336822,0.0008308142954441,1
+fine_tuned,usfm,USFM (fine-tuned) *,201,false positive,0.983401785979958,0.9903976606584961,False,Posterior shadowing,0.6344107446430948,0.8074636405619525,0
+fine_tuned,usfm,USFM (fine-tuned) *,92,false positive,0.5899529094407732,0.25928237845666735,True,Indistinct margin,0.3785812071957576,0.0262315371192242,1
+fine_tuned,echocare,EchoCare (fine-tuned),10,false negative,0.5045505020696134,0.5746992764396632,True,Indistinct margin,0.3760762684790422,0.2168715241292501,1
+fine_tuned,echocare,EchoCare (fine-tuned),60,false negative,0.489527111103363,0.6045913759180002,True,Indistinct margin,0.306297108294538,0.1509983097147494,1
+fine_tuned,echocare,EchoCare (fine-tuned),96,false positive,0.5328363325679873,0.4389985117679871,True,Margin not circumscribed,0.3487009025529414,0.952210725561471,0
+fine_tuned,echocare,EchoCare (fine-tuned),18,false positive,0.5474376279770837,0.41024936431308173,True,Margin not circumscribed,0.3332449457495898,0.9770027012093164,0
+fine_tuned,echocare,EchoCare (fine-tuned),26,false negative,0.5089453018278957,0.5478768207938484,True,Irregular shape,0.8511868738242472,0.2813350861119619,1
+fine_tuned,echocare,EchoCare (fine-tuned),156,false positive,0.5612905488049681,0.4364381480752904,True,Margin not circumscribed,0.37684229241553746,0.9999434753481824,0
+fine_tuned,echocare,EchoCare (fine-tuned),211,false negative,0.4236321394829986,0.5761347597702102,True,Margin not circumscribed,0.2794318677565235,0.0666180047385635,1
+fine_tuned,echocare,EchoCare (fine-tuned),138,false positive,0.5709858908982344,0.5903545291100833,False,Halo,0.867806340257563,0.2998978978862154,0
+fine_tuned,echocare,EchoCare (fine-tuned),56,false positive,0.5313603616852258,0.5464209801522872,False,Halo,0.9027940996503129,0.3200997577082264,0
+fine_tuned,echocare,EchoCare (fine-tuned),103,false negative,0.4750052296501265,0.5768371503914163,True,Indistinct margin,0.3782341734649438,0.0800904873477205,1
+fine_tuned,echocare,EchoCare (fine-tuned),111,false negative,0.4318525058755824,0.39165402869448296,False,Posterior enhancement,1.0,0.1310994222053735,0
+fine_tuned,echocare,EchoCare (fine-tuned),220,false positive,0.6048964546033903,0.6045913759180002,False,Spiculated margin,0.955252597232873,0.5064631114726328,0
+fine_tuned,echocare,EchoCare (fine-tuned),88,false negative,0.474655355751427,0.5050569115734882,False,Margin not circumscribed,0.6147246158380743,0.3260077731949757,1
+fine_tuned,echocare,EchoCare (fine-tuned),201,false positive,0.5745801377410106,0.48563037078311955,True,Margin not circumscribed,0.37464056888300673,0.9854650536236887,0
+fine_tuned,echocare,EchoCare (fine-tuned),158,false negative,0.456149915033413,0.5918898091657283,True,Indistinct margin,0.2371853494583399,0.253583239426535,1
+fine_tuned,openus,OpenUS† (fine-tuned),126,false positive,0.7388843865364433,0.35305930992872775,True,Halo,0.9536106891162298,0.7811308942743888,0
+fine_tuned,openus,OpenUS† (fine-tuned),10,false negative,0.3609132402676082,0.834393684055084,True,Irregular shape,0.5217389693358561,0.1702385557094599,1
+fine_tuned,openus,OpenUS† (fine-tuned),60,false negative,0.2505461059084581,0.8604102879763518,True,Halo,0.48922706107152736,0.2750221309722127,1
+fine_tuned,openus,OpenUS† (fine-tuned),26,false negative,0.1377728055595513,0.30965327674645454,False,Irregular shape,0.7703774016021261,0.0092788456911152,1
+fine_tuned,openus,OpenUS† (fine-tuned),156,false positive,0.599479495782547,0.3205459175290202,True,Halo,0.7810393014841026,0.5210021104228133,0
+fine_tuned,openus,OpenUS† (fine-tuned),211,false negative,0.320532128440854,0.8054903984387825,True,Halo,0.6338662428785145,0.2897479354717094,1
+fine_tuned,openus,OpenUS† (fine-tuned),138,false positive,0.8717171850613108,0.7197189446022583,False,Halo,0.8292961483540441,0.5910469140121583,0
+fine_tuned,openus,OpenUS† (fine-tuned),55,false negative,0.3441386919617048,0.30965327674645454,False,Irregular shape,0.793308012721395,0.5005942261853045,1
+fine_tuned,openus,OpenUS† (fine-tuned),120,false positive,0.7059977817534245,0.30965327674645454,True,Halo,0.5157037656617721,0.5772473123534437,0
+fine_tuned,openus,OpenUS† (fine-tuned),220,false positive,0.4701007216920863,0.8604102879763518,False,Spiculated margin,0.6754261133667004,0.1808940143734005,0
+fine_tuned,openus,OpenUS† (fine-tuned),88,false negative,0.1428977196992803,0.5190100046422869,True,Irregular shape,0.5651529794879422,0.2036774291743701,1
+fine_tuned,openus,OpenUS† (fine-tuned),201,false positive,0.6909381101995068,0.7681605451620935,False,Margin not circumscribed,0.5410455596272565,0.9880221007022668,0
+fine_tuned,radimagenet,RadImageNet (fine-tuned),126,false positive,0.8826031411957971,0.3749714873364408,True,Halo,0.7576217619984896,0.8716383873145033,0
+fine_tuned,radimagenet,RadImageNet (fine-tuned),10,false negative,0.3147025459595011,0.8547341401599664,True,Halo,0.59177324168393,0.2730244153380666,1
+fine_tuned,radimagenet,RadImageNet (fine-tuned),212,false negative,0.3304551552338535,0.9143745150996028,True,Halo,0.6650080557090764,0.0830516686293158,1
+fine_tuned,radimagenet,RadImageNet (fine-tuned),60,false negative,0.5080017930182127,0.8735865435019533,True,Halo,0.4468009742541938,0.4974836938490791,1
+fine_tuned,radimagenet,RadImageNet (fine-tuned),36,false positive,0.6713862476250972,0.13970432132041347,True,Halo,0.5814859092638661,0.6718176155192358,0
+fine_tuned,radimagenet,RadImageNet (fine-tuned),32,false negative,0.4129941743199523,0.34577029942630216,False,Indistinct margin,0.8652982489407234,0.9981969750336858,0
+fine_tuned,radimagenet,RadImageNet (fine-tuned),26,false negative,0.227613732800135,0.26957728535560266,False,Margin not circumscribed,0.6955751705102203,0.1030540325457868,1
+fine_tuned,radimagenet,RadImageNet (fine-tuned),138,false positive,0.8223923992085149,0.553570457895315,False,Halo,0.8948403589541201,0.6906690153830628,0
+fine_tuned,radimagenet,RadImageNet (fine-tuned),103,false negative,0.3289844791415676,0.4133526166174501,False,Margin not circumscribed,0.42494312054939787,0.2004641550083155,1
+fine_tuned,radimagenet,RadImageNet (fine-tuned),55,false negative,0.4817604006084197,0.26957728535560266,False,Hypoechoic,0.6428112075896623,0.0887396744436515,1
+fine_tuned,radimagenet,RadImageNet (fine-tuned),171,false positive,0.5688697189948441,0.333465005192291,True,Halo,0.5620906683094894,0.6061081286217161,0
+fine_tuned,radimagenet,RadImageNet (fine-tuned),201,false positive,0.7873976037629449,0.7070592435649498,False,Margin not circumscribed,0.6324193338106037,0.9999293131925048,0
+fine_tuned,radimagenet,RadImageNet (fine-tuned),158,false negative,0.1668478740260031,0.8483363407094798,True,Halo,0.5773155352846053,0.0160798081891827,1
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),121,false negative,0.4843448244315906,0.4083765194973194,False,Margin not circumscribed,0.674531623523136,0.1865172603972967,1
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),126,false positive,0.7592925506164272,0.5951392331753029,False,Halo,0.7258035540367258,0.9157132736769265,0
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),32,false negative,0.3900731009918782,0.4696785071590343,False,Margin not circumscribed,0.6475142212361373,0.282394164196524,1
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),26,false negative,0.2114065123724104,0.5657857809688525,True,Margin not circumscribed,0.4000352996368856,1.719121473607962e-06,1
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),192,false positive,0.5940281193152054,0.18670602225920574,True,Margin not circumscribed,0.3795606816308785,0.9869331245563048,0
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),211,false negative,0.3420195653739103,0.7192669862861143,True,Margin not circumscribed,0.3654402180427008,0.0234344674674036,1
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),72,false negative,0.505837139394321,0.30233345309249793,False,Irregular shape,0.6022268206946864,0.91744216645569,1
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),138,false positive,0.7508220679118035,0.731710953989523,False,Halo,0.9930114115776351,0.4296420639064618,0
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),111,false negative,0.4334777840354906,0.17242408313394128,False,Microlobulated margin,1.0,0.313764087049307,0
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),220,false positive,0.7040604024746785,0.8051877007297019,False,Spiculated margin,0.9981220839383759,0.6800160198458954,0
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),88,false negative,0.2947427498998202,0.4997849146129122,False,Margin not circumscribed,0.6278809808314307,0.041928030448304,1
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),201,false positive,0.7630212672279232,0.4600702862320704,True,Margin not circumscribed,0.46357285453299546,0.9999917290181012,0
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),158,false negative,0.4580202765965653,0.768746998349343,True,Halo,0.4486279911100174,0.0283532458518668,1
+fine_tuned,resnet50_imagenet,ResNet-50 ImageNet (fine-tuned),121,false negative,0.4650451139073857,0.4997861208079635,True,Indistinct margin,0.4526228591611625,0.4312556884107557,1
+fine_tuned,resnet50_imagenet,ResNet-50 ImageNet (fine-tuned),126,false positive,0.6181350367807587,0.5699687708954784,False,Halo,0.7686811011987476,0.994177712871934,0
+fine_tuned,resnet50_imagenet,ResNet-50 ImageNet (fine-tuned),190,false negative,0.4557036389071518,0.5008720796955592,True,Irregular shape,0.7655884999455547,0.2720276749031083,1
+fine_tuned,resnet50_imagenet,ResNet-50 ImageNet (fine-tuned),26,false negative,0.3846256043629497,0.5641867541434796,True,Irregular shape,0.3605311330737798,1.2395700616206676e-05,1
+fine_tuned,resnet50_imagenet,ResNet-50 ImageNet (fine-tuned),192,false positive,0.5652066911619512,0.3810443050733785,True,Irregular shape,0.3560582704438383,0.9923805929151196,0
+fine_tuned,resnet50_imagenet,ResNet-50 ImageNet (fine-tuned),138,false positive,0.6235291134675707,0.6017335440494372,False,Halo,0.9324615616318862,0.9924359104729248,0
+fine_tuned,resnet50_imagenet,ResNet-50 ImageNet (fine-tuned),111,false negative,0.4391463801509408,0.35636509828882224,False,none,,0.0002882484266189,0
+fine_tuned,resnet50_imagenet,ResNet-50 ImageNet (fine-tuned),201,false positive,0.5989888357885411,0.48630412030822434,True,Indistinct margin,0.4635401781274672,0.9900409683098907,0
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),126,false positive,0.5769927054195579,0.5140830017590635,False,Halo,0.48957981720595,0.90883533650525,0
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),10,false negative,0.4590863799353542,0.5548900566310058,True,Halo,0.2899921567378541,0.2397506963224573,1
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),60,false negative,0.4781920266144409,0.5845262542527382,True,Halo,0.22905326152347427,0.3339389066985813,1
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),26,false negative,0.5007285767757402,0.5125352555817566,True,Irregular shape,0.3622501662825706,0.41859963511943,1
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),72,false negative,0.429141886759735,0.4371280948138444,False,Irregular shape,0.7591658956686459,0.1201219957343332,1
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),138,false positive,0.5652582254654578,0.5629865520211526,False,Halo,0.6307159612708887,0.7368081420232044,0
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),103,false negative,0.4974065535419292,0.5442044129221504,True,Indistinct margin,0.31416434937454535,0.3046514524858869,1
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),111,false negative,0.5032747248423537,0.3875042418987628,False,none,,0.4206639041111296,0
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),55,false negative,0.4625497510680935,0.5125352555817566,True,Margin not circumscribed,0.3570074729743584,0.3278218468405232,1
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),120,false positive,0.543428692748034,0.5125352555817566,False,Halo,0.3969071299582889,0.6556638630316487,0
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),171,false positive,0.5079096974297804,0.4335527181220841,True,Margin not circumscribed,0.28996782370486224,0.6541519999022074,0
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),89,false negative,0.4888486251538882,0.49681704155041057,False,Irregular shape,0.41816379798801445,0.2656558522135447,1
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),201,false positive,0.5674421672077543,0.477833530918909,True,Margin not circumscribed,0.37492801672102094,0.918045594437076,0
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),251,false negative,0.4165066536665265,0.5021993274649946,False,Margin not circumscribed,0.3699244528617243,0.1069662792091164,1
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),158,false negative,0.4496353239572803,0.5957542397616618,True,Halo,0.2653402188181579,0.0170226336463226,1

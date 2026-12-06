@@ -1,0 +1,12 @@
+variant,model,configuration,"ρ(SHAP importance, |CBM weight|)",top SHAP-separation concept,"ρ(SHAP separation, TCAV sensitivity)",top TCAV concept
+pretrained,usfm,USFM (pretrained),0.9666666666666667,Halo,0.43333333333333335,Margin not circumscribed
+pretrained,echocare,EchoCare (pretrained),0.9833333333333333,Posterior shadowing,0.48333333333333334,Irregular shape
+pretrained,openus,OpenUS† (pretrained),0.9666666666666667,Halo,0.75,Margin not circumscribed
+pretrained,radimagenet,RadImageNet (pretrained),0.9666666666666667,Halo,0.4666666666666666,Margin not circumscribed
+fine_tuned,usfm,USFM (fine-tuned) *,0.8166666666666667,Irregular shape,0.049999999999999996,Margin not circumscribed
+fine_tuned,echocare,EchoCare (fine-tuned),1.0,Margin not circumscribed,0.9333333333333332,Margin not circumscribed
+fine_tuned,openus,OpenUS† (fine-tuned),0.9833333333333333,Irregular shape,0.65,Irregular shape
+fine_tuned,radimagenet,RadImageNet (fine-tuned),0.9,Halo,0.049999999999999996,Margin not circumscribed
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),0.9500000000000001,Margin not circumscribed,0.9333333333333332,Margin not circumscribed
+fine_tuned,resnet50_imagenet,ResNet-50 ImageNet (fine-tuned),0.9833333333333333,Irregular shape,0.7666666666666667,Margin not circumscribed
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),0.9666666666666667,Margin not circumscribed,0.4666666666666666,Spiculated margin

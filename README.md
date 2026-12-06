@@ -44,6 +44,8 @@ Run each notebook with **Restart Kernel → Run All**. The setup documents speci
 | 4 | `linear_probing/` | [Clinical linear probing](linear_probing/EXPERIMENT_SETUP.md) |
 | 4 | `deep_feature_factorization/` | [Deep Feature Factorization](deep_feature_factorization/EXPERIMENT_SETUP.md) |
 | 5 | `concept_bottleneck/` | [Concept Bottleneck Model](concept_bottleneck/EXPERIMENT_SETUP.md) (needs `linear_probing/` results) |
+| 5 | `tcav/` | [TCAV concept sensitivity](tcav/EXPERIMENT_SETUP.md) (needs `linear_probing/` results) |
+| 6 | `shap_explanations/` | [SHAP concept attributions](shap_explanations/EXPERIMENT_SETUP.md) (needs `concept_bottleneck/` results; uses `tcav/` if present) |
 
 All tasks use the same held-out test cases. SAMUS and UltraSam use a **GT-derived single positive point** for prompted segmentation; U-Net uses no prompt.
 

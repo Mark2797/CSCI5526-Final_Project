@@ -1,0 +1,56 @@
+variant,model,configuration,group,mean_abs_shap_logodds,share
+pretrained,usfm,USFM (pretrained),Shape,0.19158289124484,0.13894858945757682
+pretrained,usfm,USFM (pretrained),Margin,0.4284576318292865,0.3107458249438888
+pretrained,usfm,USFM (pretrained),Echogenicity,0.014141360850341594,0.010256250599404639
+pretrained,usfm,USFM (pretrained),Posterior features,0.2403016516081156,0.17428265811377877
+pretrained,usfm,USFM (pretrained),Halo,0.5043206106104993,0.36576667688535097
+pretrained,echocare,EchoCare (pretrained),Shape,0.14167152723403562,0.11425525730036303
+pretrained,echocare,EchoCare (pretrained),Margin,0.3128153283141782,0.25227931484772953
+pretrained,echocare,EchoCare (pretrained),Echogenicity,0.033782868739459536,0.027245208938808083
+pretrained,echocare,EchoCare (pretrained),Posterior features,0.4868625869879726,0.392644952957543
+pretrained,echocare,EchoCare (pretrained),Halo,0.2648239986698876,0.21357526595555637
+pretrained,openus,OpenUS† (pretrained),Shape,0.2362070566609883,0.17879741941672392
+pretrained,openus,OpenUS† (pretrained),Margin,0.3658052732739653,0.27689705716237695
+pretrained,openus,OpenUS† (pretrained),Echogenicity,0.003566548667795633,0.0026997063806660352
+pretrained,openus,OpenUS† (pretrained),Posterior features,0.16738045425277245,0.12669898056495055
+pretrained,openus,OpenUS† (pretrained),Halo,0.5481282836858529,0.41490683647528254
+pretrained,radimagenet,RadImageNet (pretrained),Shape,0.09195501184136506,0.06695573752062983
+pretrained,radimagenet,RadImageNet (pretrained),Margin,0.4137911817415328,0.3012961794930047
+pretrained,radimagenet,RadImageNet (pretrained),Echogenicity,0.2683499811965578,0.19539523235187206
+pretrained,radimagenet,RadImageNet (pretrained),Posterior features,0.246102551123176,0.1791960817164323
+pretrained,radimagenet,RadImageNet (pretrained),Halo,0.3531714324506039,0.25715676891806105
+fine_tuned,usfm,USFM (fine-tuned) *,Shape,1.018704378890039,0.3211509283507184
+fine_tuned,usfm,USFM (fine-tuned) *,Margin,0.577534575728686,0.1820702541320149
+fine_tuned,usfm,USFM (fine-tuned) *,Echogenicity,0.18072042584334044,0.05697289001031255
+fine_tuned,usfm,USFM (fine-tuned) *,Posterior features,0.3851063289564878,0.12140642331671295
+fine_tuned,usfm,USFM (fine-tuned) *,Halo,1.0099767446438717,0.31839950419024104
+fine_tuned,echocare,EchoCare (fine-tuned),Shape,0.07032089679950873,0.24114185850908626
+fine_tuned,echocare,EchoCare (fine-tuned),Margin,0.1302496011650763,0.446647189164305
+fine_tuned,echocare,EchoCare (fine-tuned),Echogenicity,0.025995626370694032,0.08914325529734662
+fine_tuned,echocare,EchoCare (fine-tuned),Posterior features,0.03383567586941223,0.11602806753622218
+fine_tuned,echocare,EchoCare (fine-tuned),Halo,0.031214500815311963,0.10703962949303998
+fine_tuned,openus,OpenUS† (fine-tuned),Shape,0.4530628455767171,0.3070292046179319
+fine_tuned,openus,OpenUS† (fine-tuned),Margin,0.41097126610362394,0.2785048082943142
+fine_tuned,openus,OpenUS† (fine-tuned),Echogenicity,0.01007666616931277,0.006828701204192308
+fine_tuned,openus,OpenUS† (fine-tuned),Posterior features,0.09579203916698326,0.06491583647017131
+fine_tuned,openus,OpenUS† (fine-tuned),Halo,0.5057315485822642,0.34272144941339033
+fine_tuned,radimagenet,RadImageNet (fine-tuned),Shape,0.01807876129961973,0.016120399508403414
+fine_tuned,radimagenet,RadImageNet (fine-tuned),Margin,0.22922344370402037,0.20439306808473387
+fine_tuned,radimagenet,RadImageNet (fine-tuned),Echogenicity,0.11405362504958375,0.10169889245783725
+fine_tuned,radimagenet,RadImageNet (fine-tuned),Posterior features,0.2457569286153839,0.21913558155787463
+fine_tuned,radimagenet,RadImageNet (fine-tuned),Halo,0.5143706940333828,0.45865205839115075
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),Shape,0.20150588251334597,0.21507572364211786
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),Margin,0.4448008760706066,0.4747547272779872
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),Echogenicity,0.02833195253218764,0.030239887377237283
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),Posterior features,0.10702437504137531,0.1142316274952652
+frozen,resnet50_imagenet,ResNet-50 ImageNet (frozen),Halo,0.15524359536386415,0.16569803420739249
+fine_tuned,resnet50_imagenet,ResNet-50 ImageNet (fine-tuned),Shape,0.11872415703529125,0.3178171976606577
+fine_tuned,resnet50_imagenet,ResNet-50 ImageNet (fine-tuned),Margin,0.15432402618062388,0.41311583722474
+fine_tuned,resnet50_imagenet,ResNet-50 ImageNet (fine-tuned),Echogenicity,0.04138666715378051,0.11078953857233122
+fine_tuned,resnet50_imagenet,ResNet-50 ImageNet (fine-tuned),Posterior features,0.019349653034704505,0.05179781989412497
+fine_tuned,resnet50_imagenet,ResNet-50 ImageNet (fine-tuned),Halo,0.03977664403877996,0.1064796066481462
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),Shape,0.032481112916569806,0.15781093125443374
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),Margin,0.09294542560470301,0.45157948276566867
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),Echogenicity,0.010027185685175799,0.04871752747214152
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),Posterior features,0.028183990061337594,0.13693316880704648
+fine_tuned,resnet50_random,ResNet-50 scratch (fine-tuned),Halo,0.04218524525965933,0.20495888970070963
