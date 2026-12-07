@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "family": "foundation",
+  "variant": "fine_tuned",
+  "model": "echocare",
+  "config_hash": "0dbdff254401c1f44762aa914beabb4a1729d3fb96bf24f6b9836b53026b0e32",
+  "checkpoint": "foundation_fine_tuned\\results\\classification\\echocare\\best.pt",
+  "saved_predictions": "foundation_fine_tuned\\results\\classification\\echocare\\test_predictions.csv",
+  "stage_shapes": {
+    "stage_3": [
+      16,
+      16
+    ],
+    "stage_4": [
+      8,
+      8
+    ]
+  },
+  "max_probability_gap": 1.387210272207895e-06,
+  "test_auroc": 0.7548387096774194,
+  "saved_test_auroc": 0.7548387096774194,
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "timestamp_utc": "2026-12-06T20:17:58.770017+00:00"
+}

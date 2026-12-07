@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "family": "baseline",
+  "variant": "fine_tuned",
+  "model": "resnet50_random",
+  "config_hash": "dbfb0483366be2cfa4f197919f3333c28e7236e8cee3dc97c661c517506c4742",
+  "checkpoint": "baseline_fine_tuned\\results\\classification\\checkpoints\\resnet50_scratch_best.pt",
+  "saved_predictions": "baseline_fine_tuned\\results\\classification\\resnet50_scratch_test_predictions.csv",
+  "stage_shapes": {
+    "stage_3": [
+      14,
+      14
+    ],
+    "stage_4": [
+      7,
+      7
+    ]
+  },
+  "max_probability_gap": 1.3528377523774893e-07,
+  "test_auroc": 0.714516129032258,
+  "saved_test_auroc": 0.714516129032258,
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "timestamp_utc": "2026-12-06T20:19:36.505944+00:00"
+}

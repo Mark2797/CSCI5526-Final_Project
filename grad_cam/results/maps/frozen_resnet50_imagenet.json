@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "family": "baseline",
+  "variant": "frozen",
+  "model": "resnet50_imagenet",
+  "config_hash": "076f3586866c742493faa19baad5cba5bb3ba914860f2307be28d233d292889b",
+  "checkpoint": "baseline_frozen\\results\\classification\\checkpoints\\resnet50_frozen_imagenet_best.pt",
+  "saved_predictions": "baseline_frozen\\results\\classification\\resnet50_frozen_imagenet_test_predictions.csv",
+  "stage_shapes": {
+    "stage_3": [
+      14,
+      14
+    ],
+    "stage_4": [
+      7,
+      7
+    ]
+  },
+  "max_probability_gap": 4.5041523755173785e-07,
+  "test_auroc": 0.8064516129032258,
+  "saved_test_auroc": 0.8064516129032258,
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "timestamp_utc": "2026-12-06T20:18:30.249217+00:00"
+}

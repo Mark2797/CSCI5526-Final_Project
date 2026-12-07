@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "family": "foundation",
+  "variant": "pretrained",
+  "model": "radimagenet",
+  "config_hash": "f85ff8ac766bc883bd55be4ff9109f35ab18b19ea0cd86dee90a0739b93c4474",
+  "checkpoint": "foundation_frozen\\results\\classification\\radimagenet\\frozen_model.pt",
+  "saved_predictions": "foundation_frozen\\results\\classification\\radimagenet\\test_predictions.csv",
+  "stage_shapes": {
+    "stage_3": [
+      14,
+      14
+    ],
+    "stage_4": [
+      7,
+      7
+    ]
+  },
+  "max_probability_gap": 2.7137619642847444e-06,
+  "test_auroc": 0.6983870967741935,
+  "saved_test_auroc": 0.6983870967741935,
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "timestamp_utc": "2026-12-06T20:03:29.183835+00:00"
+}

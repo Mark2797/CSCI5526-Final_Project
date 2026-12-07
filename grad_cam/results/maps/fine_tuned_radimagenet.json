@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "family": "foundation",
+  "variant": "fine_tuned",
+  "model": "radimagenet",
+  "config_hash": "b2efa87ad3b31395aaa872cc2c4ac35f57bbc41a70bcaa0fc14e9a0c91b2e788",
+  "checkpoint": "foundation_fine_tuned\\results\\classification\\radimagenet\\best.pt",
+  "saved_predictions": "foundation_fine_tuned\\results\\classification\\radimagenet\\test_predictions.csv",
+  "stage_shapes": {
+    "stage_3": [
+      14,
+      14
+    ],
+    "stage_4": [
+      7,
+      7
+    ]
+  },
+  "max_probability_gap": 2.2388487952440528e-07,
+  "test_auroc": 0.5483870967741935,
+  "saved_test_auroc": 0.5483870967741935,
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "timestamp_utc": "2026-12-06T20:03:58.094578+00:00"
+}

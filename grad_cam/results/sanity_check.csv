@@ -1,0 +1,15 @@
+configuration,randomized,mean Spearman ρ,cases compared
+RadImageNet (pretrained),head,0.06181233604101483,51
+RadImageNet (pretrained),head + last stage,0.03425334579594039,50
+RadImageNet (fine-tuned),head,0.19245223800854847,51
+RadImageNet (fine-tuned),head + last stage,0.07564771449386715,51
+EchoCare (pretrained),head,0.2603670350564056,51
+EchoCare (pretrained),head + last stage,0.010087222926857455,51
+EchoCare (fine-tuned),head,-0.15359538187883615,51
+EchoCare (fine-tuned),head + last stage,0.07835384161487961,51
+ResNet-50 ImageNet (frozen),head,0.22598804673272746,50
+ResNet-50 ImageNet (frozen),head + last stage,-0.0976234662315723,50
+ResNet-50 ImageNet (fine-tuned),head,0.3056209167749397,50
+ResNet-50 ImageNet (fine-tuned),head + last stage,-0.0382910934163691,50
+ResNet-50 scratch (fine-tuned),head,0.6175292137756205,51
+ResNet-50 scratch (fine-tuned),head + last stage,-0.17673378021333322,51

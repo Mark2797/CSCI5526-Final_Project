@@ -1,0 +1,5 @@
+comparison,paired cases,Δ pixel AUROC,CI low,CI high
+RadImageNet (fine-tuned) − RadImageNet (pretrained),51,0.0539756464776091,-0.03419295491971668,0.1486073027360831
+EchoCare (fine-tuned) − EchoCare (pretrained),51,-0.2371926013231509,-0.3012817209467293,-0.17232058013444065
+ResNet-50 ImageNet (fine-tuned) − ResNet-50 ImageNet (frozen),49,0.15789030935044898,0.08301006344727226,0.23092620616237536
+ResNet-50 ImageNet (fine-tuned) − ResNet-50 scratch (fine-tuned),50,0.019676312882738457,-0.07953815023730626,0.11981593914018403
