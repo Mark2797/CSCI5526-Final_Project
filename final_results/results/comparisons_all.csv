@@ -1,0 +1,21 @@
+task,metric,comparison,A,B,A_value,B_value,delta,ci_low,ci_high,significant
+classification,AUROC,① baseline: fine-tuned − frozen,ResNet-50 (frozen),ResNet-50 (fine-tuned),0.8064516129032258,0.8548387096774194,0.048387096774193616,-0.04842741935483877,0.15653225806451573,False
+classification,AUROC,② frozen: foundation − baseline,ResNet-50 (frozen),EchoCare (frozen),0.8064516129032258,0.8290322580645161,0.022580645161290325,-0.12096774193548376,0.15971774193548374,False
+classification,AUROC,③ fine-tuned: foundation − baseline,ResNet-50 (fine-tuned),EchoCare (fine-tuned),0.8548387096774194,0.7548387096774194,-0.09999999999999998,-0.2725806451612902,0.06290322580645158,False
+classification,AUROC,④ foundation: fine-tuned − frozen,EchoCare (frozen),EchoCare (fine-tuned),0.8290322580645161,0.7548387096774194,-0.07419354838709669,-0.1967741935483871,0.04677419354838708,False
+segmentation,Dice,① baseline: fine-tuned − frozen,U-Net (frozen),U-Net (fine-tuned),0.7056251649855756,0.8020154648261636,0.096390299840588,0.05834380278567419,0.1387331535896883,True
+segmentation,Dice,② frozen: foundation − baseline,U-Net (frozen),SAMUS (frozen),0.7056251649855756,0.7324065420946068,0.026781377109031168,-0.04152142241483019,0.09666463573520814,False
+segmentation,Dice,③ fine-tuned: foundation − baseline,U-Net (fine-tuned),SAMUS (fine-tuned),0.8020154648261636,0.8624779296860287,0.06046246485986506,0.012017170290210252,0.11766340883480503,True
+segmentation,Dice,④ foundation: fine-tuned − frozen,SAMUS (frozen),SAMUS (fine-tuned),0.7324065420946068,0.8624779296860287,0.1300713875914219,0.07399074719153943,0.1882630233609173,True
+classification,DFF lesion AUROC,① baseline: fine-tuned − frozen,ResNet-50 (frozen),ResNet-50 (fine-tuned),0.764083455137237,0.6906315112740996,-0.07345194386313736,-0.14218783520570372,-0.006448693383028281,True
+classification,DFF lesion AUROC,② frozen: foundation − baseline,ResNet-50 (frozen),EchoCare (frozen),0.764083455137237,0.6982912237010245,-0.06579223143621249,-0.12791854464289593,-0.00670774251553799,True
+classification,DFF lesion AUROC,③ fine-tuned: foundation − baseline,ResNet-50 (fine-tuned),EchoCare (fine-tuned),0.6906315112740996,0.49528476518725695,-0.19534674608684266,-0.2736774526994981,-0.11745650183028405,True
+classification,DFF lesion AUROC,④ foundation: fine-tuned − frozen,EchoCare (frozen),EchoCare (fine-tuned),0.6982912237010245,0.49528476518725695,-0.20300645851376753,-0.26583798817511267,-0.13999377655828238,True
+segmentation,DFF lesion AUROC,① baseline: fine-tuned − frozen,U-Net (frozen),U-Net (fine-tuned),0.8586482440389694,0.9754036570260911,0.11675541298712167,0.07429300283634886,0.16446675324807006,True
+segmentation,DFF lesion AUROC,② frozen: foundation − baseline,U-Net (frozen),SAMUS (frozen),0.8586482440389694,0.6487684694348083,-0.20987977460416118,-0.24946035970540553,-0.16204532578595562,True
+segmentation,DFF lesion AUROC,③ fine-tuned: foundation − baseline,U-Net (fine-tuned),SAMUS (fine-tuned),0.9754036570260911,0.6430597962180491,-0.332343860808042,-0.35290892184114764,-0.31025835526877155,True
+segmentation,DFF lesion AUROC,④ foundation: fine-tuned − frozen,SAMUS (frozen),SAMUS (fine-tuned),0.6487684694348083,0.6430597962180491,-0.005708673216759164,-0.013565080781460893,0.0021071147703920204,False
+classification,Grad-CAM lesion AUROC,① baseline: fine-tuned − frozen,ResNet-50 (frozen),ResNet-50 (fine-tuned),0.4043748243780884,0.5645222193081899,0.1601473949301015,0.08678578189533098,0.23561071831121452,True
+classification,Grad-CAM lesion AUROC,② frozen: foundation − baseline,ResNet-50 (frozen),EchoCare (frozen),0.4043748243780884,0.7590365936815261,0.3546617693034377,0.2696463071739382,0.438844227614155,True
+classification,Grad-CAM lesion AUROC,③ fine-tuned: foundation − baseline,ResNet-50 (fine-tuned),EchoCare (fine-tuned),0.5645222193081899,0.521843992358375,-0.042678226949814935,-0.13960191404842257,0.05851278108587432,False
+classification,Grad-CAM lesion AUROC,④ foundation: fine-tuned − frozen,EchoCare (frozen),EchoCare (fine-tuned),0.7590365936815261,0.521843992358375,-0.23719260132315112,-0.3074921461682897,-0.17282373160824488,True
