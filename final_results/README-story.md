@@ -1,63 +1,77 @@
 # What do breast ultrasound models learn about lesions?
 
-**Research question.** Does ultrasound pretraining improve diagnosis or segmentation on BrEaST? When models perform well, do their features and heatmaps align with lesion outlines and with the imaging descriptors recorded by radiologists?
+Five-minute poster presentation · CSCI 5526 · Final Project Group 6
 
-[Print poster](BrEaST%20Research%20Poster.pdf) · [Editable poster](BrEaST%20Research%20Poster.pptx) · [Study workflow](https://lucid.app/lucidchart/a6c1b8c5-24d8-46d8-b6b6-93053096531c/edit) · [Two-minute poster presentation](Research%20Story.md)
+[Open the poster](BrEaST%20Research%20Poster.pdf). Italic text gives pointing cues. Read the paragraphs aloud and pause at the indicated panels.
 
-## Study design
+## 0:00–0:55 | Open with one scan and three questions
 
-BrEaST provides an ultrasound image, diagnosis, lesion mask and clinical descriptors for each lesion case. After excluding four normal cases, 252 cases remained. The proposal called for cross-validation. The experiments used one shared stratified split with 150 training, 51 validation and 51 test cases. The test set contained 31 benign and 20 malignant cases.
+*Point to Background, then move across Dataset & Preprocessing and Proposed Approach & Evaluation.*
 
-Diagnostic AUROC measures how often a malignant case ranks above a benign one. Dice measures overlap between predicted and annotated masks, averaged across cases. For localization, pixel AUROC measures how often a lesion pixel receives a higher score than a background pixel.
+Imagine a model flags a breast ultrasound as malignant. A radiologist would still want to know where the lesion is and which features support that assessment. Our goal is to explain what the models learned. BrEaST lets us test all three questions on the same scan. It pairs a diagnosis confirmed by biopsy or follow-up with a radiologist’s lesion outline and descriptors such as shape and margin.
 
-| Task and model | Frozen | Fine-tuned | Role in the comparison |
-|---|---:|---:|---|
-| Diagnosis AUROC · ResNet-50 | 0.806 | 0.855 | ImageNet baseline |
-| EchoCare | 0.829 | 0.755 | Ultrasound classifier |
-| RadImageNet | 0.698 | 0.548 | Lower observed performance informed its exclusion from the focused analysis |
-| USFM | 0.795 | 0.782 | A pooling error affected the project classifier |
-| OpenUS | 0.840 | 0.760 | Its pretraining data include BrEaST |
-| Segmentation Dice · U-Net | 0.706 | 0.802 | ImageNet baseline |
-| SAMUS | 0.732 | 0.862 | Ultrasound segmenter with a mask-derived point prompt |
-| UltraSam | 0.892 | 0.895 | Its pretraining data include BrEaST |
+We held out 51 of 252 lesion cases, including 20 malignant cases. We compared ResNet-50 with EchoCare for diagnosis and U-Net with SAMUS for segmentation. We tested each encoder frozen and after fine-tuning. Across these eight settings, we compared feature and score maps with lesion outlines, then tested clinical traits with probes and concept models. First, which task improves with fine-tuning?
 
-The broad comparison covered eight models. The focused analysis covered four models under two training regimes, giving eight configurations. Architecture and pretraining source varied together, which limits attribution of performance differences to pretraining alone.
+## 0:55–1:45 | Figure 1 · Read the slopes, then the intervals
 
-## 1. Fine-tuning improved segmentation. Diagnostic differences remained uncertain.
+*Point to the crossing lines on the left, the rising lines in the middle, then the vertical zero line in the forest plot.*
 
-| Paired comparison | Difference in diagnostic AUROC [95% CI] | Difference in mean Dice [95% CI] |
-|---|---|---|
-| ImageNet baseline, fine-tuned minus frozen | +0.048 [−0.048, +0.157] | +0.096 [+0.058, +0.139] |
-| Frozen, ultrasound model minus baseline | +0.023 [−0.121, +0.160] | +0.027 [−0.042, +0.097] |
-| Fine-tuned, ultrasound model minus baseline | −0.100 [−0.273, +0.063] | +0.060 [+0.012, +0.118] |
-| Ultrasound model, fine-tuned minus frozen | −0.074 [−0.197, +0.047] | +0.130 [+0.074, +0.188] |
+For diagnosis, follow each line from frozen to fine-tuned. ResNet-50 rises from about 0.81 to 0.85, while EchoCare falls from about 0.83 to 0.75. The forest plot tells us how much confidence to put in that reversal. Each horizontal interval describes a difference measured on the same test cases. All four diagnostic intervals cross zero, so these data leave the classifier ranking uncertain.
 
-EchoCare ranked above ResNet-50 when frozen and below it after fine-tuning. All four diagnostic intervals crossed zero. The test set gives insufficient evidence to establish superiority or equivalence.
+Now look at segmentation. Both lines rise. Fine-tuning increases mean Dice by about 0.10 for U-Net and 0.13 for SAMUS. Dice measures overlap with the radiologist’s mask. Those averages suggest an improvement, but they leave a practical question: how badly did either model do on an individual scan?
 
-Both segmenters improved with fine-tuning. Fine-tuned SAMUS had the highest mean Dice in the focused comparison (0.862). Its lowest per-case Dice was 0.5563, or approximately 0.56. Both U-Net configurations had a minimum of zero. The distributions show failures that a mean alone can obscure.
+## 1:45–2:25 | Figure 2 · Follow the distributions down to the difficult cases
 
-![Classification and segmentation results with paired confidence intervals](results/figures/01_performance_2x2.png)
+*At the upper right of Results & Conclusions, trace the crossing ROC curves. Then point to the lower ends of the two blue violins and the dark orange violin.*
 
-![Classifier ROC curves and per-case Dice distributions](results/figures/02_roc_and_dice.png)
+The ROC curves cross as the diagnostic threshold changes. For segmentation, look at the bottom of each distribution. Both U-Net configurations have a case with zero overlap. Fine-tuned SAMUS has a mean Dice of 0.862, and even its lowest case scores about 0.56. There is an important difference in the inputs: SAMUS received a point inside the annotated lesion. U-Net had to locate it unaided. To understand the models better, we next looked inside their features.
 
-## 2. Lesion signals in the features and in the classifier heatmap can differ.
+## 2:25–3:40 | Figure 3 · Which frozen classifier localized lesions better?
 
-The frozen classifiers differed by only 0.023 in diagnostic AUROC. Their Grad-CAM maps differed by **0.355 in pixel AUROC** (EchoCare 0.759, ResNet-50 0.404, 95% CI 0.270–0.439). ResNet-50 produced one empty map. Restricting the comparison to the 50 cases with valid maps from both models gave a difference of 0.358. After fine-tuning, pixel AUROC reached 0.522 for EchoCare and 0.565 for ResNet-50. Placing a Gaussian at the center of every image scored **0.814**, showing how lesion position can contribute to apparent localization.
+*Point to the cyan outline in case 70, then to the brightest area of a Grad-CAM map.*
 
-Deep feature factorization (DFF) asks whether a spatial factor extracted from encoder features overlaps the lesion. Frozen ResNet-50 reached 0.764 on DFF despite its Grad-CAM score of 0.404. Fine-tuned U-Net reached 0.975 on DFF and SAMUS reached 0.643, reversing their Dice ranking. These comparisons distinguish what the encoder represents, where a score map peaks and how accurately the final mask follows the lesion. They do not identify which tissue caused a prediction.
+The radiologist outlined the lesion in cyan. Grad-CAM highlights regions associated with the classifier’s score. How closely do those bright areas follow the lesion? This scan illustrates the question. The plots give us the answer across the test cases.
 
-![Localization, linear probes, concept sensitivity and agreement across training regimes. Panel scales vary.](results/figures/03_explainability_2x2.png)
+*In the top-left panel, point to the two left endpoints, orange for frozen EchoCare and blue for frozen ResNet-50. Trace both lines to the right.*
 
-## 3. Which clinical features can be recovered, and do the labels agree?
+EchoCare’s Grad-CAM map matched the lesion outline more closely than ResNet-50’s. The scores were 0.76 and 0.40. After tuning, both ended up near chance, at 0.52 and 0.56.
 
-- **Linear probing.** A simple classifier could recover irregular shape from all eight configurations (AUROC 0.74–0.88). For U-Net, the malignancy probe rose from 0.75 to 0.90 after training for segmentation. Results varied by concept. Fine-tuned EchoCare achieved approximately 0.54 for halo, 0.57 for indistinct margin and 0.57 for posterior shadowing.
-- **TCAV.** The project measured alignment between a concept direction and a separately fitted malignancy probe. After adjustment for diagnosis, halo and indistinct margin aligned positively in all eight configurations. ResNet-50’s average alignment fell from 0.19 to 0.06 after fine-tuning. This measures an association in feature space. It cannot establish that the original classifier used that feature in an individual case.
-- **Concept bottleneck models (CBMs) and SHAP.** Across the four classifier configurations, mean Cohen’s κ for nine predicted BI-RADS descriptors ranged from 0.19 to 0.35 against radiologist labels. In both fine-tuned CBMs, irregular shape had the largest mean absolute SHAP contribution to diagnosis. A concept can carry substantial weight in a model while its case-level predictions still disagree with the reader. These SHAP values describe the CBM’s concept-to-diagnosis step.
+*In column two, point to the frozen endpoints in the top row, then the red dotted line.*
 
-![Concept-level probe AUROC, adjusted TCAV sensitivity and agreement with radiologist labels](results/figures/04_concepts_detail.png)
+DFF asks whether we can recover the lesion location by grouping features that activate together. Here the order flipped and the gap was smaller. ResNet-50 scored 0.76 and EchoCare scored 0.70. ResNet-50’s features carried location information even though its Grad-CAM map localized lesions poorly. A map that simply highlighted the center scored 0.81, above all four frozen classifier results. Next, what can those features tell us about the lesion’s shape?
 
-## Interpretation and next steps
+## 3:40–4:35 | Figure 4 · Move from shape to agreement
 
-The paired intervals use 2,000 diagnosis-stratified case bootstrap samples (seed 5526). They capture variation from resampling test cases. Variation across retraining runs was outside this analysis. SAMUS received a point derived from the reference mask, while U-Net was unprompted. Frozen U-Net still trained its decoder, whereas frozen SAMUS received no BrEaST training. Maximum fine-tuning budgets also differed (100 epochs for the baselines and 30 for the foundation models).
+*Point to the irregular-shape row in the left heatmap, halo and indistinct margin in the middle heatmap, then the agreement bars on the right.*
 
-External scans with off-center lesions would test how well the localization findings generalize. Matched prompts and training budgets would make segmentation comparisons easier to interpret. An evaluation with multiple readers would help distinguish model disagreement from variation among clinical annotations.
+Each cell in the irregular-shape row asks the same question: can a linear classifier use this encoder’s features to predict whether the radiologist labeled the lesion irregular? Across four models, each frozen and fine-tuned, AUROC ranged from 0.74 to 0.88. The middle panel asks whether a feature direction aligns with a separately fitted malignancy probe. Halo and indistinct margin aligned positively across all eight configurations.
+
+The right panel asks the question closest to the reader: on a particular scan, does the model give the same descriptor as the radiologist? Across the four classifier configurations, average agreement was limited, with kappa from 0.19 to 0.35. SHAP ranked irregular shape first in both fine-tuned concept models. A descriptor can matter to the model even when its predictions of that descriptor sometimes disagree with the reader.
+
+## 4:35–5:00 | Close on what the evidence supports
+
+*Pause on the bold conclusion above Figure 4, then point to Future Directions at the bottom.*
+
+Our clearest performance gain was in segmentation. With frozen classifiers, EchoCare led on Grad-CAM and ResNet-50 narrowly led on DFF. All eight settings also encoded irregular shape, while agreement with radiologists on individual descriptors remained limited in the classifiers. We would next test external scans, give the segmenters comparable location cues and training budgets, and ask several radiologists to label each scan independently. That would let us compare model–reader disagreement with disagreement among readers.
+
+---
+
+## Questions after the talk
+
+- **Why use a paired comparison?** Each model ran on the same test cases. The intervals come from 2,000 diagnosis-stratified bootstrap samples of those cases. They describe case-sampling uncertainty; variation across retraining runs remains unmeasured.
+- **What else is in Figure 3?** From left to right: Grad-CAM localization, DFF localization, malignancy-probe AUROC, mean descriptor-probe AUROC, adjusted TCAV alignment, and concept-model agreement. The gray chance line and red center prior apply to localization. Compare printed values because the panels have different axis ranges. U-Net’s malignancy-probe AUROC rose from 0.75 to 0.90 after segmentation fine-tuning.
+- **How large was the DFF–Dice reversal?** For fine-tuned U-Net and SAMUS respectively, DFF pixel AUROC was 0.975 and 0.643; Dice was 0.802 and 0.862. The paired Dice difference favoring prompted SAMUS was 0.060 (95% CI 0.012 to 0.118).
+- **Did pretraining cause the differences?** Model families differed in architecture and training budget. In addition, frozen U-Net trained its decoder and frozen SAMUS had no BrEaST training. Interpret the comparisons as results for these model configurations.
+- **Where do the results come from?** The four numbered figures are the complete outputs of the project's final-results extraction notebook. The illustrative case beside Figure 3 comes from the Grad-CAM experiment. Dataset: [BrEaST, The Cancer Imaging Archive](https://doi.org/10.7937/9WKK-Q141).
+
+## Data and method references
+
+The poster lists short citations. The papers below introduce the methods; the reported numbers come from this project’s BrEaST experiments. In particular, the project’s adjusted TCAV analysis measures alignment with a separately fitted malignancy probe.
+
+- **Data.** BrEaST breast ultrasound scans and clinical annotations. The Cancer Imaging Archive, CC BY 4.0. [Dataset record](https://doi.org/10.7937/9WKK-Q141).
+- **Grad-CAM.** Selvaraju RR, Cogswell M, Das A, Vedantam R, Parikh D, Batra D. *Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization.* ICCV, 2017. [Paper](https://openaccess.thecvf.com/content_ICCV_2017/papers/Selvaraju_Grad-CAM_Visual_Explanations_ICCV_2017_paper.pdf).
+- **Deep feature factorization.** Collins E, Achanta R, Süsstrunk S. *Deep Feature Factorization for Concept Discovery.* ECCV, 2018. [Paper](https://arxiv.org/abs/1806.10206).
+- **Linear probing.** Alain G, Bengio Y. *Understanding Intermediate Layers Using Linear Classifier Probes.* arXiv:1610.01644, 2016. [Paper](https://arxiv.org/abs/1610.01644).
+- **TCAV.** Kim B, Wattenberg M, Gilmer J, Cai C, Wexler J, Viégas F, Sayres R. *Interpretability Beyond Feature Attribution: Quantitative Testing with Concept Activation Vectors (TCAV).* ICML, 2018. [Paper](https://proceedings.mlr.press/v80/kim18d.html).
+- **Concept bottleneck models.** Koh PW, Nguyen T, Tang YS, Mussmann S, Pierson E, Kim B, Liang P. *Concept Bottleneck Models.* ICML, 2020. [Paper](https://proceedings.mlr.press/v119/koh20a.html).
+- **SHAP.** Lundberg SM, Lee SI. *A Unified Approach to Interpreting Model Predictions.* Advances in Neural Information Processing Systems 30, 2017. [Paper](https://proceedings.neurips.cc/paper_files/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html).
