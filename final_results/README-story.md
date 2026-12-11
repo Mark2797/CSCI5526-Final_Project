@@ -2,15 +2,19 @@
 
 Five-minute poster presentation · CSCI 5526 · Final Project Group 6
 
-[Open the poster](BrEaST%20Research%20Poster.pdf). Italic text gives pointing cues. Read the paragraphs aloud and pause at the indicated panels.
+[Open the poster](https://docs.google.com/presentation/d/1IvxZboL82RjUTUgPe1Rd0UVLbXbAT2QQ/edit). Italic text gives pointing cues. Read the paragraphs aloud and pause at the indicated panels.
 
 ## 0:00–0:55 | Open with one scan and three questions
 
-*Point to Background, then move across Dataset & Preprocessing and Proposed Approach & Evaluation.*
+*Start at the abstract, then point to the two bullets under Main contributions.*
 
-Imagine a model flags a breast ultrasound as malignant. A radiologist would still want to know where the lesion is and which features support that assessment. Our goal is to explain what the models learned. BrEaST lets us test all three questions on the same scan. It pairs a diagnosis confirmed by biopsy or follow-up with a radiologist’s lesion outline and descriptors such as shape and margin.
+If a model flags a breast ultrasound as malignant, can we tell what it learned? We found that all eight model settings encoded irregular shape. Yet the classifiers showed limited agreement with radiologists on individual BI-RADS traits.
 
-We held out 51 of 252 lesion cases, including 20 malignant cases. We compared ResNet-50 with EchoCare for diagnosis and U-Net with SAMUS for segmentation. We tested each encoder frozen and after fine-tuning. Across these eight settings, we compared feature and score maps with lesion outlines, then tested clinical traits with probes and concept models. First, which task improves with fine-tuning?
+We tested this in two ways. First, we checked where the maps lit up against the radiologist’s outline. Second, we tested which clinical traits we could recover from the features.
+
+*Point to Dataset & Preprocessing, then the model names.*
+
+We held out 51 of 252 BrEaST cases. The scans came in 52 different sizes. We aligned the masks and resized the images to three-channel inputs, 224 pixels square for ResNet-50 and 256 for the other models. We compared ResNet-50 and EchoCare for diagnosis, and U-Net and SAMUS for segmentation. What changed when we fine-tuned each encoder?
 
 ## 0:55–1:45 | Figure 1 · Read the slopes, then the intervals
 
@@ -30,7 +34,7 @@ The ROC curves cross as the diagnostic threshold changes. For segmentation, look
 
 *Point to the cyan outline in case 70, then to the brightest area of a Grad-CAM map.*
 
-The radiologist outlined the lesion in cyan. Grad-CAM highlights regions associated with the classifier’s score. How closely do those bright areas follow the lesion? This scan illustrates the question. The plots give us the answer across the test cases.
+Both heatmaps show Grad-CAM for one scan. The cyan outline marks the lesion. ResNet-50’s brightest area falls below it, while EchoCare highlights part of its edge. Now move to the plots for the averages across all 51 test cases.
 
 *In the top-left panel, point to the two left endpoints, orange for frozen EchoCare and blue for frozen ResNet-50. Trace both lines to the right.*
 
@@ -38,7 +42,7 @@ EchoCare’s Grad-CAM map matched the lesion outline more closely than ResNet-50
 
 *In column two, point to the frozen endpoints in the top row, then the red dotted line.*
 
-DFF asks whether we can recover the lesion location by grouping features that activate together. Here the order flipped and the gap was smaller. ResNet-50 scored 0.76 and EchoCare scored 0.70. ResNet-50’s features carried location information even though its Grad-CAM map localized lesions poorly. A map that simply highlighted the center scored 0.81, above all four frozen classifier results. Next, what can those features tell us about the lesion’s shape?
+In the second column, DFF asks whether we can recover the lesion location by grouping features that activate together. Here the order flipped and the gap was smaller. ResNet-50 scored 0.76 and EchoCare scored 0.70. ResNet-50’s features carried location information even though its Grad-CAM map localized lesions poorly. A map that simply highlighted the center scored 0.81, above all four frozen classifier results. Next, what can those features tell us about the lesion’s shape?
 
 ## 3:40–4:35 | Figure 4 · Move from shape to agreement
 
@@ -56,7 +60,19 @@ Our clearest performance gain was in segmentation. With frozen classifiers, Echo
 
 ---
 
+## Team handout · Poster revisions
+
+| Section | Original poster | First revision | Current copy |
+|---|---|---|---|
+| Dataset & Preprocessing | Mentioned resizing and mask alignment. | Specified three-channel inputs of 224 × 224 for ResNet-50 and 256 × 256 for EchoCare, U-Net and SAMUS. | Added original scan dimensions before resizing. Width ranged from 363 to 1,024 pixels and height from 289 to 618 pixels. |
+| Main contributions | Methods were listed in prose. | Added two bullets on comparing maps with lesion outlines and linking features to BI-RADS traits and diagnosis. | Retained both bullets. |
+| Result 3 | The example images showed model names only. | Labeled both heatmaps as Grad-CAM for Case 70 and identified the scores as averages across 51 cases. | Retained separate labels for the example and cohort averages. |
+| Abstract | Introduced the research question. | Added the finding that all eight settings encoded irregular shape, while classifiers showed limited agreement with radiologists on BI-RADS traits. | Retained the main finding. |
+| Five-minute talk | Introduced the models and test set. | Added the headline result, contributions, model input sizes and pointing cues for Case 70. | Explains why the 52 original image sizes were standardized before modeling. |
+
 ## Questions after the talk
+
+- **How large were the original images?** Across the 252 lesion scans, widths ranged from 363 to 1,024 pixels and heights from 289 to 618 pixels. We counted 52 distinct width–height pairs in the original-image annotations for the 150 training, 51 validation and 51 test cases. For example, Case 70 was 623 pixels wide and 526 pixels high.
 
 - **Why use a paired comparison?** Each model ran on the same test cases. The intervals come from 2,000 diagnosis-stratified bootstrap samples of those cases. They describe case-sampling uncertainty; variation across retraining runs remains unmeasured.
 - **What else is in Figure 3?** From left to right: Grad-CAM localization, DFF localization, malignancy-probe AUROC, mean descriptor-probe AUROC, adjusted TCAV alignment, and concept-model agreement. The gray chance line and red center prior apply to localization. Compare printed values because the panels have different axis ranges. U-Net’s malignancy-probe AUROC rose from 0.75 to 0.90 after segmentation fine-tuning.
