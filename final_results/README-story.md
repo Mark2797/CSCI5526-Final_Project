@@ -36,7 +36,7 @@ The ROC curves cross as the diagnostic threshold changes. For segmentation, look
 
 *Point to the cyan outline in case 70, then to the brightest area of a Grad-CAM map.*
 
-Both heatmaps show Grad-CAM for one scan. The cyan outline marks the lesion. ResNet-50’s brightest area falls below it, while EchoCare highlights part of its edge. Now move to the plots for the averages across all 51 test cases.
+Both heatmaps show Grad-CAM for one scan. The cyan outline marks the lesion. ResNet-50’s brightest area falls below it, while EchoCare highlights part of its edge. Now look at the plots for the average scores on the test set.
 
 *In the top-left panel, point to the two left endpoints, orange for frozen EchoCare and blue for frozen ResNet-50. Trace both lines to the right.*
 
@@ -68,7 +68,7 @@ Our clearest performance gain was in segmentation. With frozen classifiers, Echo
 |---|---|---|---|
 | Dataset & Preprocessing | Mentioned resizing and mask alignment. | Specified three-channel inputs of 224 × 224 for ResNet-50 and 256 × 256 for EchoCare, U-Net and SAMUS. | Added original scan dimensions before resizing. Width ranged from 363 to 1,024 pixels and height from 289 to 618 pixels. |
 | Main contributions | Methods were listed in prose. | Added two bullets on comparing maps with lesion outlines and linking features to BI-RADS traits and diagnosis. | The bullets identify the model pairs and the radiologist annotations used to evaluate explanations. |
-| Result 3 | The example images showed model names only. | Labeled both heatmaps as Grad-CAM for Case 70 and identified the scores as averages across 51 cases. | Retained separate labels for the example and cohort averages. |
+| Result 3 | The example images showed model names only. | Labeled both heatmaps as Grad-CAM for Case 70 and identified the scores as averages across 51 cases. | The caption now says “on the test set.” Frozen ResNet-50 had 50 valid Grad-CAM maps because Case 123 produced an empty map. |
 | Abstract | Introduced the research question. | Added the finding that all eight settings encoded irregular shape, while classifiers showed limited agreement with radiologists on BI-RADS traits. | Combined the clinical motivation and the main finding under Abstract & Clinical Background. |
 | Approach & Evaluation | Described the methods in text. | Listed the four models and two training settings. | Added the five-step diagram with the shared split, task metrics, explainability questions and paired bootstrap intervals. |
 | Five-minute talk | Introduced the models and test set. | Added the headline result, contributions, model input sizes and pointing cues for Case 70. | Follows the diagram from Data to Comparison before moving to Figure 1. |
