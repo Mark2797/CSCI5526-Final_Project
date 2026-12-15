@@ -1,0 +1,10 @@
+Characteristic,Benign,Malignant,Overall
+"Patients, n",154,98,252
+"Age, mean ± SD (years)",48.4 ± 15.4,60.9 ± 12.9,53.5 ± 15.7
+"Age, median (range)",48 (18–87),63 (25–87),55 (18–87)
+"Under 40 years, n",38,3,41
+"40–59 years, n",59,32,91
+"60 years or older, n",28,51,79
+"Age unavailable, n",29,12,41
+"Biopsy, n",99,98,197
+"Follow-up care, n",55,0,55

@@ -18,6 +18,7 @@ CSCI5526-Final_Project/
 ├── model_checkpoints.txt               link to the shared Google Drive with trained checkpoints
 │
 ├── prepare_breast.py   verify_breast.ipynb     data download + checks      → data/
+├── dataset_analysis/                   report Table I and Figs. 1–2 from BrEaST
 ├── prepare_models.py   verify_models.ipynb     pretrained weights + checks → models/, third_party/
 ├── model_factory.py                    loads any foundation model by name (shared utility)
 ├── image_preprocessing.py              model-specific preprocessing (shared utility)
@@ -103,6 +104,7 @@ python -m pip install -r requirements.txt
 
 1. `python prepare_breast.py` — download/cache BrEaST and create `data/BrEaST/manifest.csv`.
 2. `verify_breast.ipynb` — verify images, masks and clinical metadata.
+   - To reproduce Table I and Figs. 1–2, run [dataset_analysis.ipynb](dataset_analysis/dataset_analysis.ipynb). See [setup](dataset_analysis/EXPERIMENT_SETUP.md) and [results](dataset_analysis/analysis.md). This step does not require model weights.
 3. `python prepare_models.py` — download/cache pretrained weights into `models/`.
 4. Add `models/echocare/echocare_encoder.pth` manually from the [official EchoCare repository](https://github.com/CAIR-HKISI/EchoCare).
 5. `verify_models.ipynb` — verify architectures and checkpoint loading.

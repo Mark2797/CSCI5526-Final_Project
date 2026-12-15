@@ -1,0 +1,4 @@
+Shape,Benign,Malignant,Total
+Oval,92,5,97
+Round,14,1,15
+Irregular,48,92,140
