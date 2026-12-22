@@ -1,18 +1,41 @@
-# CSCI 5526 — Explainable Deep Learning for Breast Ultrasound Lesion Classification
+# CSCI 5526 — Explainable breast ultrasound classification and segmentation
 
 **Team:** Raghav Anand, Mark Tsai, Ajitesh Parthasarathy, Siyang Tao
 
-Can ultrasound foundation models classify breast lesions and outline tumours better than standard ImageNet models, and do they look at the same features radiologists do? This repository benchmarks six ultrasound foundation models against ImageNet baselines on the public **BrEaST** dataset, then applies seven explainability methods to their representations and decisions.
+What do breast ultrasound models learn about lesions? We tested how well models classify lesions and outline tumours, then asked whether their features capture the location, shape and margins that radiologists describe.
+
+[Final poster (PDF)](poster/CSCI_ML4H_Poster_Group_6_new.pdf) · [Presentation and Q&A](final_results/README-story.md) · [Results and figures](final_results/README.md) · [Study workflow](BrEaST%20Breast%20Ultrasound%20Study%20Workflow.png)
 
 - **Data:** BrEaST (TCIA, CC BY 4.0). 252 benign/malignant lesion images, each with a radiologist tumour mask, a biopsy- or follow-up-confirmed diagnosis and BI-RADS descriptors. The four normal cases are excluded.
 - **Tasks:** benign vs malignant classification, and tumour segmentation.
-- **Headline results:** [`final_results/`](final_results/README.md).
+- **Study design:** The full benchmark covers 18 configurations. The final analysis focuses on ResNet-50 and EchoCare for classification and U-Net and SAMUS for segmentation, each frozen and fine-tuned.
+
+## Key findings
+
+On the **51 held-out cases**, fine-tuning improved mean Dice for both segmentation models. None of the four classification AUROC differences had a paired 95% confidence interval that excluded zero.
+
+| Task | Model | Frozen | Fine-tuned |
+|---|---|---:|---:|
+| Classification (AUROC) | ResNet-50 | 0.806 | 0.855 |
+| Classification (AUROC) | EchoCare | 0.829 | 0.755 |
+| Segmentation (Dice) | U-Net | 0.706 | 0.802 |
+| Segmentation (Dice) | SAMUS | 0.732 | 0.862 |
+
+SAMUS received a point inside the reference mask. U-Net had to locate the lesion unaided. Architecture and training budgets also differ across families, so these results cannot isolate the effect of ultrasound pretraining.
+
+- **Lesion location.** For frozen classifiers, EchoCare scored higher on Grad-CAM localization, while ResNet-50 scored higher on deep feature factorization (DFF). A simple map favouring the image centre outscored both methods for both classifiers.
+- **Shape and agreement.** Linear probes distinguished irregular from round or oval lesions in all eight configurations (AUROC 0.74–0.88). Across the four classifier configurations, mean agreement between predicted and radiologist labels for nine BI-RADS traits was limited (Cohen’s κ 0.19–0.35).
+- **Concept alignment.** In all eight configurations, halo and indistinct margin aligned positively with a separate malignancy probe fitted to each encoder’s features.
+
+See the [summary table](final_results/results/final_summary.csv) and [paired comparisons](final_results/results/comparisons_performance.csv) for the underlying estimates.
 
 ## 1. Repository layout
 
 ```text
 CSCI5526-Final_Project/
 ├── README.md, proposal.pdf, CSCI5526-Mid_report.pdf
+├── poster/                             final poster PDF and PowerPoint files
+├── BrEaST Breast Ultrasound Study Workflow.png
 ├── requirements.txt                    pinned environment
 ├── stratified_split.json               THE shared 150 / 51 / 51 split (seed 5526)
 ├── model_checkpoints.txt               link to the shared Google Drive with trained checkpoints
@@ -35,20 +58,22 @@ CSCI5526-Final_Project/
 │   ├── deep_feature_factorization/     unsupervised spatial factors vs lesion masks
 │   ├── grad_cam/                       where the classifier's malignancy evidence lies
 │   ├── concept_bottleneck/             diagnosis through 9 BI-RADS concepts; concept agreement
-│   ├── tcav/                           do concept directions push toward malignant?
+│   ├── tcav/                           concept alignment with a separate malignancy probe
 │   └── shap_explanations/              per-patient concept attributions of the CBM
 │
 └── 3. Synthesis
-    └── final_results/                  8-configuration controlled comparison, figures for the report
+    └── final_results/                  eight configurations, figures and summary tables
+        ├── README.md                   results and limitations
+        └── README-story.md             five-minute talk and Q&A
 ```
 
-Every experiment folder follows the same layout: one or more notebooks, `EXPERIMENT_SETUP.md` (method), `analysis.md` (results and interpretation; the training folders have none yet) and a `results/` folder. `data/`, `models/`, `third_party/` and all checkpoints (`*.pt`, `*.pth`) are generated locally and are not tracked by Git.
+Experiment folders contain notebooks and saved outputs under `results/`. See each folder’s `EXPERIMENT_SETUP.md` for methods and `analysis.md` where available for interpretation. Data, downloaded models, third-party code and checkpoints are generated locally.
 
 ## 2. What each experiment does
 
 ### Models
 
-| Task | Ultrasound foundation models | ImageNet baselines |
+| Task | Pretrained comparison models | ImageNet baselines |
 |---|---|---|
 | Classification | USFM (ViT), EchoCare (Swin), OpenUS (V-Mamba), RadImageNet (ResNet-50, radiology pretraining) | ResNet-50 |
 | Segmentation | SAMUS, UltraSam (SAM-based; one GT-derived point prompt) | U-Net / ResNet-34 (no prompt) |
@@ -74,13 +99,13 @@ Each model is evaluated **frozen** and **fine-tuned**. The baselines are also tr
 | 3 | Deep Feature Factorization | `deep_feature_factorization/` | Do shared encoder factors localise lesions? | 18 |
 | 4 | Linear probing | `linear_probing/` | Which clinical labels are linearly decodable, and at which layer? | 18 |
 | 5 | Feature agreement | `concept_bottleneck/` | Do predicted BI-RADS concepts agree with the radiologist (Cohen's κ)? | 11 classifiers |
-| 6 | TCAV | `tcav/` | Do concept directions align with the malignancy direction (incl. deconfounded CAVs)? | 18 |
+| 6 | TCAV | `tcav/` | How closely do trait directions align with a separately fitted malignancy probe, before and after balancing by diagnosis? | 18 |
 | 7 | SHAP | `shap_explanations/` | How much does each concept contribute to one patient's diagnosis? | 11 |
 | 8 | Concept Bottleneck Model | `concept_bottleneck/` | Diagnose only through concepts; can correcting a concept fix the diagnosis? | 11 |
 
 ### Synthesis
 
-`final_results/` selects one classification pair (ResNet-50 vs EchoCare) and one segmentation pair (U-Net vs SAMUS), each frozen and fine-tuned. It compares them in a controlled 2 × 2 design, so every comparison changes only the pretraining data or only the training regime, across performance and all explainability metrics. Models with BrEaST pretraining exposure (OpenUS, UltraSam) or the USFM pooling bug are excluded there. See [`final_results/README.md`](final_results/README.md).
+[Final results](final_results/README.md) compares frozen and fine-tuned versions within each model and pairs the two model families within each training regime. The analysis excludes OpenUS and UltraSam because of possible BrEaST exposure and USFM because of the pooling issue described below. Frozen U-Net still trains its decoder, while frozen SAMUS receives no BrEaST training.
 
 ## 3. Setup
 
